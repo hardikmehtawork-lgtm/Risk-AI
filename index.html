@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Risk &amp; AI Daily</title>
+<meta name="description" content="Daily briefing on operational risk incidents, AI emerging risks, frauds and the latest in AI.">
+<meta name="theme-color" content="#0f1720">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Risk &amp; AI">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<style>
+:root{
+  --bg:#f6f5f2; --surface:#ffffff; --ink:#16191d; --muted:#5d646c; --line:#e3e1dc;
+  --accent:#b4471f; --accent-soft:#f6e3da; --chip:#efede8;
+  --sev-high:#b42318; --sev-med:#b54708; --sev-low:#2e7d4f;
+  --radius:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0f1720; --surface:#17212c; --ink:#e8ebee; --muted:#9aa4ae; --line:#26313d;
+    --accent:#f08a5d; --accent-soft:#3a2419; --chip:#1f2a36;
+    --sev-high:#f97066; --sev-med:#fdb022; --sev-low:#6ce9a6; }
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;
+  -webkit-text-size-adjust:100%}
+a{color:var(--accent)}
+header{position:sticky;top:0;z-index:20;background:var(--bg);
+  padding:calc(env(safe-area-inset-top) + 10px) 16px 0;border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:760px;margin:0 auto}
+.brand{font-weight:750;letter-spacing:-.01em;font-size:19px}
+.brand small{display:block;font-weight:500;color:var(--muted);font-size:13px;letter-spacing:0}
+.datebtn{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;
+  padding:8px 14px;font:inherit;font-size:14px;font-weight:600;display:flex;gap:8px;align-items:center;cursor:pointer}
+.datebtn svg{width:16px;height:16px}
+nav.tabs{display:flex;gap:6px;overflow-x:auto;max-width:760px;margin:10px auto 0;padding-bottom:10px;scrollbar-width:none}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs button{flex:0 0 auto;border:0;background:var(--chip);color:var(--ink);border-radius:999px;
+  padding:7px 13px;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+nav.tabs button.on{background:var(--ink);color:var(--bg)}
+main{max-width:760px;margin:0 auto;padding:16px 16px calc(env(safe-area-inset-bottom) + 40px)}
+.edhead h1{font-size:26px;line-height:1.2;margin:6px 0 4px;letter-spacing:-.02em}
+.edhead .meta{color:var(--muted);font-size:13px}
+.glance{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:14px 0 6px}
+.glance h2{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:0 0 6px}
+.glance ul{margin:0;padding-left:18px}
+.glance li{margin:4px 0}
+section.sec{margin-top:26px;scroll-margin-top:120px}
+section.sec>h2{font-size:21px;margin:0 0 2px;letter-spacing:-.01em}
+section.sec>.intro{color:var(--muted);font-size:14px;margin:0 0 12px}
+h3.sub{font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:var(--accent);margin:20px 0 8px}
+.label{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin:16px 0 8px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);margin:0 0 12px;overflow:hidden}
+.card summary{list-style:none;cursor:pointer;padding:14px 16px}
+.card summary::-webkit-details-marker{display:none}
+.card .kicker{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12px;color:var(--muted);margin-bottom:6px}
+.pill{background:var(--chip);border-radius:999px;padding:2px 8px;font-weight:600}
+.sev{font-weight:700;border-radius:999px;padding:2px 8px;border:1px solid currentColor}
+.sev.high{color:var(--sev-high)} .sev.medium{color:var(--sev-med)} .sev.low{color:var(--sev-low)}
+.card h4{margin:0;font-size:17px;line-height:1.3}
+.card .sum{margin:6px 0 0;color:var(--ink)}
+.card .more{margin-top:8px;font-size:13px;font-weight:600;color:var(--accent)}
+.card[open] .more{display:none}
+.body{padding:0 16px 14px;border-top:1px solid var(--line)}
+.body h5{font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin:14px 0 4px}
+.body p{margin:4px 0}
+.body ul{margin:4px 0;padding-left:18px}
+.body li{margin:3px 0}
+.riskbox{background:var(--accent-soft);border-radius:10px;padding:10px 12px;margin-top:10px;font-size:14px}
+.riskbox b{display:inline-block;min-width:92px}
+.take{border-left:3px solid var(--accent);padding:4px 0 4px 10px;margin-top:12px;font-weight:500}
+.src{font-size:13px;margin-top:10px}
+.src a{margin-right:10px;white-space:nowrap}
+.brief{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 8px}
+.brief .kicker{font-size:12px;color:var(--muted);margin-bottom:3px}
+.brief h4{margin:0 0 3px;font-size:15.5px;line-height:1.35}
+.brief p{margin:2px 0;font-size:14.5px}
+.brief .sowhat{color:var(--muted)}
+.empty{color:var(--muted);font-style:italic;font-size:14px}
+.note{color:var(--muted);font-size:12.5px;margin-top:30px;border-top:1px solid var(--line);padding-top:12px}
+/* calendar sheet */
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;z-index:50;align-items:flex-end;justify-content:center}
+.sheet.show{display:flex}
+.cal{background:var(--surface);width:100%;max-width:420px;border-radius:18px 18px 0 0;
+  padding:16px 16px calc(env(safe-area-inset-bottom) + 18px)}
+@media (min-width:700px){.sheet{align-items:center}.cal{border-radius:18px}}
+.calhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.calhead b{font-size:17px}
+.calhead button,.calclose{border:0;background:var(--chip);color:var(--ink);border-radius:10px;width:36px;height:36px;font-size:18px;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.grid .dow{font-size:12px;color:var(--muted);padding:4px 0}
+.grid button{aspect-ratio:1;border:0;border-radius:10px;background:transparent;color:var(--muted);font:inherit;font-size:15px;opacity:.45}
+.grid button.has{background:var(--chip);color:var(--ink);font-weight:700;opacity:1;cursor:pointer}
+.grid button.sel{background:var(--accent);color:#fff}
+.calfoot{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-size:13px;color:var(--muted)}
+.calfoot button{border:0;background:var(--ink);color:var(--bg);border-radius:10px;padding:8px 12px;font:inherit;font-weight:600;cursor:pointer}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <div class="brand">Risk &amp; AI Daily<small id="subtitle">Loading…</small></div>
+    <button class="datebtn" id="openCal" aria-label="Pick a date">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+      <span id="dateLabel">—</span>
+    </button>
+  </div>
+  <nav class="tabs" id="tabs"></nav>
+</header>
+
+<main id="main"><p class="empty">Loading today's edition…</p></main>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Choose an edition">
+  <div class="cal">
+    <div class="calhead">
+      <button id="prevM" aria-label="Previous month">‹</button>
+      <b id="monthLabel"></b>
+      <button id="nextM" aria-label="Next month">›</button>
+    </div>
+    <div class="grid" id="grid"></div>
+    <div class="calfoot"><span>Bold dates have an edition</span><button id="latestBtn">Latest</button></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+  let dates = [], current = null, viewY, viewM;
+
+  function fmtLong(d){ const [y,m,day]=d.split("-").map(Number);
+    const dt=new Date(Date.UTC(y,m-1,day));
+    return dt.toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"long",year:"numeric",timeZone:"UTC"}); }
+  function fmtShort(d){ const [y,m,day]=d.split("-").map(Number); return day+" "+MONTHS[m-1].slice(0,3)+" "+y; }
+
+  function sources(list){
+    if(!list||!list.length) return "";
+    return '<div class="src">'+list.map(s=>'<a href="'+esc(s.url)+'" target="_blank" rel="noopener">'+esc(s.name)+' ↗</a>').join("")+'</div>';
+  }
+  function ul(items){ return items&&items.length ? "<ul>"+items.map(i=>"<li>"+esc(i)+"</li>").join("")+"</ul>" : ""; }
+
+  function deepCard(d){
+    const r = d.risk||{};
+    return '<details class="card"><summary>'+
+      '<div class="kicker">'+(d.date?'<span>'+esc(d.date)+'</span>':'')+(d.region?'<span class="pill">'+esc(d.region)+'</span>':'')+
+      (r.severity?'<span class="sev '+esc(r.severity.toLowerCase())+'">'+esc(r.severity)+'</span>':'')+'</div>'+
+      '<h4>'+esc(d.title)+'</h4><p class="sum">'+esc(d.summary)+'</p><div class="more">Read the full breakdown ▾</div></summary>'+
+      '<div class="body">'+
+      (d.what_happened?'<h5>What happened</h5><p>'+esc(d.what_happened)+'</p>':'')+
+      (d.why?'<h5>Why it happened</h5><p>'+esc(d.why)+'</p>':'')+
+      (d.how?'<h5>How it happened</h5><p>'+esc(d.how)+'</p>':'')+
+      ((r.category||r.impact)?'<div class="riskbox">'+(r.category?'<div><b>Risk type</b> '+esc(r.category)+'</div>':'')+
+        (r.severity?'<div><b>Severity</b> '+esc(r.severity)+'</div>':'')+(r.impact?'<div><b>Impact</b> '+esc(r.impact)+'</div>':'')+'</div>':'')+
+      (d.controls&&d.controls.length?'<h5>Controls that would have helped</h5>'+ul(d.controls):'')+
+      (d.ai_prevention&&d.ai_prevention.length?'<h5>How AI can help prevent it</h5>'+ul(d.ai_prevention):'')+
+      (d.takeaway?'<div class="take">'+esc(d.takeaway)+'</div>':'')+
+      sources(d.sources)+'</div></details>';
+  }
+  function briefCard(b){
+    return '<div class="brief"><div class="kicker">'+esc(b.date||"")+(b.region?' · '+esc(b.region):'')+'</div>'+
+      '<h4>'+esc(b.title)+'</h4><p>'+esc(b.summary)+'</p>'+(b.so_what?'<p class="sowhat">Why it matters: '+esc(b.so_what)+'</p>':'')+
+      sources(b.sources)+'</div>';
+  }
+  function block(x){
+    let h="";
+    if(x.deep&&x.deep.length){ h+='<div class="label">Big stories</div>'+x.deep.map(deepCard).join(""); }
+    if(x.briefs&&x.briefs.length){ h+='<div class="label">Quick briefings</div>'+x.briefs.map(briefCard).join(""); }
+    if(!h) h='<p class="empty">Nothing fresh enough from reliable sources today.</p>';
+    return h;
+  }
+
+  function render(ed){
+    document.title = "Risk & AI Daily · "+fmtShort(ed.date);
+    $("#dateLabel").textContent = fmtShort(ed.date);
+    $("#subtitle").textContent = fmtLong(ed.date);
+    let h='<div class="edhead"><h1>'+esc(ed.title||"Today's briefing")+'</h1><div class="meta">Edition for '+esc(fmtLong(ed.date))+
+      (ed.coverage?' · Covers '+esc(ed.coverage):'')+'</div></div>';
+    if(ed.at_a_glance&&ed.at_a_glance.length) h+='<div class="glance"><h2>At a glance</h2>'+ul(ed.at_a_glance)+'</div>';
+    const tabs=[];
+    (ed.sections||[]).forEach(s=>{
+      tabs.push([s.id,s.short||s.title]);
+      h+='<section class="sec" id="'+esc(s.id)+'"><h2>'+esc(s.title)+'</h2>'+(s.intro?'<p class="intro">'+esc(s.intro)+'</p>':'');
+      if(s.subsections) s.subsections.forEach(ss=>{ h+='<h3 class="sub">'+esc(ss.title)+'</h3>'+block(ss); });
+      else h+=block(s);
+      h+='</section>';
+    });
+    if(ed.note) h+='<p class="note">'+esc(ed.note)+'</p>';
+    $("#main").innerHTML=h;
+    $("#tabs").innerHTML=tabs.map(([id,t],i)=>'<button data-id="'+esc(id)+'"'+(i===0?' class="on"':'')+'>'+esc(t)+'</button>').join("");
+    $("#tabs").querySelectorAll("button").forEach(b=>b.onclick=()=>{
+      $("#tabs").querySelectorAll("button").forEach(x=>x.classList.remove("on")); b.classList.add("on");
+      document.getElementById(b.dataset.id).scrollIntoView({behavior:"smooth",block:"start"});
+    });
+    window.scrollTo(0,0);
+  }
+
+  async function load(date){
+    current=date;
+    try{
+      const r=await fetch("editions/"+date+".json",{cache:"no-store"});
+      if(!r.ok) throw new Error(r.status);
+      render(await r.json());
+      if(location.hash.slice(1)!==date) history.replaceState(null,"","#"+date);
+    }catch(e){ $("#main").innerHTML='<p class="empty">Couldn\'t load the edition for '+esc(date)+'.</p>'; }
+  }
+
+  function drawCal(){
+    $("#monthLabel").textContent=MONTHS[viewM]+" "+viewY;
+    const first=new Date(Date.UTC(viewY,viewM,1)).getUTCDay(); // 0 Sun
+    const offset=(first+6)%7; // Monday first
+    const days=new Date(Date.UTC(viewY,viewM+1,0)).getUTCDate();
+    const set=new Set(dates);
+    let h=["M","T","W","T","F","S","S"].map(d=>'<div class="dow">'+d+'</div>').join("");
+    for(let i=0;i<offset;i++) h+='<div></div>';
+    for(let d=1;d<=days;d++){
+      const iso=viewY+"-"+String(viewM+1).padStart(2,"0")+"-"+String(d).padStart(2,"0");
+      const has=set.has(iso);
+      h+='<button '+(has?'class="has'+(iso===current?' sel':'')+'" data-d="'+iso+'"':'disabled')+'>'+d+'</button>';
+    }
+    $("#grid").innerHTML=h;
+    $("#grid").querySelectorAll("button.has").forEach(b=>b.onclick=()=>{ closeCal(); load(b.dataset.d); });
+  }
+  function openCal(){ const [y,m]=(current||dates[0]).split("-").map(Number); viewY=y; viewM=m-1; drawCal(); $("#sheet").classList.add("show"); }
+  function closeCal(){ $("#sheet").classList.remove("show"); }
+  $("#openCal").onclick=openCal;
+  $("#sheet").onclick=e=>{ if(e.target.id==="sheet") closeCal(); };
+  $("#prevM").onclick=()=>{ viewM--; if(viewM<0){viewM=11;viewY--;} drawCal(); };
+  $("#nextM").onclick=()=>{ viewM++; if(viewM>11){viewM=0;viewY++;} drawCal(); };
+  $("#latestBtn").onclick=()=>{ closeCal(); load(dates[0]); };
+  window.addEventListener("hashchange",()=>{ const d=location.hash.slice(1); if(d&&d!==current&&dates.includes(d)) load(d); });
+
+  fetch("editions/index.json",{cache:"no-store"}).then(r=>r.json()).then(idx=>{
+    dates=(idx.dates||[]).slice().sort().reverse();
+    const want=location.hash.slice(1);
+    load(dates.includes(want)?want:dates[0]);
+  }).catch(()=>{ $("#main").innerHTML='<p class="empty">No editions yet.</p>'; });
+})();
+</script>
+</body>
+</html>

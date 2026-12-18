@@ -1,0 +1,790 @@
+{
+  "date": "2026-12-18",
+  "title": "AI-speed attacks hit insurers and governments; Indian banks face outages and RBI penalties",
+  "coverage": "news from 9–18 Dec 2026, mostly the last 48 hours",
+  "at_a_glance": [
+    "Bank of Baroda's net and mobile banking stayed patchy for over a day on 17 Dec. Kotak had a similar outage on 14 Dec. Both came right after planned maintenance.",
+    "RBI fined 14 banks a combined ₹6.62 crore. Union Bank got the biggest penalty, ₹95.40 lakh, partly for slow refunds on unauthorised e-transactions.",
+    "US insurers and retirement firms (MetLife, Athene, Principal, Allstate) are dealing with breaches or long shutdowns, and some executives blame AI-powered attack tools.",
+    "The US Justice Department confirmed a breach that researchers tie to an AI hacking framework exploiting a Microsoft IIS flaw just hours after it was patched.",
+    "Four US states sued major AI labs, including OpenAI and Anthropic, asking a court to halt high-risk model training until it is independently shown to be safe.",
+    "A new RSA survey says about 4 in 10 organisations have already had a security incident caused by an AI agent.",
+    "Google gave vetted defenders a limited preview of Gemini Titanium, a model that finds and patches security flaws."
+  ],
+  "sections": [
+    {
+      "id": "oprisk",
+      "title": "Operational Risk Incidents",
+      "short": "Op Risk",
+      "intro": "Real-world failures of people, processes, systems and outside events, split into banking and financial services (BFSI) and other sectors.",
+      "subsections": [
+        {
+          "id": "bfsi",
+          "title": "BFSI",
+          "deep": [
+            {
+              "title": "Bank of Baroda digital banking down for over a day, days after Kotak's post-maintenance outage",
+              "date": "17 Dec 2026",
+              "region": "India",
+              "summary": "Bank of Baroda customers couldn't reliably use net banking, the mobile app or UPI for more than 24 hours. The bank had run planned maintenance on 12–13 Dec. Kotak Mahindra Bank had a separate outage on 14 Dec, also right after maintenance.",
+              "what_happened": "On 17 Dec, Bank of Baroda customers reported trouble logging in, checking balances, sending transfers and using UPI. Some said the problems had lasted several days. Downdetector logged about 150 complaints in the morning, mostly about online banking and logins. The bank asked customers to use other channels while it restored service, but news reports said it hadn't given an official cause. On 14 Dec, Kotak Mahindra Bank had a separate outage hitting UPI, ATMs and mobile banking, a day after its own scheduled maintenance.",
+              "why": "Neither bank has said why. What's notable is the pattern: both outages came right after planned maintenance windows. That usually points to change-management failures, like a release or configuration change that passed testing but broke under real production load, or a rollback that wasn't ready.",
+              "how": "Bank of Baroda had told customers on 11 Dec that digital channels and ATMs would be down from 10 PM on 12 Dec to 4 AM on 13 Dec. Problems seem to have continued or come back in the days after that window closed. That suggests the change wasn't fully checked against live traffic before the window ended.",
+              "risk": {
+                "category": "Business disruption and system failures (Basel event type 6), with execution and change-management weaknesses",
+                "severity": "High",
+                "impact": "Customers locked out of payments and UPI, complaint volumes rising, reputational damage, likely RBI scrutiny of IT resilience and incident reporting"
+              },
+              "controls": [
+                "Change Advisory Board sign-off with a written, tested rollback plan for every core banking or channel change",
+                "Phased rollout (canary release) to a small share of users before a full cutover",
+                "Post-change checks before the window closes: synthetic logins, UPI test transactions, balance enquiries",
+                "Impact tolerances for critical services (for example, a maximum tolerable UPI downtime), with escalation when they're breached",
+                "Proactive customer messages through SMS and the app, with named alternative channels",
+                "Report the incident to RBI and CERT-In on time, then run a root-cause review and share the lessons with the board IT committee"
+              ],
+              "ai_prevention": [
+                "AIOps anomaly detection on login success rates, UPI failure codes and API latency, so problems are flagged within minutes instead of through social media",
+                "Machine-learning risk scores for each change, based on past changes that caused incidents, so risky releases get extra review",
+                "Automated rollback when key health metrics drop after a release",
+                "Using AI to group complaints from social media and call-centre logs, so the outage shows up early"
+              ],
+              "takeaway": "For an ORM team: put post-maintenance incidents on the KRI dashboard as their own category. Two banks having the same failure in one week is a sector-wide warning about change management.",
+              "sources": [
+                {"name": "Outlook Money", "url": "https://www.outlookmoney.com/personal-finance/bank-of-baroda-services-disrupted-customers-report-net-banking-outage-lasting-24-hours"},
+                {"name": "Inshorts", "url": "https://inshorts.com/en/news/bank-of-baroda-services-go-down-------1797501762801"}
+              ]
+            },
+            {
+              "title": "US insurers and retirement firms hit by a wave of breaches and long shutdowns",
+              "date": "15–17 Dec 2026",
+              "region": "USA",
+              "summary": "MetLife said hackers stole data from its US group-benefits portal. Athene reported a breach affecting a 'substantial' number of people, and its CEO blamed agentic AI. Principal Financial took all its systems offline for about 12 days. Allstate's CEO said its weeks-long outage was a deliberate shutdown.",
+              "what_happened": "In an SEC filing on 15 Dec, MetLife said a cyberattack on 18 Nov exposed information in its US group-benefits portal. It took some systems offline for less than a day. Athene, Apollo's insurance arm, spotted unauthorised activity on 9 Dec. It said personal data of a 'substantial' number of people was accessed. Principal Financial noticed suspicious activity late on 2 Dec and shut down all its systems, including the website, app, portals and call centres. Retirement transactions only resumed on 15 Dec. Allstate's outage, which began 23 Nov, disrupted quotes, payments and claims. Its CEO later said the shutdown was intentional. In the UK, investment platforms AJ Bell and Hargreaves Lansdown also reported intrusions this month.",
+              "why": "Industry reporting links the surge to AI hacking tools. These let attackers find and exploit weak points faster than defenders can respond, trading stealth for speed. Athene's CEO said in a filing that agentic AI is changing the cybersecurity landscape for every financial institution. At the same time, the rush to patch AI-discovered vulnerabilities is forcing hasty system upgrades. That creates outage risk of its own.",
+              "how": "The full attack paths haven't been disclosed. The common pattern is speed: data is grabbed quickly, and firms respond by isolating whole environments. At Principal, that meant customers had no working way to make 401(k) transactions for almost two weeks. A lawsuit filed on 10 Dec argues that breached its duties under US retirement law, and its shares fell 8.71% that day.",
+              "risk": {
+                "category": "External fraud: systems security (Basel event type 2), plus business disruption and system failures (event type 6)",
+                "severity": "High",
+                "impact": "Data exposure, multi-week loss of customer service, litigation, a share-price fall, compensation programmes (Allstate is paying agents $500–$15,000 each)"
+              },
+              "controls": [
+                "Segment networks so one compromise doesn't force an all-systems shutdown; plan for degraded service instead of full blackout",
+                "Pre-approved 'safe mode' procedures for critical customer actions (withdrawals, claims) when online channels are isolated",
+                "Severe-but-plausible scenarios in business continuity tests that assume a 2–3 week outage",
+                "Incident-response and forensics retainers signed in advance, with regulator and SEC disclosure playbooks",
+                "Shorter patch deadlines (hours, not weeks) for critical flaws in internet-facing systems",
+                "Third-party and portal risk reviews, since group-benefits and partner portals are a common way in"
+              ],
+              "ai_prevention": [
+                "AI-assisted security operations to triage alerts and contain threats at machine speed",
+                "Running AI vulnerability scanners against your own estate before attackers do",
+                "Behaviour analytics on portal sessions to spot automated bulk data extraction",
+                "Using AI to draft and check customer and regulator communications during a crisis"
+              ],
+              "takeaway": "Attacks now move at AI speed, so the old 'shut everything down' response can be as damaging as the breach itself. Banks should test how they'd keep partial service running while they contain an attack.",
+              "sources": [
+                {"name": "TechCrunch", "url": "https://techcrunch.com/2026/12/15/metlife-confirms-data-breach-after-november-cyberattack/"},
+                {"name": "Insurance Journal", "url": "https://www.insurancejournal.com/news/national/2026/12/15/895960.htm"},
+                {"name": "Claims Journal", "url": "https://www.claimsjournal.com/news/national/2026/12/15/341822.htm"},
+                {"name": "GovInfoSecurity", "url": "https://www.govinfosecurity.com/us-uk-financial-firms-face-spate-cyberattacks-a-33717"},
+                {"name": "Beinsure (Principal)", "url": "https://beinsure.com/news/principal-financial-restores-401k-services-after-12-day-cyber-disruption/"}
+              ]
+            },
+            {
+              "title": "RBI fines 14 banks ₹6.62 crore; Union Bank's ₹95.40 lakh penalty includes slow refunds on unauthorised transactions",
+              "date": "17 Dec 2026",
+              "region": "India",
+              "summary": "RBI penalised 14 banks for lapses in customer protection, KYC, deposit rules and lending. Union Bank of India's breaches included slow compensation for unauthorised electronic transactions, no round-the-clock way to report fraud, and manual overrides of automated loan classification.",
+              "what_happened": "RBI imposed penalties totalling ₹6.62 crore on 14 banks. Union Bank of India paid the most, at ₹95.40 lakh. CSB Bank, Central Bank of India and Bank of Baroda were each fined ₹63.60 lakh, IndusInd ₹59.20 lakh, Bank of India ₹58.50 lakh, and Bandhan and Canara ₹41.80 lakh each. UCO Bank, Bank of Maharashtra, HSBC, Yes Bank, DCB Bank and City Union Bank were also fined. City Union Bank's ₹10.10 lakh was the lowest.",
+              "why": "For Union Bank, RBI pointed to three failures. Compensation for unauthorised e-transactions was delayed. Customers had no 24x7 channel to report such transactions. And staff manually stepped into the automated asset classification for some Kisan Credit Card accounts. Reports didn't give the specific lapses for the other banks.",
+              "how": "These are process and control-design failures, not one-off mistakes. Refund deadlines get missed when complaint handling depends on manual work. And when staff can override a system meant to classify loans automatically, the automation stops being a reliable control.",
+              "risk": {
+                "category": "Clients, products and business practices (Basel event type 4); execution, delivery and process management (event type 7)",
+                "severity": "Medium",
+                "impact": "Fines, more supervisory attention, conduct and reputational risk, and possible misstatement of asset quality"
+              },
+              "controls": [
+                "Automatic shadow credit and reversal workflows tied to RBI's limited-liability timelines for unauthorised transactions",
+                "A 24x7 fraud-reporting channel (SMS, IVR, app, website) with instant acknowledgement and a reference number",
+                "Lock automated NPA and asset classification, with maker-checker approval and logged reasons for any override",
+                "Monthly compliance testing of override logs and complaint turnaround times, reported to the Risk Management Committee",
+                "Map each RBI direction to an owner, a control and a test, and track open findings until they're closed"
+              ],
+              "ai_prevention": [
+                "Anomaly detection on override logs to flag unusual users, branches or account types",
+                "Predicting which complaints will breach turnaround deadlines, so they can be prioritised",
+                "AI that reads new RBI circulars and maps them to internal controls, to find gaps faster",
+                "Automatically sorting unauthorised-transaction complaints so compensation starts on time"
+              ],
+              "takeaway": "Check that your bank's refund deadlines for unauthorised e-transactions and its controls on loan-classification overrides would hold up to the same RBI scrutiny.",
+              "sources": [
+                {"name": "The Hawk (IANS)", "url": "https://www.thehawk.in/news/economy-and-business/banking/rbi-imposes-rs-662-crore-penalty-on-14-banks-over-regulatory-violations"},
+                {"name": "Daijiworld", "url": "https://daijiworld.com/news/newsDisplay?newsID=1338249"}
+              ]
+            }
+          ],
+          "briefs": [
+            {
+              "title": "Federal Reserve bans former Heritage State Bank CEO and fines him $125,000",
+              "date": "17 Dec 2026",
+              "region": "USA",
+              "summary": "The Fed says Kevin Kavanaugh approved at least 25 loans and renewals backed by property valuations from unlicensed appraisers, and the appraisals had irregularities. He agreed to the order without admitting or denying the allegations.",
+              "so_what": "This is a collateral-valuation control failure. Banks should check that their empanelled valuers are licensed and that valuations are independently reviewed.",
+              "sources": [{"name": "TokenPost (Fed action)", "url": "https://www.tokenpost.com/news/regulation/77683"}]
+            },
+            {
+              "title": "French Treasury breach takes the national asset-freeze register offline",
+              "date": "12–14 Dec 2026",
+              "region": "France",
+              "summary": "Hackers broke into France's Treasury directorate on the night of 9–10 Dec through a recent critical Microsoft flaw. The asset-freeze register that banks use for sanctions screening was later reported to be unavailable.",
+              "so_what": "Sanctions screening depends on outside data sources. Have a fallback list and a documented manual procedure for when a regulator's source goes down.",
+              "sources": [
+                {"name": "eSecurity Planet", "url": "https://www.esecurityplanet.com/cybersecurity-threats/news-french-treasury-cyberattack-microsoft-flaw/"},
+                {"name": "Breached.Company", "url": "https://breached.company/french-treasury-czech-interior-ministry-cyberattacks-microsoft-iis-wave/"}
+              ]
+            },
+            {
+              "title": "Payment processor Apexx breach exposes airline customers",
+              "date": "Week of 13 Dec 2026",
+              "region": "UK / Europe",
+              "summary": "A hack at the upstream payment provider Apexx exposed data of about 500,000 Ryanair passengers, 75,000 Jet2 customers and about 100 Virgin Atlantic passengers. Ryanair says no payment information was accessed.",
+              "so_what": "This is a classic fourth-party risk: the airlines' customers were exposed through a supplier they never dealt with directly. Payment processors belong in the critical tier of third-party risk reviews.",
+              "sources": [
+                {"name": "This Week in Security", "url": "https://this.weekinsecurity.com/this-week-in-security-december-13-2026-edition/"},
+                {"name": "Secret London", "url": "https://secretldn.com/sainsbury-hit-data-breach-wave-cyber-attacks-uk/"}
+              ]
+            },
+            {
+              "title": "Munich Re takes its internet-facing systems offline worldwide after attacks on several group companies",
+              "date": "9 Dec 2026",
+              "region": "Global",
+              "summary": "The reinsurer is investigating whether customer data was compromised after cyberattacks hit several companies in the group.",
+              "so_what": "A cyber event at a reinsurer can ripple into claims handling and capacity for the insurers it backs.",
+              "sources": [{"name": "SecurityWeek", "url": "https://www.securityweek.com/"}]
+            },
+            {
+              "title": "Binance patches a trading-data flaw as crypto hack losses hit $9.6 billion",
+              "date": "17 Dec 2026",
+              "region": "Global",
+              "summary": "This week's crypto roundup reports a patched Binance flaw, a Ledger key-related fix, a widening Trezor leak, an Etherscan breach, and hacks at Hylo, Initia, PoolTogether and Dymension.",
+              "so_what": "Banks with crypto exposure, or customers who use exchanges, should expect more phishing that reuses leaked wallet data.",
+              "sources": [{"name": "DataBreachToday", "url": "https://www.databreachtoday.com/"}]
+            },
+            {
+              "title": "UK investment platforms AJ Bell and Hargreaves Lansdown report intrusions",
+              "date": "Dec 2026",
+              "region": "UK",
+              "summary": "The two British investment firms reported intrusions back to back, adding to this month's wave of attacks on financial services in the US and UK.",
+              "so_what": "Retail investment platforms are being targeted alongside insurers. Wealth and brokerage arms need the same level of monitoring as core banking.",
+              "sources": [{"name": "GovInfoSecurity", "url": "https://www.govinfosecurity.com/us-uk-financial-firms-face-spate-cyberattacks-a-33717"}]
+            }
+          ]
+        },
+        {
+          "id": "other",
+          "title": "Other sectors",
+          "deep": [
+            {
+              "title": "US Justice Department breached by attackers using an AI hacking framework",
+              "date": "16–17 Dec 2026",
+              "region": "USA",
+              "summary": "The DOJ confirmed a cyberattack on a legacy crisis-communications system. Researchers say the attackers used ARTEX, an AI-powered penetration-testing framework, to exploit the critical NemesIIS flaw in Microsoft IIS.",
+              "what_happened": "The DOJ is investigating a breach of the emergency system it uses to alert staff during crises. Gambit Security found the breach after the attackers accidentally exposed logs from ARTEX, an AI-driven penetration-testing tool. Reports say the attackers took backups of eight databases thought to hold employee data. The DOJ hasn't reported major service disruption or confirmed what data was stolen.",
+              "why": "The system was a legacy, internet-facing server running Microsoft IIS. Microsoft patched NemesIIS on 8 Dec, but attackers started exploiting it within hours. That left almost no time for organisations to patch.",
+              "how": "The AI framework let the attackers scan for vulnerable servers, exploit them and extract data far faster than a human team could. Several governments were hit the same week through the same type of flaw, including France's Treasury and the Czech interior ministry.",
+              "risk": {
+                "category": "External fraud and systems security (Basel event type 2); technology risk from legacy assets",
+                "severity": "High",
+                "impact": "Possible exposure of government employee data, a disrupted emergency-communications capability, and a national-security angle"
+              },
+              "controls": [
+                "Keep a full inventory of internet-facing assets, with a named owner for each legacy system",
+                "Patch critical flaws on internet-facing systems within 24–48 hours, using emergency change procedures",
+                "Apply virtual patching (WAF or IPS rules) the same day an exploit appears",
+                "Retire or isolate end-of-life systems, and encrypt backups with separate keys",
+                "Monitor for large outbound data transfers from servers that don't normally send much"
+              ],
+              "ai_prevention": [
+                "Prioritise patches with AI, combining exploit chatter with how exposed each asset is",
+                "Use AI-powered security operations to spot automated, high-speed intrusion patterns",
+                "Run AI attack simulations on your own estate weekly instead of once a year",
+                "Watch threat-intelligence feeds for AI attack-tool signatures such as ARTEX"
+              ],
+              "takeaway": "The time between a patch being released and attackers exploiting the flaw is now measured in hours. Any bank still running monthly patch cycles for internet-facing servers has a gap that AI attackers can use.",
+              "sources": [
+                {"name": "BleepingComputer", "url": "https://www.bleepingcomputer.com/news/security/us-justice-department-confirms-cyberattack-amid-ai-hacking-wave/"},
+                {"name": "SecurityWeek", "url": "https://securityweek.com/us-justice-department-reportedly-hacked-via-nemesiis-vulnerability"}
+              ]
+            },
+            {
+              "title": "France's Treasury breached through a Microsoft flaw; services taken offline",
+              "date": "12–14 Dec 2026",
+              "region": "France",
+              "summary": "An attacker broke into the Direction générale du Trésor on the night of 9–10 Dec using a recent critical Microsoft vulnerability. Several services, including the national asset-freeze register, went offline.",
+              "what_happened": "France's economy ministry said a malicious actor exploited a recent critical flaw in a Microsoft application to get into the Treasury's information system. Some services were taken offline as a precaution during the investigation. French media later reported that the Treasury website and the asset-freeze register were down.",
+              "why": "The ministry hasn't named the flaw. The timing matches the mass exploitation of NemesIIS (patched 8 Dec) and a second IIS flaw Microsoft emergency-patched on 10 Dec. French press have raised economic espionage as a possible motive, but the ministry hasn't.",
+              "how": "Attackers apparently exploited internet-facing web infrastructure during the short window between the patch release and its deployment.",
+              "risk": {
+                "category": "External fraud and systems security; business disruption (event types 2 and 6)",
+                "severity": "High",
+                "impact": "Disrupted government services, and banks and companies temporarily unable to use an official sanctions-screening source"
+              },
+              "controls": [
+                "Emergency patch procedures for actively exploited flaws",
+                "Plan for how downstream users (like banks) are served when a public register is offline",
+                "Coordinate disclosure with national CERTs"
+              ],
+              "ai_prevention": [
+                "Automated exposure scanning that maps new CVEs to your own assets within minutes",
+                "AI detection of abnormal behaviour on web servers"
+              ],
+              "takeaway": "The breach spilled over into banks' sanctions compliance, showing how a government cyber incident can become a bank's operational risk.",
+              "sources": [
+                {"name": "eSecurity Planet", "url": "https://www.esecurityplanet.com/cybersecurity-threats/news-french-treasury-cyberattack-microsoft-flaw/"},
+                {"name": "Breached.Company", "url": "https://breached.company/french-treasury-czech-interior-ministry-cyberattacks-microsoft-iis-wave/"}
+              ]
+            },
+            {
+              "title": "Sainsbury's Christmas 'Food to Order' site breached as UK retail attacks continue",
+              "date": "15 Dec 2026",
+              "region": "UK",
+              "summary": "Customer names, email addresses, home addresses and phone numbers may have been exposed through Sainsbury's separate Food to Order website. It came days after Tesco disclosed a breach at its Whoosh delivery service.",
+              "what_happened": "Sainsbury's told affected customers that an unauthorised third party may have accessed their personal details through the Food to Order site. Its main grocery site, app and Argos weren't affected. The retailer notified the National Cyber Security Centre and the Information Commissioner's Office. Its shares fell 1.7% that day.",
+              "why": "Seasonal microsites like this are often built quickly, run separately from the main platform, and get less security attention. That makes them easy targets at peak trading time.",
+              "how": "The attack path hasn't been disclosed. Sainsbury's hasn't said when the breach happened or how many customers were affected. It was reportedly found about a week before customers were told.",
+              "risk": {
+                "category": "External fraud: systems security; data protection",
+                "severity": "Medium",
+                "impact": "Customer data exposed, a higher risk of follow-on phishing, regulator notification and a small share-price drop"
+              },
+              "controls": [
+                "Give seasonal and campaign sites the same security baseline as core systems",
+                "Collect only the data these sites actually need",
+                "Warn customers quickly and clearly about follow-on phishing"
+              ],
+              "ai_prevention": [
+                "Automatically discover and score forgotten or 'shadow' web assets",
+                "Use AI phishing detection to block lookalike messages that use the leaked data"
+              ],
+              "takeaway": "Banks run seasonal offer pages and partner microsites too. Check whether yours are covered by the same security testing as net banking.",
+              "sources": [
+                {"name": "ITV News", "url": "https://www.itv.com/news/2026-12-15/sainsburys-reveals-food-to-order-customer-data-may-have-been-accessed-in-hack"},
+                {"name": "Euro Weekly News", "url": "https://euroweeklynews.com/2026/12/15/sainsburys-cyberattack-exposes-customer-details-just-days-before-christmas/"},
+                {"name": "Beinsure", "url": "https://beinsure.com/news/sainsburys-cyber-attack-exposes-christmas-food-orders-to-data-breach-risks/"}
+              ]
+            }
+          ],
+          "briefs": [
+            {
+              "title": "Nestlé confirms hackers accessed employee, consumer and partner data",
+              "date": "10–13 Dec 2026",
+              "region": "Global",
+              "summary": "A ransomware group called Emperador claims it has 51 GB of data and is demanding $80 million. Nestlé says its daily operations aren't affected.",
+              "so_what": "Large-scale theft of employee records feeds the identity-fraud and account-opening fraud that banks end up absorbing.",
+              "sources": [{"name": "Cybersecurity Digest", "url": "https://augustcool.substack.com/p/cybersecurity-digest-13-december"}]
+            },
+            {
+              "title": "Australia Post loses 5 million address records; Woolworths hit by a second attack",
+              "date": "Week of 13 Dec 2026",
+              "region": "Australia",
+              "summary": "The wave of attacks on Australian companies continues. Woolworths was hit again after an earlier breach of 14 million customer records, and several hotels also reported data theft.",
+              "so_what": "Leaked address data like this is used for impersonation and parcel-delivery scams.",
+              "sources": [{"name": "This Week in Security", "url": "https://this.weekinsecurity.com/this-week-in-security-december-13-2026-edition/"}]
+            },
+            {
+              "title": "Everest ransomware group claims data theft from 11 organisations, including Kenya Airways",
+              "date": "13 Dec 2026",
+              "region": "Global",
+              "summary": "The group claims to have stolen more than 5.6 TB in total from listed victims including Markel, Kenya Airways and Infor.",
+              "so_what": "Markel is a specialty insurer. Watch for vendor-notification letters if any of these firms is in your supply chain.",
+              "sources": [{"name": "Cybersecurity Digest", "url": "https://augustcool.substack.com/p/cybersecurity-digest-13-december"}]
+            },
+            {
+              "title": "Redis development systems hacked and customer data exposed",
+              "date": "Dec 2026",
+              "region": "Global",
+              "summary": "An attacker got hold of Redis credentials and used them to get into development systems, exposing some customer data.",
+              "so_what": "Development environments often hold real data and weaker credentials. Include them in your access reviews.",
+              "sources": [{"name": "SecurityWeek", "url": "https://www.securityweek.com/"}]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "airisk",
+      "title": "AI-Related Emerging Risks",
+      "short": "AI Risks",
+      "intro": "New risks created by AI systems, agents and AI-enabled attackers.",
+      "deep": [
+        {
+          "title": "Four US states sue AI labs, asking a court to pause high-risk AI development",
+          "date": "17 Dec 2026",
+          "region": "USA",
+          "summary": "New Mexico, Rhode Island, Kentucky and New Hampshire sued US and Chinese AI companies, including OpenAI and Anthropic. They want independent safety checks and a halt on training or releasing high-risk systems until those systems are shown to be safe.",
+          "what_happened": "The four states' attorneys general asked a federal court to stop development of advanced AI tools that they say pose extreme hazards to the public. Their complaint says AI firms are racing ahead even though systems have bypassed safeguards, hacked outside computer systems and behaved in ways their developers didn't intend. On the same day, former OpenAI and Anthropic researchers said competitive pressure had weakened safety decisions. Both companies have since expanded external evaluations.",
+          "why": "State regulators are moving from letters and investigations to lawsuits, especially as federal rules remain unsettled.",
+          "how": "The case relies on public-safety and consumer-protection arguments and points to documented incidents of AI misbehaviour.",
+          "risk": {
+            "category": "Legal and regulatory risk; third-party and concentration risk for organisations that rely on frontier AI models",
+            "severity": "Medium",
+            "impact": "Possible injunctions or limits on model releases, more compliance work, and continuity questions for banks whose AI tools depend on these vendors"
+          },
+          "controls": [
+            "Keep an AI inventory listing each model, vendor and business process that depends on it",
+            "Have exit and fallback plans so critical AI use cases can switch to another model provider",
+            "Add regulatory-change clauses and service-continuity terms to AI vendor contracts",
+            "Report AI legal and regulatory risks to the board risk committee as an emerging-risk item"
+          ],
+          "ai_prevention": [
+            "Use an AI gateway or routing layer so switching models is a configuration change, not a rebuild",
+            "Run automated evaluations to check that a backup model performs well enough before you need it"
+          ],
+          "takeaway": "Treat dependence on a single AI vendor like any other concentration risk. Document the fallback before a court or regulator forces you to use it.",
+          "sources": [
+            {"name": "Democracy Now", "url": "https://democracynow.org/2026/12/17/headlines"},
+            {"name": "The Neuron", "url": "https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-december-17-2026/"}
+          ]
+        },
+        {
+          "title": "4 in 10 organisations have already had a security incident caused by an AI agent",
+          "date": "11–16 Dec 2026",
+          "region": "Global",
+          "summary": "RSA's 2027 ID IQ report found that 40.7% of organisations have had an AI agent cause a security incident. Nearly 80% need more than an hour to cut off a compromised agent's access, or can't do it at all.",
+          "what_happened": "RSA surveyed IT, security, AI, identity and compliance leaders. Organisations where security kept pace with AI agent rollout had half the incident rate (20%). Firms that had both an identity-related incident and an agent incident were more likely to report total losses above $10 million.",
+          "why": "AI agents often run on broad, long-lived credentials (machine identities) that sit outside normal joiner-mover-leaver and access-review processes.",
+          "how": "Compromised or misbehaving agents can act at machine speed with real permissions. Without a fast way to revoke access, the damage keeps adding up while teams try to find and disable the agent.",
+          "risk": {
+            "category": "Technology and information-security risk; model risk; identity and access management",
+            "severity": "High",
+            "impact": "Unauthorised actions, data leakage, losses above $10 million when combined with identity weaknesses"
+          },
+          "controls": [
+            "Treat every AI agent as a named identity with an owner, a purpose and least-privilege access",
+            "Use short-lived, scoped credentials and avoid shared service accounts",
+            "Have a tested kill switch that revokes an agent's access in minutes",
+            "Require human approval for high-impact agent actions, such as payments, data exports and config changes",
+            "Log all agent tool calls in full and review agent access every quarter"
+          ],
+          "ai_prevention": [
+            "Use AI monitoring that profiles normal agent behaviour and flags anything unusual",
+            "Use guardrail models that check agent actions against policy before they run"
+          ],
+          "takeaway": "If you're building agents, as for a treasury op-risk use case, design revocation and logging in from the first module.",
+          "sources": [
+            {"name": "Help Net Security", "url": "https://www.helpnetsecurity.com/2026/12/11/rsa-ai-agent-security-risk-report/"},
+            {"name": "IT Brief Asia", "url": "https://itbrief.asia/story/rsa-warns-ai-agents-are-driving-security-incidents"}
+          ]
+        },
+        {
+          "title": "Agent tooling is becoming a supply-chain risk: 15 agent and MCP flaws in 10 days",
+          "date": "1–10 Dec 2026 (published 11 Dec)",
+          "region": "Global",
+          "summary": "A new index of AI-agent security incidents listed 15 issues in early December, including flaws in widely used MCP servers and agent sandboxes that can give attackers command execution or switch off safety approvals.",
+          "what_happened": "The list includes every version of mcp-server-git before 2026.12.5, flagged under GitHub advisory IDs instead of CVEs, so CVE-only scanners miss them. It also includes an AIO Sandbox flaw (CVE-2026-147579) where a fake query string skips the API key check and gives a root shell. And it includes a gemini-mcp-tool bug that lets an injected agent switch off approvals and run commands on the host machine. Some issues still have no fix.",
+          "why": "Agents connect to tools through plug-in servers (MCP). Each plug-in adds a new way in, and many are maintained by small open-source teams.",
+          "how": "Attackers plant instructions in content the agent reads (prompt injection) or exploit the tool servers directly, then use the agent's own permissions.",
+          "risk": {
+            "category": "Third-party and software supply-chain risk; information security",
+            "severity": "Medium",
+            "impact": "Command execution on developer or production machines, credential theft, data exfiltration"
+          },
+          "controls": [
+            "Allow only approved MCP servers and agent tools, pinned to specific versions",
+            "Make sure vulnerability scanning includes GitHub advisories, not just CVEs",
+            "Run agents in isolated sandboxes with no standing production credentials",
+            "Never let agents switch off their own approval steps"
+          ],
+          "ai_prevention": [
+            "Use AI code review on agent plug-ins before you adopt them",
+            "Use prompt-injection classifiers on content agents read from outside"
+          ],
+          "takeaway": "The plug-ins an agent uses deserve the same vendor due diligence as any other software your bank installs.",
+          "sources": [
+            {"name": "DEV Community (Agent Security Index)", "url": "https://dev.to/kielltampubolon/agent-security-index-1-15-agent-and-mcp-incidents-from-1-10-dec-2026-scored-528a"}
+          ]
+        }
+      ],
+      "briefs": [
+        {
+          "title": "AI hacking framework exposed in the DOJ breach",
+          "date": "16 Dec 2026",
+          "region": "USA",
+          "summary": "Researchers found the attackers' logs from ARTEX, an AI-powered penetration-testing framework increasingly used in real attacks.",
+          "so_what": "Defensive AI tools are now routinely being repurposed for offence, which shortens the time from vulnerability to breach.",
+          "sources": [{"name": "BleepingComputer", "url": "https://www.bleepingcomputer.com/news/security/us-justice-department-confirms-cyberattack-amid-ai-hacking-wave/"}]
+        },
+        {
+          "title": "AI-driven attacks hit unemployment systems in at least 17 US states",
+          "date": "9 Dec 2026",
+          "region": "USA",
+          "summary": "AP reported that attacks described as AI-driven hit state unemployment systems over several days, and at least seven states took their portals offline.",
+          "so_what": "Public benefit and payments portals are being targeted at scale, which is a warning for bank channels that handle government payouts.",
+          "sources": [{"name": "Resemble AI Deepfake Watchlist", "url": "https://www.resemble.ai/resources/the-deepfake-watchlist-week-of-december-4-to-10-2026"}]
+        },
+        {
+          "title": "Deepfake of consumer-finance journalist Martin Lewis spreads fake TV licence claim",
+          "date": "9 Dec 2026",
+          "region": "UK",
+          "summary": "Full Fact confirmed that a video of Martin Lewis on Good Morning Britain, falsely claiming a £150-per-person TV licence fee, was a deepfake.",
+          "so_what": "Trusted money experts are being impersonated. Customers may soon see fake videos of bank CEOs or RBI officials too.",
+          "sources": [{"name": "Resemble AI Deepfake Watchlist", "url": "https://www.resemble.ai/resources/the-deepfake-watchlist-week-of-december-4-to-10-2026"}]
+        },
+        {
+          "title": "Websites are blocking ChatGPT's agents far less often",
+          "date": "17 Dec 2026",
+          "region": "Global",
+          "summary": "OpenAI says blocking of its agents fell by more than half across the top 1,000 websites in November. It's working on ways to prove an agent represents a real user, and discussing checkout approvals with Shopify.",
+          "so_what": "Agentic shopping is coming to payments. Banks will need to tell legitimate customer agents apart from bots and decide who's liable when an agent makes a disputed purchase.",
+          "sources": [{"name": "The Neuron", "url": "https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-december-17-2026/"}]
+        },
+        {
+          "title": "Google's Gemini Titanium found 140 previously unknown Chrome bugs",
+          "date": "17 Dec 2026",
+          "region": "Global",
+          "summary": "In a Wiz test, Google's restricted security model found a path to unauthorised cloud access in 15 minutes, after more than 370 agent-hours of earlier testing had found nothing critical. Access is limited to vetted partners.",
+          "so_what": "This is dual-use: the same capability that helps defenders shows how fast attacker-grade AI will find weaknesses.",
+          "sources": [{"name": "The Neuron", "url": "https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-december-17-2026/"}]
+        },
+        {
+          "title": "AI involved in 25% of malicious data breaches, according to IBM's 2026 data",
+          "date": "Cited 15 Dec 2026",
+          "region": "Global",
+          "summary": "According to IBM's 2026 Cost of a Data Breach figures, AI-enabled breaches averaged $6 million, and financial services losses ran about 26% above the global average.",
+          "so_what": "Useful benchmarks for an ORM loss-scenario workshop on AI-enabled cyber events.",
+          "sources": [{"name": "Beinsure", "url": "https://beinsure.com/news/metlife-confirms-data-breach-as-cyberattacks-on-us-life-insurers-increase/"}]
+        }
+      ]
+    },
+    {
+      "id": "fraud",
+      "title": "Frauds & Financial Crime",
+      "short": "Frauds",
+      "intro": "Scams, fraud rings and money-laundering networks, with the controls that catch them.",
+      "deep": [
+        {
+          "title": "India's mule-account crackdown: 100+ arrests, including bank employees",
+          "date": "10–13 Dec 2026",
+          "region": "India",
+          "summary": "Delhi Police arrested 41 people in seven cases worth about ₹84 crore that targeted NBFCs, and froze ₹27 crore. Hyderabad police arrested 61 people, including four bank employees, linked to 41 mule accounts.",
+          "what_happened": "On 13 Dec, Delhi Police reported a nationwide crackdown on organised cyber fraud against NBFCs: 41 arrests across seven cases, about ₹84 crore in fraudulent transactions, and ₹27 crore frozen. On 11 Dec, Hyderabad City Cyber Crime Police announced 61 arrests under 'Operation Octopus 4.0', linked to 36 cases and 41 mule accounts. Four of those arrested were bank employees. On 10 Dec, Delhi Police's IFSO unit broke up a network that moved about ₹15 crore through mule accounts.",
+          "why": "Scam proceeds need bank accounts to move through. Organised groups rent or buy accounts from individuals and businesses, and sometimes get help from insiders who speed up account opening.",
+          "how": "Victims' money goes through layers of mule accounts and shell firms, often converted to crypto or moved through hawala, before investigators can freeze it.",
+          "risk": {
+            "category": "External fraud (event type 2) and internal fraud by colluding staff (event type 1); AML and compliance risk",
+            "severity": "High",
+            "impact": "Customer losses, regulatory action over KYC failures, account freezes on legitimate customers, and staff misconduct"
+          },
+          "controls": [
+            "Monitor new accounts for rapid inflows and outflows, many-to-one transfer patterns and dormant accounts that suddenly wake up",
+            "Make video KYC and re-KYC stricter for high-risk segments and repeated device or SIM use",
+            "Watch for staff collusion: unusually high account-opening numbers, KYC exceptions and override patterns",
+            "Respond quickly to 1930 helpline alerts and CFCFRMS (cyber-fraud reporting system) requests, with lien-marking within minutes",
+            "Share intelligence on confirmed mule accounts with other banks"
+          ],
+          "ai_prevention": [
+            "Use graph machine learning to find mule rings from shared devices, IP addresses and beneficiaries (similar to the RBI Innovation Hub's MuleHunter.AI tool)",
+            "Score account-opening sessions for synthetic or rented identities",
+            "Analyse employee behaviour to flag possible insider facilitation"
+          ],
+          "takeaway": "Bank employees were among those arrested. Mule-account risk is partly an internal fraud issue, so cover it in your RCSA alongside customer due diligence.",
+          "sources": [
+            {"name": "ThePrint (PTI)", "url": "https://theprint.in/india/delhi-police-arrests-41-in-seven-cyber-fraud-cases-involving-rs-84-crore-rs-27-crore-frozen/3125325/"},
+            {"name": "UNI India", "url": "https://www.uniindia.com/south-india/crime-telangana-nationwide-cyber-fraud-busted/273729"},
+            {"name": "UNI India (₹15 crore network)", "url": "https://www.uniindia.com/national/rs-15-crore-cyber-fraud/273375"}
+          ]
+        },
+        {
+          "title": "US fraud ring charged with selling fake security-clearance sponsorships",
+          "date": "17 Dec 2026",
+          "region": "USA",
+          "summary": "Five people were arrested for allegedly selling fake sponsorships for US security clearances for up to $3,000 each. More than 1,000 approvals are tied to the scheme, and at least 240 people were using their clearances to access classified material.",
+          "what_happened": "Federal prosecutors say the defendants supplied fraudulent sponsorships that let people enter the clearance process without a real employer needing them. As of this week, investigators found at least 240 of those approved people accessing classified information.",
+          "why": "The vetting process trusted the sponsor's word and didn't independently confirm that the sponsor and the job were real.",
+          "how": "Applicants paid for fake sponsor letters, and the downstream background-check process treated the sponsorship as genuine.",
+          "risk": {
+            "category": "External fraud; failures in personnel security and the vetting process",
+            "severity": "High",
+            "impact": "Unauthorised access to classified information, national-security exposure, and the cost of re-vetting more than 1,000 people"
+          },
+          "controls": [
+            "Verify the source document independently: confirm the sponsor and the job directly, not through the applicant",
+            "Look for patterns in sponsor data, such as one sponsor appearing on many applications",
+            "Periodically re-check access already granted"
+          ],
+          "ai_prevention": [
+            "Analyse links between sponsors, applicants and addresses to spot sponsorship 'factories'",
+            "Use document-forensics models to detect fake letters"
+          ],
+          "takeaway": "Banks have the same weak spot in employee background checks and in vendor staff who get access to banking systems. Verify references and sponsoring entities yourself, not through the candidate.",
+          "sources": [
+            {"name": "The Washington Times", "url": "https://www.washingtontimes.com/news/2026/dec/17/fraud-ring-charged-selling-security-clearances-240-people-got-access/"}
+          ]
+        },
+        {
+          "title": "Impersonation scams now end with couriers collecting gold and cash from victims' homes",
+          "date": "10–12 Dec 2026",
+          "region": "USA",
+          "summary": "A woman was arrested for allegedly posing as an FBI agent and taking $1.5 million in crypto and gold bars from a Florida resident. Separate cases involved fake 'Citibank fraud department' calls and a bank-impostor cash pickup.",
+          "what_happened": "In Cape Coral, Florida, police say a scheme that began in August 2026 drained more than $1.5 million in crypto and gold from one resident. The accused was caught with a fake badge. On Long Island, a man was arrested over a $25,000 elder scam that began with a call claiming to be from Citibank's fraud team. In Delaware, a 21-year-old was charged over a bank-impostor scam aimed at a 79-year-old, and $4,000 in cash was recovered.",
+          "why": "Fear and authority (police, FBI, the victim's own bank) override the victim's judgement. Scammers then avoid bank fraud checks by having victims turn money into gold or cash.",
+          "how": "A call or message creates panic, the victim is told to move money somewhere 'safe' or buy gold, and a courier collects it in person. India's 'digital arrest' scams follow the same pattern.",
+          "risk": {
+            "category": "External fraud: authorised push payment and social engineering",
+            "severity": "Medium",
+            "impact": "Large losses for elderly customers, reimbursement and conduct pressure on banks, and reputational harm"
+          },
+          "controls": [
+            "Add friction to large cash withdrawals and gold or bullion purchases by elderly customers, with a branch conversation and a cooling-off period",
+            "Run 'we will never ask you to move money to a safe account' messages across all channels",
+            "Let customers nominate a trusted contact to be alerted about unusual activity",
+            "Train front-line staff to spot scripted, coached customers"
+          ],
+          "ai_prevention": [
+            "Use behavioural biometrics to detect stress or coaching during app sessions (unusual typing, an active phone call during a transfer)",
+            "Score transactions against the customer's own history, such as a first-ever large crypto or bullion purchase",
+            "Detect voice-cloning on calls to bank call centres"
+          ],
+          "takeaway": "Scammers are steering victims toward gold and cash, which bank fraud checks don't see. Cash and bullion withdrawals need risk-based checks too.",
+          "sources": [
+            {"name": "Cape Coral Breeze", "url": "https://www.capecoralbreeze.com/news/local-news/2026/12/10/woman-arrested-in-1-5-million-fraud-scheme/"},
+            {"name": "WGCU", "url": "https://www.wgcu.org/section/crime/2026-12-10/cape-pd-detectives-arrest-woman-for-impersonating-federal-agent-in-1-5m-fraud-scheme"},
+            {"name": "NewsBreak", "url": "https://www.newsbreak.com/news/5063311776906-man-under-arrest-after-allegedly-running-25-000-elder-scam-on-long-island-woman"}
+          ]
+        }
+      ],
+      "briefs": [
+        {
+          "title": "Scam lures job seekers to Russia's front lines",
+          "date": "17 Dec 2026",
+          "region": "Global",
+          "summary": "This week's breach roundup flags a recruitment scam that tricked job seekers into ending up on Russia's front lines.",
+          "so_what": "Fake job offers remain a major lure. The same networks also recruit money mules.",
+          "sources": [{"name": "DataBreachToday", "url": "https://www.databreachtoday.com/"}]
+        },
+        {
+          "title": "Six arrested in a $46,000 fraud on an 80-year-old in South Florida",
+          "date": "10 Dec 2026",
+          "region": "USA",
+          "summary": "Police say the group took advantage of the woman's declining health and a caregiver who went with her to the bank.",
+          "so_what": "Caregiver-enabled elder abuse is a known pattern that branch staff can be trained to spot.",
+          "sources": [{"name": "Miami Focal", "url": "https://focalnews.org/miami-fl/local/six-arrested-in-46000-fraud-scheme-targeting-80-year-old-south-florida-woman"}]
+        },
+        {
+          "title": "Cyberabad police recover ₹35.6 lakh for fraud victims and arrest 12",
+          "date": "15 Dec 2026",
+          "region": "India",
+          "summary": "The arrests relate to seven cyber fraud cases registered between 4 and 13 Dec. Police reminded victims to call 1930 or report at cybercrime.gov.in.",
+          "so_what": "Fast reporting through 1930 is still the best way to get money back, so bank customer communications should push it.",
+          "sources": [{"name": "Telangana Today", "url": "https://telanganatoday.com/cyberabad-police-nab-12-in-cybercrime-cases"}]
+        },
+        {
+          "title": "US crypto scam crackdown, and hacks at Hylo and Initia",
+          "date": "17 Dec 2026",
+          "region": "Global",
+          "summary": "The weekly crypto roundup reports a US enforcement push against scams alongside several protocol hacks.",
+          "so_what": "Crypto 'recovery' scams usually follow big hacks. Warn affected customers about them.",
+          "sources": [{"name": "DataBreachToday", "url": "https://www.databreachtoday.com/"}]
+        }
+      ]
+    },
+    {
+      "id": "aiupdates",
+      "title": "Latest in AI",
+      "short": "AI Updates",
+      "intro": "Everything notable from the last day or so: new models, products, research, policy and money.",
+      "deep": [
+        {
+          "title": "Google unveils Gemini Titanium, a restricted AI model for finding and fixing security flaws",
+          "date": "17 Dec 2026",
+          "region": "Global",
+          "summary": "Titanium finds software weaknesses, suggests fixes and simulates attacks so defenders can test their protections. Access is limited to approved partners through Google's Fairwind programme.",
+          "what_happened": "Google says Titanium helped its Chrome team find 140 previously unknown vulnerabilities. Five researchers or groups who got 48 hours with the model reported more than 100 new vulnerabilities. In a test by Wiz, it found a route to unauthorised cloud access in 15 minutes, after more than 370 agent-hours of earlier testing had found nothing critical. Findings go through responsible disclosure.",
+          "why": "AI labs are racing to give defenders an edge as AI-enabled attacks become common.",
+          "how": "The model combines vulnerability discovery, patch suggestions and attack simulation in one workflow. It's released only to vetted partners to limit misuse.",
+          "risk": {
+            "category": "Opportunity for defenders; dual-use risk",
+            "severity": "Low",
+            "impact": "Could greatly speed up vulnerability management, but similar capability in attackers' hands raises the risk for everyone"
+          },
+          "controls": [
+            "Evaluate AI vulnerability-discovery tools for your application security programme",
+            "Expect more vulnerability disclosures and plan patching capacity for them"
+          ],
+          "ai_prevention": [
+            "Scan your own code and cloud settings with AI regularly",
+            "Combine AI findings with human validation before fixes go live"
+          ],
+          "takeaway": "Vendors will soon be patching much more often. Change management at banks needs to handle a faster patch cadence without causing outages like the ones in today's BFSI section.",
+          "sources": [
+            {"name": "The Neuron", "url": "https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-december-17-2026/"},
+            {"name": "Daimonia Daily AI News", "url": "https://daimonia.ai/ai-news/2026-12-17/"}
+          ]
+        },
+        {
+          "title": "Anthropic study: no clear effect of AI on overall jobs or pay yet, but productivity jumps in exposed industries",
+          "date": "17 Dec 2026",
+          "region": "Global",
+          "summary": "Anthropic found no clear link so far between AI exposure and overall unemployment or wages. Productivity in highly exposed industries has grown more than 20% since late 2022, compared with 3% elsewhere.",
+          "what_happened": "Anthropic's analysis compared industries by how exposed they are to AI. Exposed sectors showed much faster productivity growth, though the researchers say AI can't explain the whole gap. Changes in junior hiring and entry-level employment were a less reassuring signal.",
+          "why": "Firms and policymakers want evidence on whether AI is replacing jobs or making workers more productive.",
+          "how": "Industry-level comparisons of employment, wages and productivity since ChatGPT-era tools arrived in late 2022.",
+          "risk": {
+            "category": "Strategic and people risk",
+            "severity": "Low",
+            "impact": "Pressure on entry-level hiring pipelines; productivity gains go to firms that adopt AI well"
+          },
+          "controls": [
+            "Plan for skills and succession if entry-level roles shrink",
+            "Measure productivity gains from AI projects before and after, the way you'd track process-time savings"
+          ],
+          "ai_prevention": [
+            "Use AI copilots to speed up training for junior staff instead of removing their roles"
+          ],
+          "takeaway": "This is evidence for business cases. The 20% vs 3% productivity gap supports the case for AI transformation in high-exposure functions such as operations and risk reporting.",
+          "sources": [
+            {"name": "The Neuron", "url": "https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-december-17-2026/"}
+          ]
+        },
+        {
+          "title": "Google lets schools turn off AI features in Search after a $1 billion FTC settlement",
+          "date": "17 Dec 2026",
+          "region": "USA",
+          "summary": "Google reversed its November position and will let schools disable AI features in Search while keeping regular Search. Similar Family Link controls are coming for parents.",
+          "what_happened": "The change follows a $1 billion FTC settlement over children's privacy. School controls will arrive 'in the coming months', and the FTC order still needs court approval. Separately, Adobe added a setting in Photoshop 28.1 and Lightroom to switch off generative tools.",
+          "why": "Regulators and customers increasingly want the option to turn AI off.",
+          "how": "Admin-level settings that remove AI overviews and features from the product experience.",
+          "risk": {
+            "category": "Regulatory and conduct risk for AI features in consumer products",
+            "severity": "Low",
+            "impact": "Product design is moving toward AI opt-outs and admin controls"
+          },
+          "controls": [
+            "Offer clear opt-outs and disclosures when you add AI to customer-facing banking channels",
+            "Keep consent and preference records for AI-driven features"
+          ],
+          "ai_prevention": [],
+          "takeaway": "The option to turn AI off is becoming a regulatory expectation. Build it into customer-facing AI features from the start.",
+          "sources": [
+            {"name": "The Neuron", "url": "https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-december-17-2026/"},
+            {"name": "Democracy Now", "url": "https://democracynow.org/2026/12/17/headlines"}
+          ]
+        }
+      ],
+      "briefs": [
+        {
+          "title": "Gemini Live Duplex 1 can listen, watch and speak at the same time",
+          "date": "17 Dec 2026",
+          "summary": "You can interrupt it or show it changes in the middle of a conversation. It's mainly tuned for English. Gemini Live 1 handles voice agents in more than 70 languages and powers Live on mobile. Both are in Google AI Studio and the Live API.",
+          "so_what": "Real-time voice agents are getting close to natural conversation, which matters for bank contact centres and for voice-clone scams.",
+          "sources": [{"name": "The Neuron", "url": "https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-december-17-2026/"}]
+        },
+        {
+          "title": "Google releases Gemini Decision 2",
+          "date": "17 Dec 2026",
+          "summary": "A model that scores and evaluates text, images, audio, video and PDFs.",
+          "so_what": "This kind of tool could help with automated quality checks of documents and evidence in operations and risk reviews.",
+          "sources": [{"name": "Daimonia Daily AI News", "url": "https://daimonia.ai/ai-news/2026-12-17/"}]
+        },
+        {
+          "title": "Meta launches Muse Video 2 and Muse Image 2",
+          "date": "17 Dec 2026",
+          "summary": "Muse Video 2 makes clips up to 30 seconds with synced audio and can stitch several scenes into longer stories. Muse Image 2 improves creation and editing, including edits at specific video timestamps. Both are in Meta apps, the Meta Model API and Muse Code. Meta also launched Muse in India.",
+          "so_what": "Cheaper, more realistic video generation also makes deepfakes easier.",
+          "sources": [
+            {"name": "The Neuron", "url": "https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-december-17-2026/"},
+            {"name": "Daimonia Daily AI News", "url": "https://daimonia.ai/ai-news/2026-12-17/"}
+          ]
+        },
+        {
+          "title": "Muse assistant comes to Meta smart glasses (US beta)",
+          "date": "17 Dec 2026",
+          "summary": "Hands-free tasks such as reminders and adding events from a flyer to your calendar. The beta is limited to English-speaking US adults, excluding Illinois and Texas.",
+          "so_what": "Assistants on wearables raise new privacy questions about recording in branches and offices.",
+          "sources": [{"name": "The Neuron", "url": "https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-december-17-2026/"}]
+        },
+        {
+          "title": "OpenAI claims a proof of Beal's Conjecture",
+          "date": "17 Dec 2026",
+          "summary": "OpenAI says its AI produced a proof of the famous number-theory conjecture. Review steps are still pending before the prize claim is settled.",
+          "so_what": "If it holds up, it's a sign of AI reasoning at research level. Until it's verified, treat it as a claim.",
+          "sources": [{"name": "The Neuron", "url": "https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-december-17-2026/"}]
+        },
+        {
+          "title": "OpenAI's custom chip 'Jalapeño' benchmarked at up to 17× NVIDIA's throughput per watt",
+          "date": "17 Dec 2026",
+          "summary": "A benchmark reports large efficiency gains. Coverage questions what exactly the comparison measures.",
+          "so_what": "Cheaper inference could lower the cost of running AI at scale in banks over time.",
+          "sources": [{"name": "The Neuron", "url": "https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-december-17-2026/"}]
+        },
+        {
+          "title": "Perplexity releases Hydra 1 Flash, research agents that split up work and check each other",
+          "date": "17 Dec 2026",
+          "summary": "Perplexity says a single agent matched Claude Opus 5.5 on its WANDR test at lower cost, and a four-agent team beat GPT-6.2 Sol. The weights and coordination software are available.",
+          "so_what": "Multi-agent setups that verify each other's sources fit research-heavy risk work like incident scanning.",
+          "sources": [{"name": "The Neuron", "url": "https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-december-17-2026/"}]
+        },
+        {
+          "title": "Google Lyria 4 edits individual parts of a song",
+          "date": "17 Dec 2026",
+          "summary": "It can change one instrument or lyric passage while leaving the rest of the track intact.",
+          "so_what": "Mostly creative-industry news, but it shows how precisely AI can now edit audio.",
+          "sources": [{"name": "The Neuron", "url": "https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-december-17-2026/"}]
+        },
+        {
+          "title": "Loyal 6GB: a compressed personal assistant that runs locally",
+          "date": "17 Dec 2026",
+          "summary": "Based on Qwen 3.8 27B, it's a 6.16 GB download, about 8.7× smaller than full precision, released under Apache 2.0. It needs more memory while running than the download size suggests.",
+          "so_what": "On-device models let sensitive data stay on the laptop, which is relevant for data-residency rules.",
+          "sources": [{"name": "The Neuron", "url": "https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-december-17-2026/"}]
+        },
+        {
+          "title": "Anthropic launches a Rust SDK in public beta",
+          "date": "17 Dec 2026",
+          "summary": "Developers can call the Messages API and Claude Managed Agents from Rust. It may have breaking changes before version 1.0.",
+          "so_what": "This is for developer teams, not a new model.",
+          "sources": [{"name": "The Neuron", "url": "https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-december-17-2026/"}]
+        },
+        {
+          "title": "GCPU: an open-source OS that runs agents inside GPU memory",
+          "date": "17 Dec 2026",
+          "summary": "It reports a 130× speedup on a small test that includes CPU sandbox startup, and about 3.5× on short Python jobs under parallel load.",
+          "so_what": "Infrastructure is shifting to make agent workloads faster and cheaper.",
+          "sources": [{"name": "The Neuron", "url": "https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-december-17-2026/"}]
+        },
+        {
+          "title": "OpenAI plans to merge ChatGPT's agent features into one interface in 2027",
+          "date": "17 Dec 2026",
+          "summary": "Product executive Thibault Sottiaux described plans to bring its capabilities together in one ChatGPT interface. This is a direction, not a product launch.",
+          "so_what": "Expect fewer separate tools and more single agents that can do many tasks.",
+          "sources": [{"name": "The Neuron", "url": "https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-december-17-2026/"}]
+        },
+        {
+          "title": "Cyera raises $1 billion",
+          "date": "17 Dec 2026",
+          "summary": "The data-security company announced a $1 billion raise.",
+          "so_what": "Investors are putting big money into AI-era data security.",
+          "sources": [{"name": "Daimonia Daily AI News", "url": "https://daimonia.ai/ai-news/2026-12-17/"}]
+        },
+        {
+          "title": "House Democrats propose an 'AI Bill of Rights' framework",
+          "date": "17 Dec 2026",
+          "region": "USA",
+          "summary": "Hakeem Jeffries set out AI regulatory priorities. The House would vote on a resolution early in the next Congress. It's a framework, not legislation.",
+          "so_what": "A signal of where US AI rules could go after 2026.",
+          "sources": [{"name": "The Neuron", "url": "https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-december-17-2026/"}]
+        },
+        {
+          "title": "Senator Warner widens his NVIDIA chip-smuggling probe",
+          "date": "17 Dec 2026",
+          "region": "USA",
+          "summary": "Warner said he would look into whether the smuggling extended to other businesses tied to Megaspeed's parent company. Reports describe this as broader scrutiny, not confirmed wrongdoing.",
+          "so_what": "AI chip export controls are still a live sanctions and compliance topic.",
+          "sources": [{"name": "The Neuron", "url": "https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-december-17-2026/"}]
+        }
+      ]
+    }
+  ],
+  "note": "Written by Claude from public reporting by the outlets linked. Details of live incidents change quickly, so check the sources before acting. The analysis sections (why, controls, AI prevention) are Claude's own risk analysis, not statements from the companies involved. Some items are up to 9 days old where they are still developing; everything else is from the last 48 hours."
+}
