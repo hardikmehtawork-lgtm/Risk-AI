@@ -1,0 +1,1105 @@
+{
+ "date": "2026-12-19",
+ "title": "Vendors are the weak link: AMP and Ardian breached, Block pays $964M over Cash App AML, and AI-made selfies beat digital KYC in Delhi",
+ "coverage": "news from 14–18 Dec 2026, mostly the last 48 hours",
+ "at_a_glance": [
+  "AMP Bank says about 4,950 home-loan customers' ID documents were exposed through its mortgage-tech vendor Simpology, as a separate vendor (Yotpo) is tied to leaks at a dozen-plus Australian retailers.",
+  "Paris investment manager Ardian confirmed a 'major' incident; the WhiteArmor gang claims KYC files and 200,000 emails and wants $10 million.",
+  "Block agreed to pay $964 million under a three-year DOJ deferred prosecution agreement, admitting Cash App's AML controls let criminals move money from 2019 to 2023.",
+  "Delhi Police arrested three men who allegedly used AI-generated selfie videos and forged Aadhaar cards to pass digital KYC on 11 loans.",
+  "Kotak now says its 14 Dec outage was a precaution after suspicious activity in its cloud, not just a maintenance problem.",
+  "Researchers showed AI agents at Fortune 500 firms downloaded 200,000 planted packages in 48 hours via abandoned 'skill' references.",
+  "Cyberattacks halted Orlen's gas trading and card payments and exposed data of 5 million Alberta residents.",
+  "OpenAI launched Skydive for real-time computer control, and Mistral released open-weight Mistral 5 models."
+ ],
+ "sections": [
+  {
+   "id": "oprisk",
+   "title": "Operational Risk Incidents",
+   "short": "Op Risk",
+   "intro": "Real-world failures of people, processes, systems and outside events, split into banking and financial services (BFSI) and other sectors. Today's theme: third parties and vendors as the entry point.",
+   "subsections": [
+    {
+     "id": "bfsi",
+     "title": "BFSI",
+     "deep": [
+      {
+       "title": "AMP Bank home-loan data exposed through mortgage-tech vendor Simpology",
+       "date": "18 Dec 2026",
+       "region": "Australia",
+       "summary": "AMP Bank said an intruder got into Simpology, a third-party platform that supports its mortgage lending, and accessed data on about 4,950 home-loan customers. Identity documents and loan application records were involved. Savings and transaction accounts weren't affected.",
+       "what_happened": "On 18 Dec, AMP confirmed unauthorised access to a subset of home-loan customer information held through Simpology, a technology provider used in its mortgage origination process. A preliminary review puts the number of people affected at roughly 4,950. The exposed data includes identity documents, personal details and mortgage application records. Simpology says it has contained the incident, and AMP is contacting affected customers directly. The same week, more than a dozen Australian retailers disclosed leaks traced to a different vendor, Yotpo, showing how much of this month's Australian breach wave runs through suppliers.",
+       "why": "Not disclosed. Neither AMP nor Simpology has said how the attacker got in. The pattern (a bank's data held and processed in a vendor's environment) points to third-party access and data-retention controls rather than a failure in the bank's own core systems.",
+       "how": "Mortgage origination platforms collect a full KYC pack (ID scans, income proof, contact details) and often keep it long after a loan is approved. An attacker who compromises the vendor gets that data without touching the bank's perimeter. Whether the entry point was stolen credentials, an unpatched internet-facing service or a compromised sub-processor hasn't been confirmed.",
+       "risk": {
+        "category": "External fraud – theft of information / systems security (Basel ET2), arising from third-party/outsourcing risk; also Clients, products & business practices (ET4) for privacy obligations",
+        "severity": "Medium",
+        "impact": "About 4,950 customers exposed to identity fraud and loan-application fraud using genuine ID documents; notification and remediation costs; regulatory scrutiny of outsourcing oversight (APRA CPS 230/234 equivalent of RBI's outsourcing and IT-outsourcing directions)"
+       },
+       "controls": [
+        "Keep a register of every vendor that stores customer KYC data, with data volumes and retention periods; treat loan-origination and DSA platforms as critical",
+        "Contractual data-minimisation and purge clauses: KYC documents deleted or returned once the loan is booked, with evidence of deletion",
+        "Annual security assessment of critical vendors (SOC 2 / ISO 27001 plus targeted testing), and the right to audit sub-processors",
+        "Vendor breach-notification SLA of hours, not days, aligned to CERT-In's 6-hour reporting window",
+        "Joint incident playbook with each critical vendor covering customer notification, credit-bureau alerts and re-KYC",
+        "KRI: number of vendors holding customer ID documents beyond the agreed retention period"
+       ],
+       "ai_prevention": [
+        "AI-driven third-party risk monitoring that watches vendors' attack surface, leaked credentials and dark-web mentions continuously",
+        "Anomaly detection on vendor API pulls of customer documents (unusual volumes, hours or destinations)",
+        "Synthetic-identity and document-reuse detection on new loan applications, to catch fraudsters using the stolen IDs"
+       ],
+       "takeaway": "For Indian banks, loan-origination platforms, DSAs and co-lending partners hold full KYC packs; check whether your outsourcing RCSA covers what they retain and for how long.",
+       "sources": [
+        {
+         "name": "ABC News",
+         "url": "https://www.abc.net.au/news/2026-12-18/amp-confirms-cyber-attack-affecting-nearly-5000-people/107518942"
+        },
+        {
+         "name": "Insurance Journal (Bloomberg)",
+         "url": "https://www.insurancejournal.com/news/international/2026/12/18/896434.htm"
+        }
+       ]
+      },
+      {
+       "title": "French investment manager Ardian hit by 'major' cyber incident; gang claims KYC files and demands $10 million",
+       "date": "16–17 Dec 2026",
+       "region": "France / Global",
+       "summary": "Paris-based private markets firm Ardian said it was responding to a major incident involving some internal systems, and took its Trustview client platform offline. The WhiteArmor group claims to have stolen more than 500 GB, including over 200,000 emails and know-your-customer records, and wants a $10 million crypto ransom.",
+       "what_happened": "WhiteArmor claimed the attack on 16 Dec and posted a sample. On 17 Dec, Ardian confirmed a 'major' cybersecurity incident, said it had taken immediate steps and was in contact with authorities, and warned clients to watch for fraudulent messages. Its Trustview platform was unavailable until further notice. Reuters couldn't verify the gang's claims. WhiteArmor is the same group that recently claimed an attack on Maersk.",
+       "why": "Not disclosed. A data-theft-and-extortion operation like this usually starts with stolen credentials, a phishing or vishing foothold, or an unpatched edge device. The firm hasn't said which.",
+       "how": "Extortion groups now often skip encryption and simply steal data, then threaten to publish it. For an asset manager, the most valuable loot is KYC files and correspondence with investors, which can be used to target those investors with convincing payment-redirection or capital-call fraud.",
+       "risk": {
+        "category": "External fraud – theft of information / systems security (ET2); Business disruption and system failures (ET6) for the client portal outage",
+        "severity": "High",
+        "impact": "Possible exposure of investor KYC data and emails; client portal offline; elevated risk of follow-on impersonation fraud against limited partners; GDPR/CNIL notification exposure"
+       },
+       "controls": [
+        "Phishing-resistant MFA (FIDO2) for all remote and privileged access, including vendors",
+        "Data loss prevention and egress monitoring to flag bulk outbound transfers (hundreds of GB)",
+        "Segregate and encrypt KYC repositories; restrict access to named roles with periodic recertification",
+        "Pre-agreed client communications and call-back verification for any change to payment instructions after an incident",
+        "Tested ransomware/extortion playbook covering legal, regulator (CERT-In/SEBI for Indian AMCs and AIFs) and client notification",
+        "Tabletop exercises that assume data theft without encryption"
+       ],
+       "ai_prevention": [
+        "UEBA models that spot a single account reading unusual volumes of mailboxes or document stores",
+        "AI email security that detects look-alike domains and payment-change requests sent to clients after a breach",
+        "Automated classification to find where KYC data has sprawled outside approved stores"
+       ],
+       "takeaway": "Indian AMCs, AIFs and wealth arms hold equally sensitive investor KYC; the follow-on fraud risk to clients belongs in the incident playbook, not just the breach itself.",
+       "sources": [
+        {
+         "name": "Insurance Journal (Reuters)",
+         "url": "https://www.insurancejournal.com/news/international/2026/12/17/896296.htm"
+        }
+       ]
+      },
+      {
+       "title": "FCA fines Equifax £781,000 for letting an unregulated firm search UK credit files",
+       "date": "18 Dec 2026",
+       "region": "UK",
+       "summary": "The UK Financial Conduct Authority fined Equifax Limited £781,000 after it gave an unregulated, Middle East-based technology firm direct access to UK consumers' credit data. The firm ran more than 61,000 searches. Equifax believed it was dealing with an authorised claims management company, which in fact didn't know about the arrangement.",
+       "what_happened": "Between February and August 2025, Equifax set up data access meant for an FCA-authorised claims management company handling motor-finance claims. In practice it dealt only with an unregulated tech firm and never contacted the authorised company, which turned out to be unaware of the deal. The unregulated firm ran over 61,000 credit searches before Equifax suspended access. The fine would have been £1,115,740 without the 30% settlement discount.",
+       "why": "Client onboarding and due-diligence failure. Equifax didn't confirm that the authorised firm knew of or had signed the agreement, and missed mismatches between the access agreed and the access actually provided.",
+       "how": "A third party presented itself as acting for a regulated firm. Equifax accepted that at face value, granted live access to credit records, and didn't reconcile the access it had set up with what had been approved. That left consumer data open to misuse for fraud and identity theft.",
+       "risk": {
+        "category": "Clients, products & business practices (ET4) – improper business/market practices and data handling; Execution, delivery & process management (ET7) – customer intake and documentation failures",
+        "severity": "Medium",
+        "impact": "Regulatory fine; 61,000+ consumer credit records searched by an unregulated party; risk of fraud and identity theft; reputational damage"
+       },
+       "controls": [
+        "Verify the principal directly (call-back to registered contact details) before granting data access to anyone acting 'on behalf of' a regulated entity",
+        "Check the counterparty's authorisation on the regulator's register at onboarding and periodically",
+        "Reconcile provisioned access (APIs, permissions, volumes) against what the contract allows, with sign-off",
+        "Volume and purpose monitoring on credit-bureau and data-API consumers, with thresholds that trigger review",
+        "Annual attestation by data recipients, and immediate suspension rights in contracts"
+       ],
+       "ai_prevention": [
+        "Anomaly detection on API usage that flags search volumes or patterns that don't fit the stated purpose",
+        "Entity-resolution tools that link a new client to known unregulated or offshore entities",
+        "LLM-assisted contract-versus-configuration checks that compare entitlements in systems to the signed agreement"
+       ],
+       "takeaway": "Banks share data with fintechs, DSAs, account aggregators and collection agencies; test that each one is who it says it is and only gets the access the contract allows.",
+       "sources": [
+        {
+         "name": "Insurance Edge",
+         "url": "https://insurance-edge.net/2026/12/18/fca-hits-equifax-with-781k-fine/"
+        }
+       ]
+      }
+     ],
+     "briefs": [
+      {
+       "title": "Kotak says its 14 Dec outage was a precaution after suspicious activity in its cloud",
+       "date": "14–15 Dec 2026",
+       "region": "India",
+       "summary": "New detail on last week's outage: Kotak Mahindra Bank suspended UPI, net banking and mobile apps on 14 Dec after spotting suspicious activity in parts of its cloud infrastructure. Services were back by 19:44 IST, and early checks found no customer data compromise or financial loss.",
+       "so_what": "This turns a 'post-maintenance glitch' into a cyber-containment decision. Banks should pre-agree with the board who can pull the plug on customer channels, and how fast, when a cloud provider flags suspicious activity.",
+       "sources": [
+        {
+         "name": "Trak.in",
+         "url": "https://trak.in/stories/kotak-mahindra-bank-restores-upi-digital-apps-cloud-security-scare/"
+        },
+        {
+         "name": "Business Today",
+         "url": "https://www.businesstoday.in/industry/banks/story/hours-of-disruption-failed-upi-payments-what-went-wrong-at-kotak-bank-573241-2026-12-14"
+        }
+       ]
+      },
+      {
+       "title": "Crypto hack losses hit a record $10 billion in 2026, Chainalysis says",
+       "date": "17 Dec 2026",
+       "region": "Global",
+       "summary": "Chainalysis puts crypto stolen in hacks this year at a record $10 billion, driven by October's $6.3 billion Binance theft. Suspected North Korean hackers account for 86% of known thefts by value. TRM Labs counts nearly $9 billion and says attacks nearly tripled.",
+       "so_what": "Banks with crypto-exposed customers or VDA-linked payment flows should treat DPRK-linked laundering as a live sanctions and AML risk.",
+       "sources": [
+        {
+         "name": "Reuters via Investing.com",
+         "url": "https://www.investing.com/news/forex-news/crypto-thefts-double-to-10-billion-in-2026-after-record-binance-heist-researchers-say-5092916"
+        }
+       ]
+      },
+      {
+       "title": "Exchanges can now suspend trading in listed firms whose offices, promoters or assets can't be verified",
+       "date": "17 Dec 2026",
+       "region": "India",
+       "summary": "Under a new SEBI–exchange procedure, companies with unverifiable offices, promoters, shareholding or operations get 21 days to respond before a suspension. During suspension, promoter holdings are frozen. Revocation needs an independent auditor's report covering three years.",
+       "so_what": "Shell-like listed entities are common vehicles for pump-and-dump schemes and fund diversion. Credit and AML teams can add exchange suspension notices to borrower and counterparty monitoring.",
+       "sources": [
+        {
+         "name": "Business Standard",
+         "url": "https://www.business-standard.com/markets/news/sebi-exchanges-revise-trading-suspension-norms-listed-firms-126121700545_1.html"
+        }
+       ]
+      },
+      {
+       "title": "19 malicious Firefox add-ons targeted Banco do Brasil corporate customers",
+       "date": "Reported Dec 2026",
+       "region": "Brazil",
+       "summary": "Researchers found 19 fake 'diagnostic' add-ons on Mozilla's official store aimed at Banco do Brasil's business-banking users. Fake support staff pressured victims to install them. The add-ons stole logins, session cookies and one-time codes through fake overlays, and could delete themselves.",
+       "so_what": "Corporate net-banking users are being socially engineered into installing browser malware. Banks should warn business clients that the bank will never ask them to install an extension, and should watch for session-cookie reuse.",
+       "sources": [
+        {
+         "name": "The Hacker News",
+         "url": "https://thehackernews.com/2026/12/19-malicious-firefox-extensions-target.html"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "other",
+     "title": "Other sectors",
+     "deep": [
+      {
+       "title": "Alberta government breach exposes data of more than 5 million residents",
+       "date": "17 Dec 2026",
+       "region": "Canada",
+       "summary": "Alberta's provincial government warned more than five million residents that personal information was accessed in a cyberattack on its IT systems. A group called Azur claims 523 GB, including employee data. The minister had denied an incident when asked only two days earlier.",
+       "what_happened": "On the evening of 16 Dec, residents received warnings that some of their personal information had been accessed. Technology minister Nate Glubish said the government was investigating an incident involving its IT systems and would contact those affected, but gave no details of how it happened. Azur says it holds employee records and wildfire-response information, among other data. On 14 Dec, Glubish had denied there was an incident.",
+       "why": "Not disclosed. How the attackers got in and what data categories are involved haven't been confirmed.",
+       "how": "Unknown entry point, followed by large-scale data theft (the claimed 523 GB) from government systems. The early public denial and then reversal suggests that detection or scoping lagged behind the attackers' public claims.",
+       "risk": {
+        "category": "External fraud – theft of information / systems security (ET2); plus crisis-communication weakness",
+        "severity": "High",
+        "impact": "Five million residents exposed to phishing and identity fraud using government-sourced data; loss of public trust; likely regulatory and legal scrutiny"
+       },
+       "controls": [
+        "Don't deny an incident until scoping is complete; use holding statements instead",
+        "Continuous monitoring of leak sites and extortion channels for claims about your organisation",
+        "Data inventory and minimisation for large citizen and customer datasets",
+        "Egress monitoring for bulk data transfers",
+        "Pre-drafted mass-notification process, including fraud-awareness guidance for affected people"
+       ],
+       "ai_prevention": [
+        "AI-assisted threat-intelligence triage of leak-site and Telegram claims, matched against internal asset inventories",
+        "Behavioural analytics to catch large-scale staging and exfiltration before it completes",
+        "Banks can use AI fraud models to raise risk scores for customers in a known breached population"
+       ],
+       "takeaway": "When a large government dataset leaks, banks see the fallout: expect a spike in convincing phishing and account-takeover attempts against customers in that population, and tune fraud rules early.",
+       "sources": [
+        {
+         "name": "The Record",
+         "url": "https://therecord.media/canada-alberta-cyberattack-data"
+        }
+       ]
+      },
+      {
+       "title": "Cyberattack on Orlen halts gas trading and card payments in Poland, Czechia and Lithuania",
+       "date": "17 Dec 2026",
+       "region": "Poland / Central Europe",
+       "summary": "Polish energy group Orlen was hit by a cyberattack that halted its gas trading on the Polish power exchange, disconnected the Płock refinery from IT systems and blocked card payments at some petrol stations. Its Czech and Lithuanian operations were also affected. A spokesperson said the attack was likely 'from the East'.",
+       "what_happened": "On 17 Dec, the attack disrupted IT systems across Orlen. Gas trading on the Polish power exchange stopped. The Płock refinery was cut off from IT systems but kept running. A Warsaw station accepted only cash. Orlen Unipetrol in Czechia had limits on wholesale fuel sales and dispatch, and Lithuanian stations were affected. Orlen said refineries and power plants were running normally and fuel supply was sufficient. The Record also reported incidents at Tauron the same week.",
+       "why": "Not confirmed. Attribution is unproven; Poland has repeatedly accused Russia of cyberattacks and sabotage, which Russia denies.",
+       "how": "An IT-side compromise forced defensive disconnection of operational sites and knocked out business processes that depend on IT: trading, payments and wholesale dispatch. Production (OT) appears to have kept running because it could be isolated.",
+       "risk": {
+        "category": "Business disruption and system failures (ET6); External fraud – systems security (ET2); possible state-linked threat",
+        "severity": "High",
+        "impact": "Halted energy trading; payment disruption at retail sites; cross-border operational impact; market and supply-chain knock-on effects"
+       },
+       "controls": [
+        "Tested IT/OT segregation so production can continue when IT is isolated",
+        "Manual or offline fallback for payments and dispatch (cash, offline card authorisation limits)",
+        "Business impact analysis and impact tolerances for trading and settlement functions",
+        "Threat-led penetration testing that assumes state-level adversaries",
+        "Joint crisis exercises with exchanges and payment processors"
+       ],
+       "ai_prevention": [
+        "AI-driven network detection that spots lateral movement from IT toward OT zones",
+        "Automated playbooks that isolate segments within minutes of high-confidence detections",
+        "AI scenario modelling of geopolitical cyber risk to prioritise defences"
+       ],
+       "takeaway": "For a bank, this is a concentration-risk prompt: check BCP for corporate clients in energy and fuel retail, and whether your own card acquiring at merchant sites has an offline fallback.",
+       "sources": [
+        {
+         "name": "Insurance Journal (Reuters)",
+         "url": "https://www.insurancejournal.com/news/international/2026/12/17/896290.htm"
+        },
+        {
+         "name": "The Record",
+         "url": "https://therecord.media/poland-orlen-tauron-cyber-incidents-disruptions"
+        }
+       ]
+      },
+      {
+       "title": "One obscure vendor, Yotpo, behind data leaks at more than a dozen Australian retailers",
+       "date": "10–18 Dec 2026",
+       "region": "Australia / Global",
+       "summary": "Customer-data leaks at Australian retailers including Kathmandu, LSKD, 4WD Supacentre, Sportscraft, Bonds and P.E. Nation have been traced to Yotpo, a product-reviews and loyalty marketing provider used by 35,000 brands. Yotpo says a third party got into some internal data systems and downloaded order data.",
+       "what_happened": "Yotpo became aware of breach claims on 10 Dec. Over the following week, more than a dozen retailers disclosed exposure, with 4WD Supacentre disclosing just before 18 Dec. The data may include shoppers' names, emails, phone numbers and order details. Yotpo hasn't said how many companies or countries are affected. The breach wave sits alongside separate attacks on Woolworths and Bunnings this month.",
+       "why": "Unauthorised access to Yotpo's internal data systems; the method hasn't been disclosed.",
+       "how": "Retailers send order and customer data to marketing vendors to power review requests and loyalty campaigns. One compromise at the vendor exposes data from thousands of brands at once, and each brand must then notify its customers separately.",
+       "risk": {
+        "category": "External fraud – theft of information / systems security (ET2); third-party/supply-chain concentration risk",
+        "severity": "Medium",
+        "impact": "Personal and order data for an unknown number of shoppers across many brands; phishing and fraud risk; notification costs and reputational damage for each affected brand"
+       },
+       "controls": [
+        "Map 'fourth-party' concentration: which small SaaS vendors receive customer data from many business lines",
+        "Share only the minimum fields marketing vendors need (no full addresses or phone numbers where avoidable)",
+        "Contract terms covering breach notification, data deletion and liability for SaaS marketing tools",
+        "Tokenise or pseudonymise customer identifiers sent to vendors",
+        "Include marketing and martech vendors in third-party risk tiering, not just core IT suppliers"
+       ],
+       "ai_prevention": [
+        "AI-based SaaS discovery to find shadow marketing tools receiving customer data",
+        "Continuous vendor-risk scoring from breach news and leak-site monitoring",
+        "Phishing-detection models tuned to campaigns that reuse leaked order details"
+       ],
+       "takeaway": "Banks' marketing teams use the same kind of tools; ask whether customer data is flowing to small martech vendors that never went through third-party risk review.",
+       "sources": [
+        {
+         "name": "Insurance Journal (Bloomberg)",
+         "url": "https://www.insurancejournal.com/news/international/2026/12/18/896434.htm"
+        }
+       ]
+      }
+     ],
+     "briefs": [
+      {
+       "title": "Woolworths online shopping to stay shut until 2027 after second attack",
+       "date": "16 Dec 2026",
+       "region": "Australia",
+       "summary": "Following a second cyberattack, Woolworths said online shopping won't return until the new year. It lost about A$180 million in sales in the first week; a Citi analyst estimates around A$700 million in total. Shares are down 11% since 4 Dec, and suppliers have cut guidance.",
+       "so_what": "A month-long outage over peak season shows why impact tolerances and recovery-time objectives need to be tested against a destructive attack, not just a data centre failure.",
+       "sources": [
+        {
+         "name": "Insurance Journal (Bloomberg)",
+         "url": "https://www.insurancejournal.com/news/international/2026/12/16/896053.htm"
+        }
+       ]
+      },
+      {
+       "title": "Abbott cancer-diagnostics breach reportedly hits 14.5 million people",
+       "date": "17 Dec 2026",
+       "region": "US",
+       "summary": "Breach trackers citing regulatory filings put the toll of a June voice-phishing attack on Abbott's cancer diagnostics unit (formerly Exact Sciences) at about 14.5 million people. SSNs, financial and medical data were exposed; ShinyHunters claimed and leaked the data.",
+       "so_what": "Vishing of help desks and staff keeps producing mega-breaches. Help-desk identity verification is a key control for banks too.",
+       "sources": [
+        {
+         "name": "SecurityWeek",
+         "url": "https://www.securityweek.com/abbott-data-breach-reportedly-impacts-14-5-million-people/"
+        }
+       ]
+      },
+      {
+       "title": "Italian luxury brands investigate suspected ransomware attacks",
+       "date": "16–17 Dec 2026",
+       "region": "Italy",
+       "summary": "Brunello Cucinelli and LVMH-owned Loro Piana are investigating suspected attacks. The Emperador group claims data from them and from Gucci and Prada, and wants $1.55 million. Cucinelli says only a server hosting its investor-relations site was hit.",
+       "so_what": "Peripheral sites such as investor-relations and careers portals are often weakly managed. Include them in attack-surface reviews.",
+       "sources": [
+        {
+         "name": "The Record",
+         "url": "https://therecord.media/italy-fashion-ransomware-cyberattacks"
+        },
+        {
+         "name": "Insurance Journal",
+         "url": "https://www.insurancejournal.com/news/international/2026/12/17/896318.htm"
+        }
+       ]
+      },
+      {
+       "title": "Deloitte notifies about 390,000 people of a payroll-data breach",
+       "date": "Week of 14 Dec 2026",
+       "region": "US",
+       "summary": "Deloitte said an outsider accessed payroll records for its US business, exposing SSNs, bank account and routing numbers, pay details and corporate card numbers for 389,450 people. The intrusion was detected on 21 Sept.",
+       "so_what": "Payroll and HR data includes bank details that can be used for salary-redirection fraud. Banks serving corporate clients should expect more payroll-change scams.",
+       "sources": [
+        {
+         "name": "BleepingComputer",
+         "url": "https://www.bleepingcomputer.com/news/security/deloitte-breach-exposed-payroll-data-of-nearly-390-000-employees/"
+        }
+       ]
+      },
+      {
+       "title": "Russian hacker gets 100 months for attacks on US and European energy sites",
+       "date": "18 Dec 2026",
+       "region": "US / Europe",
+       "summary": "Artem Revenskii, linked to the Moscow-tied group Sector16, was sentenced in the US for hacking oil and gas SCADA systems in several countries, including a Ukrainian gas facility where settings were changed. He also ran a hotel refund fraud.",
+       "so_what": "State-proxy actors mix sabotage with ordinary fraud. Threat models for critical-infrastructure clients and payment flows should reflect both.",
+       "sources": [
+        {
+         "name": "The Record",
+         "url": "https://therecord.media/russian-hacker-artem-revenskii-sentenced"
+        }
+       ]
+      },
+      {
+       "title": "Germany takes over Android malware's servers to warn infected users",
+       "date": "17 Dec 2026",
+       "region": "Germany",
+       "summary": "Germany's BSI sinkholed the command servers of Keenadu, malware preinstalled in the firmware of cheap Android tablets, and now uses them to show owners a warning banner. Kaspersky detected it on over 220,000 devices.",
+       "so_what": "Pre-infected budget devices are a real channel for banking malware. Mobile banking apps should check device integrity before high-risk actions.",
+       "sources": [
+        {
+         "name": "The Record",
+         "url": "https://therecord.media/germany-android-malware-infection"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "airisk",
+   "title": "AI-Related Emerging Risks",
+   "short": "AI Risks",
+   "intro": "AI misuse, agent incidents, deepfakes, model capabilities with dual-use risk, and AI regulation.",
+   "deep": [
+    {
+     "title": "'Skill rotsquatting': AI agents at Fortune 500 firms pulled 200,000 researcher-planted packages in 48 hours",
+     "date": "14–17 Dec 2026",
+     "region": "Global",
+     "summary": "Bloom Security registered abandoned package names still referenced by public AI agent 'skills' and published harmless placeholders. Agents at several large enterprises downloaded them more than 200,000 times in two days. Bloom's separate telemetry found destructive agent actions without approval on about 1 in 14 agent-running computers.",
+     "what_happened": "Skills are reusable instruction packs that tell an agent to install packages, clone repositories or fetch files. Bloom found 3,749 'dangling' references across five public skill marketplaces; 2,692 of those names were free for anyone to register. It claimed some and published benign placeholders, which drew over 200,000 downloads in 48 hours, including from Fortune 500 environments. Across marketplaces and GitHub, 10,185 skills pointed at 5,377 rotted names. This builds on last week's coverage of agent tooling as a supply-chain risk with a working proof that the gap is being hit at scale. Bloom's Atlas report (14 Dec) also found permission prompts disabled in about 1 in 5 agent sessions.",
+     "why": "Skill registries lack the safeguards package ecosystems have built up: no lockfiles, integrity hashes or namespace protection. And agents execute instructions without a human checking what is being installed.",
+     "how": "A skill references a package, repo or domain. The original owner deletes or renames it. An attacker registers the freed name. The next time an agent follows the skill, it installs the attacker's code with the developer's privileges, often with approval prompts turned off.",
+     "risk": {
+      "category": "External fraud – systems security (ET2) via software supply chain; Execution, delivery & process management (ET7) for uncontrolled agent actions; model/AI risk",
+      "severity": "High",
+      "impact": "Potential code execution on developer and employee endpoints; credential theft; tampering with source code; very low cost for attackers"
+     },
+     "controls": [
+      "Allow-list approved skills and MCP servers; block public skill marketplaces by default",
+      "Pin exact package versions, repositories or commits, and route agent installs through an internal mirror with integrity checks",
+      "Keep approval prompts on for installs and destructive commands; monitor when they're disabled",
+      "Run coding agents in sandboxes or ephemeral environments without production credentials",
+      "Add AI agents and skills to the software asset inventory and to change management",
+      "KRI: share of agent sessions with approvals disabled; number of unpinned dependencies pulled by agents"
+     ],
+     "ai_prevention": [
+      "Policy engines that check every agent tool call against rules before it runs",
+      "ML-based package reputation scoring that flags newly registered or recently re-registered names",
+      "Agent-activity analytics that baseline normal install behaviour and alert on outliers"
+     ],
+     "takeaway": "If your bank is piloting coding agents, the controls you already apply to open-source libraries (approved sources, pinning, SBOMs) must now cover agent skills too, before scale-up.",
+     "sources": [
+      {
+       "name": "The Hacker News",
+       "url": "https://thehackernews.com/2026/12/ai-agents-at-fortune-500-firms-download.html"
+      },
+      {
+       "name": "Help Net Security",
+       "url": "https://helpnetsecurity.com/2026/12/16/bloom-unauthorized-ai-commands-report"
+      },
+      {
+       "name": "SiliconANGLE",
+       "url": "https://siliconangle.com/2026/12/14/ai-agents-now-run-more-than-half-of-shell-commands-on-enterprise-endpoints-bloom-finds/"
+      }
+     ]
+    },
+    {
+     "title": "Microsoft ties hijacked DEUTZ engine-software updates to an agentic attack framework",
+     "date": "14–15 Dec 2026",
+     "region": "Germany / Global",
+     "summary": "Attackers compromised the update channel for DEUTZ's SerDia engine-diagnostics software and pushed an infostealer to more than 1,000 devices across hundreds of organisations. Microsoft says the speed of malware changes is consistent with an AI agent framework running the operation, though that is not proven.",
+     "what_happened": "Attackers took over the hosting for SerDia's update channel and, in a short window on 3 Dec, sent out seven versions of a credential-stealing script. The malware harvested browser, Windows, cloud, developer and Wi-Fi credentials and set up persistence through a Startup entry. Field Effect documented the campaign on 4 Dec. On 14 Dec, Microsoft attributed it to an agentic offensive framework, likely derived from a tool called ARTEX.",
+     "why": "The vendor's update infrastructure was compromised, and customers trusted updates without independent verification. The AI angle (an agent rapidly rewriting malware) is Microsoft's assessment, not a confirmed fact.",
+     "how": "Compromised update server → signed or trusted-looking update → script runs on engineering and service laptops → credentials uploaded to the attacker's domain. Rapid malware revisions helped evade detection during the window.",
+     "risk": {
+      "category": "External fraud – systems security (ET2) via third-party software supply chain",
+      "severity": "High",
+      "impact": "Credential theft across hundreds of organisations, including cloud and developer secrets; follow-on intrusion risk"
+     },
+     "controls": [
+      "Inventory niche vendor software with auto-update rights (diagnostics, branch hardware, ATM/kiosk tools)",
+      "Code-signing and hash verification of updates; stage updates through a test ring before broad rollout",
+      "EDR rules for script interpreters (VBScript, PowerShell) launched by updaters",
+      "Rotate credentials and tokens immediately when a supplier compromise is announced",
+      "Third-party risk questionnaires that ask how vendors secure update infrastructure"
+     ],
+     "ai_prevention": [
+      "Defensive AI that matches the attackers' speed: automated malware clustering across rapid variants",
+      "Anomaly detection on updater processes making unexpected network connections",
+      "AI-assisted SBOM and vendor-advisory monitoring that maps supplier incidents to your installed base within minutes"
+     ],
+     "takeaway": "Attackers using agents shrink the time between compromise and impact to hours; banks' vendor-incident response (identify exposure, isolate, rotate secrets) needs to run on the same clock.",
+     "sources": [
+      {
+       "name": "BleepingComputer",
+       "url": "https://bleepingcomputer.com/news/security/ai-powered-attack-hijacked-deutz-serdia-updates-to-push-infostealer"
+      },
+      {
+       "name": "Dark Reading",
+       "url": "https://darkreading.com/cyber-risk/agentic-attack-german-engine-diagnostics-supply-chain"
+      }
+     ]
+    },
+    {
+     "title": "Viral test says OpenAI's GPT-6.3 Astra can infer phone passcodes from hidden thumb movements",
+     "date": "16–18 Dec 2026",
+     "region": "Global",
+     "summary": "In a small viral experiment, GPT-6.3 Astra guessed the correct passcode within 10 tries in 4 of 5 webcam videos where the screen was hidden. Gemini 4 Neon managed 1 of 5, and Claude Opus 5.5 refused. Independent tests by The Verge found most viral surveillance claims didn't hold up, but reading handwriting from pen movement did work.",
+     "what_happened": "A test shared by Intelligence (DesignArena) on 16 Dec showed the model working out iPhone passcodes from a person's thumb movements, filmed on a laptop webcam with the screen obscured. Cybernews couldn't verify it, and a privacy expert said around 1,000 tests would be needed to draw conclusions. On 18 Dec The Verge reported that claims about lip reading, rebuilding shredded documents and guessing passwords mostly fell apart in its own tests, while reconstructing handwriting from pen motion succeeded.",
+     "why": "Multimodal models are getting better at inferring hidden information from subtle visual cues. Whether safety filters should block tasks like passcode inference is a policy choice that vendors are handling differently, as the refusal by one model showed.",
+     "how": "Video of someone typing → model tracks finger or pen motion → maps it to likely keys or characters → produces a short list of guesses. It doesn't need to see the screen.",
+     "risk": {
+      "category": "External fraud – theft of information (ET2); emerging AI model risk (dual-use capability, privacy)",
+      "severity": "Medium",
+      "impact": "Lower barrier to shoulder-surfing at ATMs, branches and in public; potential misuse by stalkers and identity thieves; mostly unverified at scale so far"
+     },
+     "controls": [
+      "Review ATM and PoS PIN-pad shielding and camera placement in light of AI-based inference",
+      "Promote biometric or passkey authentication over PINs for mobile banking",
+      "Limit attempts and add device binding, so a guessed PIN alone isn't enough",
+      "Include model-capability shifts in emerging-risk registers and refresh them quarterly",
+      "Vendor due diligence on AI tools: ask how providers handle surveillance-style misuse"
+     ],
+     "ai_prevention": [
+      "Computer-vision analytics at ATMs that detect cameras or phones aimed at PIN pads",
+      "Behavioural biometrics that flag a correct PIN entered with an unfamiliar typing rhythm",
+      "Red-teaming your own authentication journeys with multimodal models to find weak spots"
+     ],
+     "takeaway": "Treat this as an early warning, not a crisis: PIN-only authentication is getting weaker, so push the roadmap toward passkeys and device binding.",
+     "sources": [
+      {
+       "name": "9to5Mac",
+       "url": "https://9to5mac.com/2026/12/16/ai-model-used-macbook-webcam-to-work-out-iphone-passcodes-from-thumb-movements/"
+      },
+      {
+       "name": "Cybernews",
+       "url": "https://cybernews.com/ai-news/astra-guess-phone-password/"
+      },
+      {
+       "name": "The Verge",
+       "url": "https://www.theverge.com/ai-artificial-intelligence/1058449/openai-gpt-astra-surveillance-machine"
+      }
+     ]
+    }
+   ],
+   "briefs": [
+    {
+     "title": "Researcher uses GPT-6.3 Astra to devise a new, still-impractical attack on Bitcoin-style cryptography",
+     "date": "16 Dec 2026",
+     "region": "China / Global",
+     "summary": "A Tsinghua researcher says the model helped him design a new algorithm against elliptic-curve discrete logs in about ten hours. It is roughly eight million times slower than existing methods against Bitcoin's curve. OpenAI banned his account during the work.",
+     "so_what": "No immediate threat, but AI-accelerated cryptanalysis strengthens the case for crypto-agility and a post-quantum migration plan for banks' PKI and HSM estates.",
+     "sources": [
+      {
+       "name": "Decrypt",
+       "url": "https://decrypt.co/385258/chinese-researcher-uses-openai-attack-bitcoin-cryptography"
+      },
+      {
+       "name": "The Block",
+       "url": "https://theblock.co/news/ecosystems/2026-12-16-ai-generated-research-claims-new-theoretical-advance-in-breaking-cryptography-used-by-bitcoin-but-method-remains-impractical-455792"
+      }
+     ]
+    },
+    {
+     "title": "Wiz: one operator directing AI agents confirmed code execution on 570 IIS servers in about an hour",
+     "date": "15 Dec 2026",
+     "region": "Global",
+     "summary": "Wiz reconstructed the NemesIIS campaign: AI coding agents tested 6,392 URLs and confirmed code execution on 570 servers within about an hour, starting about four hours after a public proof of concept. The figures are Wiz's own.",
+     "so_what": "Patch windows for internet-facing critical flaws are now measured in hours. Emergency patching SLAs and virtual patching need to reflect that.",
+     "sources": [
+      {
+       "name": "Wiz",
+       "url": "https://www.wiz.io/blog/nemesiis-aftermath-agentless-post-exploitation"
+      }
+     ]
+    },
+    {
+     "title": "Speechify drops voice cloning from its consumer app after Senate inquiry",
+     "date": "17 Dec 2026",
+     "region": "US",
+     "summary": "Following a Senate inquiry into voice-cloning scams, Speechify removed cloning from its flagship app, added consent checks, blocked clones of 1,600+ public officials and launched a free detection tool.",
+     "so_what": "Voice-clone 'family emergency' scams are hitting Indian customers too. Banks shouldn't rely on voice recognition alone for authentication.",
+     "sources": [
+      {
+       "name": "Axios",
+       "url": "https://www.axios.com/2026/12/17/speechify-senate-ai-voice-scams-probe"
+      }
+     ]
+    },
+    {
+     "title": "Deepfake Laura Kuenssberg ads slip past X's checks again",
+     "date": "Week of 11–17 Dec 2026",
+     "region": "UK",
+     "summary": "Verified X accounts promoted deepfake videos of the BBC journalist linking to a fake news article. The links showed the scam only to mobile users and a harmless page to scanners. They were viewed at least 70,000 times before suspension.",
+     "so_what": "Cloaking defeats platform ad reviews. Banks' brand-protection teams should monitor for deepfakes of their executives and of trusted presenters used in investment-scam ads.",
+     "sources": [
+      {
+       "name": "TechRadar",
+       "url": "https://techradar.com/computing/computing-security/cammers-bypassed-xs-ad-checks-again-with-laura-kuenssberg-ai-deepfake"
+      }
+     ]
+    },
+    {
+     "title": "Signal's Meredith Whittaker warns AI agents could end private messaging within two years",
+     "date": "17 Dec 2026",
+     "region": "Global",
+     "summary": "Whittaker said agents that demand access to email, calendars and messages could leave encrypted apps unable to offer meaningful privacy within a year or two.",
+     "so_what": "Employee use of agents that read work messages is a data-leakage and confidentiality risk. AI usage policies should cover agent access to communications.",
+     "sources": [
+      {
+       "name": "AI Weekly (The Verge)",
+       "url": "https://aiweekly.co/alerts/signals-meredith-whittaker-warns-ai-could-end-private-messaging-within-two-years"
+      }
+     ]
+    },
+    {
+     "title": "AI data vendor Mercor says some customers paused projects after a security incident",
+     "date": "17 Dec 2026",
+     "region": "US",
+     "summary": "Mercor's CEO confirmed that some customers paused work after a security incident and said he expects most to resume soon.",
+     "so_what": "AI training-data and labelling vendors handle sensitive prompts and outputs. Treat them as critical third parties in AI vendor risk reviews.",
+     "sources": [
+      {
+       "name": "TechCrunch",
+       "url": "https://techcrunch.com/2026/12/17/mercor-acknowledges-customers-paused-projects-after-security-incident/"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fraud",
+   "title": "Frauds & Financial Crime",
+   "short": "Frauds",
+   "intro": "Scams, mule networks and AML enforcement, with a strong India focus today.",
+   "deep": [
+    {
+     "title": "Block agrees to pay $964 million and admits Cash App anti-money-laundering failures",
+     "date": "17 Dec 2026",
+     "region": "US",
+     "summary": "Block, the owner of Cash App, agreed to a $964 million resolution with the US Justice Department over Bank Secrecy Act violations. It accepted a three-year deferred prosecution agreement and admitted that weak controls let criminals move money through the app between 2019 and 2023.",
+     "what_happened": "On 17 Dec, Block agreed to a $764 million forfeiture and a $200 million penalty, the latter credited as already paid under a 2025 settlement. Under the three-year deferred prosecution agreement, it accepted responsibility, admitted criminal conduct, and agreed to cooperate and reform its AML programme. The DOJ says that from about November 2019 to March 2023, Cash App users could open unlimited accounts and the company lacked effective customer identification and transaction monitoring. That allowed fraudulent unemployment benefits, child-exploitation proceeds and international criminal networks to flow through the platform.",
+     "why": "Growth was prioritised over controls. Onboarding allowed unlimited accounts with weak identity checks, and transaction monitoring didn't scale with the user base.",
+     "how": "Fraudsters and mule herders opened many accounts with thin or fake identities, received illicit funds (such as stolen pandemic unemployment payments), and moved them on quickly. With monitoring that couldn't keep up, the activity went unreported.",
+     "risk": {
+      "category": "External fraud (ET2) enabled by Clients, products & business practices failures (ET4) – AML/KYC compliance; regulatory and legal risk",
+      "severity": "High",
+      "impact": "$964 million in forfeiture and penalties; three years of DOJ oversight; reputational damage; precedent for fintech AML accountability"
+     },
+     "controls": [
+      "Limit the number of accounts per verified identity and device, with linkage analysis across accounts",
+      "Risk-based KYC with stronger verification for higher-limit or high-velocity accounts",
+      "Transaction-monitoring capacity planning tied to customer growth; track alert backlog as a KRI",
+      "Typology coverage review against current fraud patterns (benefit fraud, mule networks, CSAM-linked payments)",
+      "Independent AML model validation and periodic look-backs",
+      "Board-level reporting of AML programme health, not just volume of STRs filed"
+     ],
+     "ai_prevention": [
+      "Graph analytics to link accounts sharing devices, IPs, contacts or funding sources (mule-network detection)",
+      "ML transaction monitoring that adapts to new typologies and reduces false positives so analysts focus on real risk",
+      "AI-assisted investigations that draft case summaries and STR narratives faster"
+     ],
+     "takeaway": "For Indian banks and payment apps under RBI's KYC directions and FIU-IND reporting, this is a reminder that regulators judge whether monitoring kept pace with growth, not just whether a policy existed.",
+     "sources": [
+      {
+       "name": "The Star (Reuters)",
+       "url": "https://www.thestar.com.my/tech/tech-news/2026/12/18/payments-firm-block-agrees-to-964-million-us-settlement-over-cash-app"
+      },
+      {
+       "name": "Quartz",
+       "url": "https://qz.com/block-cash-app-doj-964-million-settlement-121826"
+      }
+     ]
+    },
+    {
+     "title": "Delhi gang used AI-made selfie videos and forged Aadhaar to beat digital KYC on 11 loans",
+     "date": "18 Dec 2026",
+     "region": "India",
+     "summary": "Delhi Police arrested three men who allegedly took out 11 fraudulent digital loans worth over ₹22 lakh by impersonating real people. They used stolen identity details, forged Aadhaar cards, AI-manipulated photos and AI-generated selfie videos to pass lenders' digital KYC checks.",
+     "what_happened": "The New Delhi district cyber police station arrested Rajat Kumar, Majaharul Islam and Muktar Hussain at a Ludhiana hotel on 9 Dec after technical surveillance; PTI reported the case on 18 Dec. A credit company had complained. The loan money was routed through several bank accounts before being withdrawn. Police seized 13 phones, 18 SIM cards and digital copies of forged Aadhaar cards, loan papers and manipulated photos. They are looking for more victims and associates who arranged IDs or mule accounts, and checking for crypto use.",
+     "why": "Digital lending journeys relied on selfie and video checks that couldn't distinguish AI-generated or manipulated media from a live person, combined with stolen but genuine identity data.",
+     "how": "Stolen identity details + forged Aadhaar image → AI-edited photo and synthetic selfie video that matches the forged ID → passes liveness and face-match on the lending app → loan disbursed → funds layered through multiple accounts and withdrawn.",
+     "risk": {
+      "category": "External fraud – theft and fraud (ET2): identity fraud using deepfakes; KYC control failure",
+      "severity": "High",
+      "impact": "Direct credit losses; victims saddled with loans in their names; regulatory exposure under RBI's digital lending and KYC directions; growing threat to video-KYC"
+     },
+     "controls": [
+      "Certified liveness detection with presentation-attack and injection-attack defences (ISO 30107-3), not just face-match",
+      "Verify Aadhaar via offline XML/e-KYC with UIDAI rather than accepting document images",
+      "Device, SIM and geolocation checks; flag many applications from the same device or SIM",
+      "Cross-lender velocity checks through credit bureaus for new-to-credit borrowers",
+      "Disburse only to accounts that match the applicant's verified name, with penny-drop name match",
+      "KRI: early-default rate on digitally sourced loans (first-payment defaults signal identity fraud)"
+     ],
+     "ai_prevention": [
+      "Deepfake and injection-attack detection models on video-KYC streams",
+      "Graph analysis linking applications that share devices, photos or bank accounts",
+      "Image-forensics AI to spot manipulated Aadhaar and PAN images"
+     ],
+     "takeaway": "If your digital lending or V-CIP journey depends on a selfie video, test it with AI-generated faces now; this case shows Indian fraud gangs are already doing so.",
+     "sources": [
+      {
+       "name": "ThePrint (PTI)",
+       "url": "https://theprint.in/india/three-arrested-for-using-ai-generated-videos-forged-aadhaar-cards-to-secure-digital-loans/3130624/"
+      },
+      {
+       "name": "ANI",
+       "url": "https://www.aninews.in/news/national/general-news/delhi-three-arrested-for-rs-22-lakh-digital-loan-fraud-using-ai-manipulated-selfies20261218192603/"
+      }
+     ]
+    },
+    {
+     "title": "NBFC fraud money cashed out through a petrol pump's QR payments; Delhi IFSO arrests three",
+     "date": "17 Dec 2026",
+     "region": "India",
+     "summary": "Delhi Police's IFSO unit arrested three men over a ₹2.28 crore cyber fraud on an NBFC. A petrol pump in Agra allegedly handed out cash against QR payments, helping turn stolen funds into cash. Proceeds were also moved through mule accounts, ATMs and USDT. The case follows the unit's 13 Dec disclosure of ₹84 crore in fraud against NBFCs.",
+     "what_happened": "Police arrested Shakir Khan and Asif Khan of Agra, who allegedly arranged mule accounts, and Ajay Gupta of Delhi, who allegedly converted proceeds into USDT. A petrol-pump salesman allegedly gave cash for QR transactions in collusion with them; more than ₹50 lakh moved through the pump and related accounts over two years. Police froze about ₹77 lakh. The accused allegedly bought activated ATM cards for ₹10,000–15,000 each. Earlier, on 13 Dec, the IFSO said 41 people had been arrested in seven cases totalling about ₹84 crore drained from NBFC accounts, including ₹41.27 crore taken in 121 transactions in about 3.5 hours.",
+     "why": "Weak controls on NBFCs' current-account access (the exact compromise method hasn't been disclosed), plus easy access to rented mule accounts and merchant cash-out points.",
+     "how": "Unauthorised transfers out of an NBFC's bank account → split across layers of mule accounts → cash withdrawn at ATMs with purchased cards, or 'paid' by QR to a complicit merchant who hands over cash → remainder converted to USDT through peer-to-peer traders and sent abroad.",
+     "risk": {
+      "category": "External fraud (ET2); Internal fraud (ET1) where bank staff helped open mule accounts; AML risk at merchant acquiring",
+      "severity": "High",
+      "impact": "Large, fast losses to NBFCs; mule networks spanning tens of thousands of accounts; acquiring banks exposed via colluding merchants"
+     },
+     "controls": [
+      "Corporate-account controls: transaction limits, maker-checker, IP and device whitelisting, out-of-band confirmation for bulk payouts",
+      "Real-time alerts to the account owner for unusual payout velocity, with automatic holds",
+      "Merchant monitoring at acquirers: QR collections that don't match the business profile or are followed by cash out",
+      "Mule-account detection at onboarding and during the account's life (RBI's MuleHunter.AI, I4C data)",
+      "Staff accountability and audits for accounts opened with weak KYC",
+      "Rapid freeze coordination through the 1930 helpline and the CFCFRMS portal"
+     ],
+     "ai_prevention": [
+      "Network analytics to trace the 13-layer laundering patterns described in these cases",
+      "ML scoring of merchant QR activity to spot cash-out points",
+      "Anomaly detection on corporate payout sessions (time of day, beneficiary novelty, burst rate)"
+     ],
+     "takeaway": "Fraud on NBFCs' bank accounts is a sponsor-bank problem too: review payout controls on NBFC and fintech current accounts, and acquiring-merchant monitoring for QR cash-out.",
+     "sources": [
+      {
+       "name": "The Statesman",
+       "url": "https://www.thestatesman.com/cities/delhi/petrol-pump-used-to-convert-cyber-fraud-money-into-cash-three-arrested-in-%E2%82%B92-28-crore-nbfc-fraud-1503675715.html"
+      },
+      {
+       "name": "Deccan Chronicle (PTI)",
+       "url": "https://www.deccanchronicle.com/nation/crime/delhi-police-arrests-41-in-rs-84-crore-cyber-fraud-crackdown-2013495"
+      }
+     ]
+    }
+   ],
+   "briefs": [
+    {
+     "title": "US charges telecom boss accused of keeping a Myanmar scam compound online",
+     "date": "15 Dec 2026",
+     "region": "US / Southeast Asia",
+     "summary": "The DOJ charged Wu Huagang, whose Laos Mobile allegedly supplied internet, VPN and proxy services to the Tai Chang scam centre, even after an FBI warning in March. The compound allegedly made $2 million or more a month. Treasury sanctioned Laos Mobile.",
+     "so_what": "Enforcement is moving to the infrastructure behind scam compounds, many of which target Indian victims too. Screen counterparties against the new sanctions.",
+     "sources": [
+      {
+       "name": "The Block",
+       "url": "https://www.theblock.co/news/regulation/2026-12-15-doj-charges-alleged-facilitator-multimillion-dollar-crypto-scam-center-myanmar-455701"
+      }
+     ]
+    },
+    {
+     "title": "Fake investment platform pushed new Android and iOS malware to drain crypto wallets",
+     "date": "17 Dec 2026",
+     "region": "Global",
+     "summary": "ESET found GhostBroker (Android) and DarkSwordBroker (iOS, disguised as a VPN) spread by the invite-only AuroraEx 'investment' site. The apps steal credentials, Keychain data and data from about 150 wallet apps.",
+     "so_what": "Investment-scam operators now ship their own malware outside app stores. Banks should warn customers against apps installed from links.",
+     "sources": [
+      {
+       "name": "The Record",
+       "url": "https://therecord.media/scam-malware-android-ios-ghostbroker-darkswordbroker"
+      }
+     ]
+    },
+    {
+     "title": "Water-bottle vendors' accounts used to move ₹2.74 crore of scam money",
+     "date": "18 Dec 2026",
+     "region": "India",
+     "summary": "Mumbai Cyber Police traced two accounts opened in the names of water-bottle vendors in Jalgaon, which received over ₹2.74 crore from investment, part-time job and digital arrest scams. The holders were paid ₹4,000 per account.",
+     "so_what": "Low-income account holders renting out accounts for small fees is the core of mule supply. Turnover far beyond the customer's profile is the key alert.",
+     "sources": [
+      {
+       "name": "Free Press Journal",
+       "url": "https://www.freepressjournal.in/mumbai/mumbai-cyber-police-probe-274-crore-mule-account-racket-involving-2-water-bottle-vendors"
+      }
+     ]
+    },
+    {
+     "title": "IDBI Bank manager arrested for allegedly opening a mule account with fake KYC",
+     "date": "17 Dec 2026",
+     "region": "India",
+     "summary": "Gurugram Police arrested an IDBI Bank branch manager in Himachal Pradesh. He allegedly reused a photo from another account and submitted fabricated KYC and AML forms to open an account that received money from a ₹4.31 crore stock-investment fraud.",
+     "so_what": "Insider-enabled mule accounts are a recurring theme. Branch-level KYC sampling and staff-incentive reviews are key RCSA controls.",
+     "sources": [
+      {
+       "name": "ThePrint (PTI)",
+       "url": "https://theprint.in/india/gurugram-bank-manager-held-for-arranging-account-used-in-investment-fraud-case/3129820/"
+      }
+     ]
+    },
+    {
+     "title": "Businessman arrested for renting out his account in ₹1.31 crore 'digital arrest' scam",
+     "date": "14 Dec 2026",
+     "region": "India",
+     "summary": "Hyderabad police arrested a 62-year-old who allegedly let his account be used for a 6% commission. An 81-year-old victim lost ₹1.31 crore to callers posing as CBI and police. The account is linked to seven complaints worth about ₹4.67 crore.",
+     "so_what": "Mule holders aren't only students and labourers. Business current accounts with sudden large inflows from individuals deserve scrutiny.",
+     "sources": [
+      {
+       "name": "NewsMobile",
+       "url": "https://www.newsmobile.in/fraud-and-scam/hyderabad-man-held-for-allegedly-providing-bank-account-in-rs-1-31-crore-digital-arrest-fraud/"
+      },
+      {
+       "name": "The420",
+       "url": "https://the420.in/hyderabad-digital-arrest-mule-account/"
+      }
+     ]
+    },
+    {
+     "title": "Gujarat police break up a fake US pre-market stock scheme linked to ₹11 crore in losses",
+     "date": "14 Dec 2026",
+     "region": "India",
+     "summary": "Four people were arrested for providing or running mule accounts for 'BXB Market', promoted on Instagram and run through Telegram. One victim lost ₹6.05 crore. The gang is linked to complaints in eight states.",
+     "so_what": "Social-media investment scams remain the biggest source of high-value losses. Large transfers by retail customers to new beneficiaries need cooling-off and outreach.",
+     "sources": [
+      {
+       "name": "Gujarat Samachar",
+       "url": "https://english.gujaratsamachar.com/news/ahmedabad/four-arrested-in-rs-605-crore-ahmedabad-investment-fraud-gang-linked-to-rs-11-crore-scams-across-8-states-80594065482"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "aiupdates",
+   "title": "Latest in AI",
+   "short": "AI Updates",
+   "intro": "Models, products, research, funding and infrastructure from the past few days.",
+   "deep": [
+    {
+     "title": "OpenAI launches Skydive, real-time voice control of a Mac by ChatGPT",
+     "date": "14–18 Dec 2026",
+     "region": "Global",
+     "summary": "OpenAI released Skydive, a ChatGPT desktop mode for macOS that operates the computer in real time from voice or text. OpenAI says it is more than 10 times faster than ChatGPT's previous computer use, and that it doesn't keep or train on the audio and video streams.",
+     "what_happened": "Announced in a livestream on 14 Dec, Skydive lets users talk to their Mac and have ChatGPT carry out tasks across apps, change direction mid-task, and annotate the screen to show what it's doing. It's available to Pro subscribers outside the EEA, UK and Switzerland and to Business Premium users globally, with temporary access for Plus and Business Standard over the holidays. OpenAI says a benchmark task that would take a person two hours took two minutes. DeepSeek released computer-use support in an open-weight model the same day.",
+     "why": "Labs are racing to make agents fast and natural enough to operate everyday software directly, which is where much enterprise work still happens.",
+     "how": "Continuous screen and audio streams go into the model, which issues mouse and keyboard actions in near real time. The user supervises and interrupts by voice.",
+     "risk": {
+      "category": "Emerging technology / model risk: agents acting directly in user sessions (ET7 execution risk; ET2 if hijacked)",
+      "severity": "Medium",
+      "impact": "Big productivity potential; new risks if agents act inside banking, email or admin consoles without controls; data-privacy considerations for screen streaming"
+     },
+     "controls": [
+      "Policy on which roles may use computer-use agents, and on which systems (exclude core banking and payment consoles initially)",
+      "Endpoint controls that detect and govern agent-driven input",
+      "Data-loss prevention for screen-streaming tools",
+      "Logging of agent actions for audit and incident reconstruction",
+      "Pilot under the bank's model-risk and AI governance framework, with a documented kill switch"
+     ],
+     "ai_prevention": [
+      "Use agents to automate repetitive back-office checks under human supervision",
+      "AI monitors that watch agent sessions for out-of-policy actions",
+      "Automated generation of audit trails from agent activity"
+     ],
+     "takeaway": "Computer-use agents will reach bank desktops through ordinary software updates; set usage rules and logging before staff start using them on their own.",
+     "sources": [
+      {
+       "name": "Fast Company",
+       "url": "https://fastcompany.com/91658001/openai-skydive-ai-model-release"
+      },
+      {
+       "name": "The National",
+       "url": "https://www.thenationalnews.com/future/2026/12/18/ai-explained-will-openais-skydive-change-computing-forever/"
+      }
+     ]
+    },
+    {
+     "title": "Anthropic publishes 270 AI-generated biology 'conjectures' and offers grants to test them",
+     "date": "17–18 Dec 2026",
+     "region": "Global",
+     "summary": "Anthropic released Claude Conjectures, a catalogue of 270 candidate biological discoveries produced by thousands of Claude agents over two months from 2.3 million initial leads, then screened by human scientists. Accepted research projects can get $120,000 in cash plus $100,000 in Claude credits.",
+     "what_happened": "The candidates include an overlooked gene active in the human brain, a receptor family that may explain shark smell, and hints that some organisms read genetic code in longer units than the usual three letters. None is peer-reviewed yet. Anthropic is funding outside labs to test them, and AI Weekly reported a total grant pool of $100 million.",
+     "why": "Frontier labs want to show that AI can produce new scientific knowledge, not just summarise existing research.",
+     "how": "Large numbers of agents generate hypotheses from data and literature → automated filtering → human expert review → public catalogue → grants for wet-lab validation.",
+     "risk": {
+      "category": "Not an incident. Relevant to model risk: AI-generated findings need independent validation before anyone relies on them",
+      "severity": "Low",
+      "impact": "Shows how agent swarms can be used for discovery work; also a template for how firms should label unverified AI output"
+     },
+     "controls": [
+      "Clearly label AI-generated analysis as unvalidated until checked",
+      "Human expert review gates before AI findings feed decisions",
+      "Keep provenance of how each AI conclusion was produced",
+      "Independent validation for AI models used in credit, fraud or capital decisions"
+     ],
+     "ai_prevention": [
+      "The same pattern (many agents generating hypotheses, humans validating) could help fraud teams find new typologies in transaction data",
+      "Agents can scan loss-event databases for overlooked root-cause patterns"
+     ],
+     "takeaway": "Borrow the workflow, not just the headline: let AI generate many candidate risk scenarios for RCSA, then have experts filter and validate them.",
+     "sources": [
+      {
+       "name": "Anthropic",
+       "url": "https://www.anthropic.com/conjectures"
+      },
+      {
+       "name": "The Neuron",
+       "url": "https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-december-18-2026/"
+      }
+     ]
+    },
+    {
+     "title": "Mistral releases open-weight Mistral 5 Nano and Flash, built with Nvidia",
+     "date": "17–18 Dec 2026",
+     "region": "Europe",
+     "summary": "Mistral released preview open-weight models trained with Nvidia: Nano (95B total parameters, 7B active, runs on a single GPU) and Flash (422B total, 24B active). Both accept images and have a 1-million-token context window. Mistral is pitching them as a cheaper European answer to Chinese open models.",
+     "what_happened": "Both are mixture-of-experts models, which activate only part of the network for each request to cut cost. The weights are downloadable on Hugging Face. Commentators have raised questions about licensing and access terms for the preview.",
+     "why": "Demand for models that firms can host themselves, for cost, data-residency and sovereignty reasons, plus competition with Chinese open models.",
+     "how": "Mixture-of-experts routing sends each request to a small subset of the model's parameters, so large models run on modest hardware.",
+     "risk": {
+      "category": "Not an incident. Relevant to third-party and model risk for self-hosted AI",
+      "severity": "Low",
+      "impact": "More options for on-premise AI where data can't leave the bank; open weights shift security and maintenance responsibility to the user"
+     },
+     "controls": [
+      "Licence review before use in production",
+      "Model risk validation and red-teaming of self-hosted models",
+      "Patch and version management for model weights and serving software",
+      "Data-residency assessment under the DPDP Act and RBI data-localisation rules"
+     ],
+     "ai_prevention": [
+      "Self-hosted models can do sensitive tasks such as KYC document review or complaint triage without sending data outside",
+      "Smaller active parameter counts make it cheaper to run real-time fraud explanations on-premise"
+     ],
+     "takeaway": "Open-weight models with long context make on-premise GenAI realistic for Indian banks with data-localisation constraints; budget for the model-risk work that comes with them.",
+     "sources": [
+      {
+       "name": "AI Weekly",
+       "url": "https://aiweekly.co/alerts/mistral-ships-nemochonks-nano-and-flash-as-open-weights"
+      },
+      {
+       "name": "Creati.ai",
+       "url": "https://creati.ai/ai-news/2026-12-18/mistral-targets-chinas-open-ai-lead-with-nano-and-flash-5-models/"
+      }
+     ]
+    }
+   ],
+   "briefs": [
+    {
+     "title": "Anthropic in talks to borrow about $17 billion for Nvidia chips",
+     "date": "16 Dec 2026",
+     "region": "US",
+     "summary": "Bloomberg reports Goldman Sachs, Apollo and Blackstone are helping arrange the debt. It would be the first deal under Nvidia's $500 billion financing partnership.",
+     "so_what": "AI infrastructure is increasingly debt-financed; banks lending into it face concentration and asset-obsolescence risk.",
+     "sources": [
+      {
+       "name": "The Next Web",
+       "url": "https://thenextweb.com/news/anthropic-17b-debt-nvidia-chips-goldman-apollo-blackstone"
+      }
+     ]
+    },
+    {
+     "title": "Meta launches its Muse agent in India days after cutting rival agents off WhatsApp",
+     "date": "15–16 Dec 2026",
+     "region": "India",
+     "summary": "Muse arrives on iOS first, with UPI payments and links to Zomato, Swiggy, MakeMyTrip and others. Paid plans cost ₹1,599 and ₹8,999 a month. Rivals such as Instinct lost WhatsApp access shortly before.",
+     "so_what": "Agents that initiate UPI payments create new authorisation and dispute questions for banks and PSPs; watch for NPCI guidance.",
+     "sources": [
+      {
+       "name": "TechCrunch",
+       "url": "https://techcrunch.com/2026/12/15/meta-brings-muse-to-india-after-forcing-instinct-off-whatsapp/"
+      }
+     ]
+    },
+    {
+     "title": "DeepSeek adds computer use to its open-weight V4.1-Flash model",
+     "date": "14 Dec 2026",
+     "region": "China",
+     "summary": "The update lets the model operate desktop apps, off by default and limited to approved apps. It reports 83.3 on OSWorld, a 1M-token context and unchanged pricing.",
+     "so_what": "Open-weight agents that can operate desktops are now freely available, including to attackers.",
+     "sources": [
+      {
+       "name": "Unite.AI",
+       "url": "https://www.unite.ai/deepseek-releases-v4-1-flash-1214-with-computer-use-support/"
+      }
+     ]
+    },
+    {
+     "title": "Physical Intelligence raises about $1.5 billion at a $20.6 billion valuation",
+     "date": "17 Dec 2026",
+     "region": "US",
+     "summary": "The robot 'brain' startup's valuation is more than eight times its 2024 level.",
+     "so_what": "Investor money is moving into physical AI; expect robotics in branches and operations centres to enter risk registers.",
+     "sources": [
+      {
+       "name": "Dealroom",
+       "url": "https://dealroom.co/news/182611-physical-intelligence-raises-1-5b-at-20-6b-to-build-robot-brains/"
+      }
+     ]
+    },
+    {
+     "title": "OpenAI's first public-benefit report claims 1.2 billion weekly users",
+     "date": "17 Dec 2026",
+     "region": "Global",
+     "summary": "OpenAI published its first Public Benefit Impact Report, citing over 1.2 billion weekly users across 180 countries and territories.",
+     "so_what": "That reach means most bank staff and customers already use consumer AI; shadow-AI policies need to assume that.",
+     "sources": [
+      {
+       "name": "OpenAI",
+       "url": "https://openai.com/index/pbc-impact-report-2026/"
+      }
+     ]
+    },
+    {
+     "title": "Perplexity launches a multi-model coding agent",
+     "date": "18 Dec 2026",
+     "region": "US",
+     "summary": "Perplexity for Engineering runs agents on laptops, servers or the cloud and switches between Gemini, Claude and GPT models mid-task. Its CLI topped one coding-agent index.",
+     "so_what": "Multi-model tools complicate vendor risk: data may flow to several model providers in one session.",
+     "sources": [
+      {
+       "name": "Perplexity",
+       "url": "https://www.perplexity.ai/hub/blog/introducing-perplexity-for-engineering"
+      }
+     ]
+    },
+    {
+     "title": "Google releases EmbeddingGemma for Biomedicine",
+     "date": "17 Dec 2026",
+     "region": "Global",
+     "summary": "An open model for searching medical images, clinical records and cell data locally. Versions under 200 MB can run offline.",
+     "so_what": "Small, offline domain models are a pattern banks can copy for sensitive document search.",
+     "sources": [
+      {
+       "name": "Google",
+       "url": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/"
+      }
+     ]
+    },
+    {
+     "title": "Meta opens Muse Realtime Voice to developers",
+     "date": "17 Dec 2026",
+     "region": "Global",
+     "summary": "A voice interface for existing agents with 200+ voices in 11 languages, at $0.02 a minute plus reasoning costs.",
+     "so_what": "Cheap, natural synthetic voices help contact centres but also make voice-based authentication weaker.",
+     "sources": [
+      {
+       "name": "Meta",
+       "url": "https://dev.meta.ai/resources/blog/introducing-muse-realtime-voice"
+      }
+     ]
+    },
+    {
+     "title": "Anthropic offers zero data retention with automated misuse monitoring for enterprises",
+     "date": "17 Dec 2026",
+     "region": "Global",
+     "summary": "Claude Enterprise Frontier Safeguards, in public beta, pairs zero data retention for eligible customers with automated misuse detection.",
+     "so_what": "Zero retention is a common requirement in bank AI vendor reviews; check how misuse monitoring works without stored data.",
+     "sources": [
+      {
+       "name": "Claude",
+       "url": "https://claude.com/resources/articles/offer-zero-data-retention-with-enterprise-frontier-safeguards"
+      }
+     ]
+    },
+    {
+     "title": "Apple commits $8.5 billion to US-made Micron memory",
+     "date": "16 Dec 2026",
+     "region": "US",
+     "summary": "The deal covers memory for Apple's 5G modems from Micron's Virginia plant.",
+     "so_what": "Chip supply is tightening around AI demand; hardware lead times affect banks' on-premise AI plans.",
+     "sources": [
+      {
+       "name": "9to5Mac",
+       "url": "https://9to5mac.com/2026/12/16/apple-5g-modem-memory-micron-virginia/"
+      }
+     ]
+    },
+    {
+     "title": "US regulators approve gas pipeline to power OpenAI's Project Jupiter data centre",
+     "date": "17 Dec 2026",
+     "region": "US",
+     "summary": "FERC unanimously approved the Green Chile pipeline for Oracle's New Mexico site for OpenAI, valued at up to $165 billion. An air permit for fuel cells is pending.",
+     "so_what": "AI's energy demand is a growing ESG and credit consideration for lenders to data-centre projects.",
+     "sources": [
+      {
+       "name": "The Next Web",
+       "url": "https://thenextweb.com/news/ferc-approves-green-chile-pipeline-oracle-openai-project-jupiter"
+      }
+     ]
+    },
+    {
+     "title": "Tencent launches Hy Image 3.5 at about $0.03 per 2K image",
+     "date": "17 Dec 2026",
+     "region": "China",
+     "summary": "The model accepts up to five reference images.",
+     "so_what": "Cheap, high-quality image generation lowers the cost of forged documents and fake KYC photos.",
+     "sources": [
+      {
+       "name": "TechNode",
+       "url": "https://technode.com/2026/12/17/tencent-launches-hy-image-3-5-with-2k-image-generation-at-0-03-per-image/"
+      }
+     ]
+    },
+    {
+     "title": "Suno's Spin lets users remix AI music without prompts",
+     "date": "17 Dec 2026",
+     "region": "Global",
+     "summary": "Interactive controls replace the prompt box for adjusting instruments, tempo and style.",
+     "so_what": "Consumer AI is moving beyond chat boxes; expect similar interfaces in banking apps.",
+     "sources": [
+      {
+       "name": "TechCrunch",
+       "url": "https://techcrunch.com/2026/12/17/sunos-new-spin-feature-lets-users-remix-ai-music-without-writing-prompts/"
+      }
+     ]
+    },
+    {
+     "title": "211 senior academics have left universities for AI labs since 2022, SF Standard counts",
+     "date": "17 Dec 2026",
+     "region": "US",
+     "summary": "The tally shows the pull of AI labs on top researchers.",
+     "so_what": "Talent scarcity is a key-person risk for banks' AI programmes; plan for retention and knowledge capture.",
+     "sources": [
+      {
+       "name": "SF Standard",
+       "url": "https://sfstandard.com/2026/12/17/ai-labs-poaching-university-professors/"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "note": "Written by Claude from public reporting by the outlets linked. Details of live incidents change quickly, so check the sources before acting. The analysis sections (why, controls, AI prevention) are Claude's own risk analysis, not statements from the companies involved. A few items are up to 5 days old where they are still developing or weren't covered in earlier editions; most are from the last 48 hours."
+}
