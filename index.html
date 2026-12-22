@@ -62,6 +62,9 @@ section.sec{margin-top:26px;scroll-margin-top:120px}
 section.sec>h2{font-size:21px;margin:0 0 2px;letter-spacing:-.01em}
 section.sec>.intro{color:var(--muted);font-size:14px;margin:0 0 12px}
 h3.sub{font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:var(--accent);margin:20px 0 8px}
+.seg{display:flex;gap:4px;background:var(--chip);border-radius:12px;padding:4px;margin:12px 0 4px}
+.seg button{flex:1;border:0;background:transparent;color:var(--muted);border-radius:9px;min-height:44px;font:inherit;font-size:15px;font-weight:650;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.16)}
 .label{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin:16px 0 8px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);margin:0 0 12px;overflow:hidden}
 .card summary{list-style:none;cursor:pointer;padding:14px 16px}
@@ -188,6 +191,27 @@ h3.sub{font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:var(--
     return h;
   }
 
+  // Subsections with a "group" (india / globe) sit behind a switch; older editions have none.
+  const GROUPS={india:"India",globe:"Globe"};
+  let region="india";
+  try{ if(localStorage.getItem("region")==="globe") region="globe"; }catch(e){}
+  function subs(list){
+    const one=ss=>'<h3 class="sub">'+esc(ss.title)+'</h3>'+block(ss);
+    const ids=Object.keys(GROUPS).filter(g=>list.some(x=>x.group===g));
+    if(!ids.length) return list.map(one).join("");
+    const on=ids.includes(region)?region:ids[0];
+    const count=g=>list.filter(x=>x.group===g).reduce((n,x)=>n+(x.deep||[]).length+(x.briefs||[]).length,0);
+    return '<div class="seg" role="group" aria-label="Region">'+ids.map(g=>'<button data-g="'+g+'" aria-pressed="'+(g===on)+'">'+GROUPS[g]+' ('+count(g)+')</button>').join("")+'</div>'+
+      ids.map(g=>'<div data-region="'+g+'"'+(g===on?'':' hidden')+'>'+list.filter(x=>x.group===g).map(one).join("")+'</div>').join("")+
+      list.filter(x=>!GROUPS[x.group]).map(one).join("");
+  }
+  function pickRegion(g){
+    region=g;
+    try{ localStorage.setItem("region",g); }catch(e){}
+    document.querySelectorAll(".seg button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.g===g)));
+    document.querySelectorAll("[data-region]").forEach(d=>{ d.hidden=d.dataset.region!==g; });
+  }
+
   function render(ed){
     document.title = "Risk & AI Daily · "+fmtShort(ed.date);
     $("#dateLabel").textContent = fmtShort(ed.date).replace(/ \d{4}$/,"");
@@ -199,12 +223,13 @@ h3.sub{font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:var(--
     (ed.sections||[]).forEach(s=>{
       tabs.push([s.id,s.short||s.title]);
       h+='<section class="sec" id="'+esc(s.id)+'"><h2>'+esc(s.title)+'</h2>'+(s.intro?'<p class="intro">'+esc(s.intro)+'</p>':'');
-      if(s.subsections) s.subsections.forEach(ss=>{ h+='<h3 class="sub">'+esc(ss.title)+'</h3>'+block(ss); });
+      if(s.subsections) h+=subs(s.subsections);
       else h+=block(s);
       h+='</section>';
     });
     if(ed.note) h+='<p class="note">'+esc(ed.note)+'</p>';
     $("#main").innerHTML=h;
+    document.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>pickRegion(b.dataset.g));
     $("#tabs").innerHTML=tabs.map(([id,t],i)=>'<button data-id="'+esc(id)+'"'+(i===0?' class="on"':'')+'>'+esc(t)+'</button>').join("");
     $("#tabs").querySelectorAll("button").forEach(b=>b.onclick=()=>{
       $("#tabs").querySelectorAll("button").forEach(x=>x.classList.remove("on")); b.classList.add("on");

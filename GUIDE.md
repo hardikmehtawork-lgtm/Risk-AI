@@ -17,10 +17,17 @@ This repo is a static site (GitHub Pages). `index.html` reads `editions/index.js
 
 | id | title | content |
 |---|---|---|
-| `oprisk` | Operational Risk Incidents | two `subsections`: `bfsi` (banks, NBFCs, insurers, payments, fintech, markets) and `other` (all other sectors) |
+| `oprisk` | Operational Risk Incidents | four `subsections`, in this order: `india-bfsi`, `india-other` (both `group: "india"`), `globe-bfsi`, `globe-other` (both `group: "globe"`). BFSI = banks, NBFCs, insurers, payments, fintech, markets; other = all other sectors |
 | `airisk` | AI-Related Emerging Risks | AI misuse, agent incidents, deepfakes, model failures, AI regulation and litigation |
 | `fraud` | Frauds & Financial Crime | scams, fraud rings, mule networks, AML enforcement; India coverage welcome |
 | `aiupdates` | Latest in AI | models, products, research, funding, policy; be thorough, aim for 10–15 briefs |
+
+### India and Globe (Operational Risk, from 22 Dec 2026)
+
+- **India**: incidents in India, or at an Indian institution's overseas unit. **Globe**: everywhere else. Globe never contains India stories, and no story appears in both.
+- Research India separately every day: banks, NBFCs, insurers, RBI/SEBI/IRDAI/NPCI action, CERT-In, exchange filings (Regulation 30), and other sectors such as transport, factories, telecom, healthcare and government systems.
+- Include at least one India bullet in `at_a_glance` when there is India news. If India has nothing fresh, keep its two subsections with empty `deep` and `briefs` lists; the page then says so.
+- Editions before 22 Dec 2026 use plain `bfsi` and `other` with no `group`. Leave them as they are.
 
 Each block (each subsection for `oprisk`): **3 `deep`** items (the biggest stories) and **about 7 `briefs`**. If there aren't enough fresh, well-sourced items, include fewer rather than padding with old news.
 
@@ -34,8 +41,10 @@ Each block (each subsection for `oprisk`): **3 `deep`** items (the biggest stori
   "at_a_glance": ["5–8 one-sentence bullets across all sections"],
   "sections": [
     {"id":"oprisk","title":"Operational Risk Incidents","short":"Op Risk","intro":"...",
-     "subsections":[{"id":"bfsi","title":"BFSI","deep":[DEEP],"briefs":[BRIEF]},
-                    {"id":"other","title":"Other sectors","deep":[DEEP],"briefs":[BRIEF]}]},
+     "subsections":[{"id":"india-bfsi","group":"india","title":"BFSI","deep":[DEEP],"briefs":[BRIEF]},
+                    {"id":"india-other","group":"india","title":"Other sectors","deep":[DEEP],"briefs":[BRIEF]},
+                    {"id":"globe-bfsi","group":"globe","title":"BFSI","deep":[DEEP],"briefs":[BRIEF]},
+                    {"id":"globe-other","group":"globe","title":"Other sectors","deep":[DEEP],"briefs":[BRIEF]}]},
     {"id":"airisk","title":"AI-Related Emerging Risks","short":"AI Risks","intro":"...","deep":[DEEP],"briefs":[BRIEF]},
     {"id":"fraud","title":"Frauds & Financial Crime","short":"Frauds","intro":"...","deep":[DEEP],"briefs":[BRIEF]},
     {"id":"aiupdates","title":"Latest in AI","short":"AI Updates","intro":"...","deep":[DEEP],"briefs":[BRIEF]}
