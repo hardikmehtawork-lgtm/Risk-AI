@@ -1,0 +1,652 @@
+{
+ "date": "2026-12-28",
+ "title": "Trusted channels under attack: Axis Bank and Saraswat Bank disclose cyber incidents, AI-assisted hackers hijack ERP payment links at 50+ Chinese payment firms, and Vodafone UK leaks customers' bank details",
+ "coverage": "news from 22–27 Dec 2026, mostly 26–27 Dec; developing stories carry earlier start dates",
+ "at_a_glance": [
+  "India: Axis Bank filed a cyber incident disclosure on 27 December with no service impact so far, joining a long list of Indian banks this month.",
+  "India: Saraswat Co-operative Bank shut its mobile and internet banking and website as a precaution; no restoration date yet.",
+  "India fraud: Pune police arrested a couple in the ₹92.54 crore Bank of Maharashtra theft and are waiting on Cloudflare for attacker data; a Rishikesh mule ring used forged Aadhaar addresses.",
+  "China: attackers using AI tools sent unauthorised payment orders from hacked ERP systems over bank direct-connect links at more than 50 payment firms; the PBOC issued a warning.",
+  "Bank of Cyprus suspended web banking and insurance portals after suspicious activity; Vodafone UK said bank account numbers of up to 25,000 customers were exposed.",
+  "Springer Nature and Blackboard took global platforms offline after security incidents, a reminder of SaaS concentration risk.",
+  "AI risk: MeitY's online-safety paper proposes fast deepfake takedowns and AI-content labels; comments close 31 January 2027."
+ ],
+ "sections": [
+  {
+   "id": "oprisk",
+   "title": "Operational Risk Incidents",
+   "short": "Op Risk",
+   "intro": "Real-world failures of people, processes, systems and outside events, split into India and the rest of the world (Globe), each with BFSI and other sectors. Today's theme: trusted channels. Axis Bank and Saraswat Bank became the latest Indian lenders to disclose incidents, attackers in China used corporate ERP links to send payment orders straight to banks, and big platforms from Vodafone to Blackboard went dark or leaked data over the holidays.",
+   "subsections": [
+    {
+     "id": "india-bfsi",
+     "group": "india",
+     "title": "BFSI",
+     "deep": [
+      {
+       "title": "Axis Bank discloses a cyber security incident in a Sunday exchange filing, becoming one of the largest Indian lenders yet to report this month",
+       "date": "Exchange filing 27 Dec 2026",
+       "region": "India",
+       "summary": "Axis Bank, India's third-largest private bank, told the exchanges on 27 December that it had detected a cyber security incident. Its preliminary view is that operations, digital banking and payments are unaffected, and a detailed assessment is under way.",
+       "what_happened": "In a filing reported by Business Standard and Reuters-wire outlets, Axis Bank said it detected an incident and promptly started precautionary and remedial steps. It gave no detail on the nature of the incident, the systems involved or how it was detected. All banking services, including digital and payment channels, continued without interruption, it said. The disclosure follows a run of December filings by Indian lenders: Kotak Mahindra Bank, Bank of Maharashtra, Bank of India, CSB Bank, Punjab & Sind Bank, Karur Vysya Bank and, a day earlier, Saraswat Co-operative Bank.",
+       "why": "Root cause not disclosed. The timing fits the wider wave of attacks on Indian banks' internet-facing systems that prompted RBI's confidential patching orders on 20 and 22 December.",
+       "how": "Unknown. The filing describes detection followed by containment, with no customer-facing outage, which suggests the activity was caught at the perimeter or in a non-core system rather than in payment flows.",
+       "risk": {
+        "category": "External fraud – systems security (Basel ET2); business disruption and system failures (ET6) if containment had required shutdowns; disclosure/regulatory risk under SEBI LODR Regulation 30",
+        "severity": "Medium",
+        "impact": "No reported loss or outage so far. The bigger signal is systemic: a top-three private bank joining the list means no tier of the Indian banking system is being skipped, and supervisors will compare banks' detection and disclosure speed."
+       },
+       "controls": [
+        "Keep a pre-approved Regulation 30 and CERT-In (6-hour) disclosure playbook so filings are fast, consistent and do not overstate or understate impact",
+        "Track closure of every item in RBI's 20/22 December advisories as a board-level KRI with named owners and dates",
+        "Run threat-hunting on internet-facing apps and VPN/remote-access gateways for indicators shared via CERT-In and the IB-CART forum",
+        "Rehearse 'degrade, don't shut down' options so a contained incident does not have to become a customer outage",
+        "Log the event in the loss/near-miss database even with zero loss, so RCSA and scenario analysis reflect the December wave"
+       ],
+       "ai_prevention": [
+        "ML-based anomaly detection on web, API and authentication logs to catch the low-and-slow probing that precedes these incidents",
+        "AI-assisted correlation of peer-bank indicators (IPs, user agents, payloads) to block known attack infrastructure before it reaches the bank",
+        "LLM triage of SOC alerts to cut time from detection to containment during holiday staffing gaps"
+       ],
+       "takeaway": "When a top-three private bank files, the question your board will ask is not 'could it happen here' but 'how fast would we know and say so'; test that this week.",
+       "sources": [
+        {
+         "name": "Business Standard",
+         "url": "https://www.business-standard.com/companies/news/axis-bank-reports-cyber-incident-amid-spate-of-attacks-on-indian-lenders-126122700798_1.html"
+        },
+        {
+         "name": "Business Upturn",
+         "url": "https://businessupturn.com/business/axis-bank-reports-cyber-security-incident-with-no-impact-on-operations/"
+        }
+       ]
+      },
+      {
+       "title": "Saraswat Co-operative Bank switches off mobile banking, internet banking and its website after a cyber incident, with no restoration date",
+       "date": "Suspension 26–27 Dec 2026",
+       "region": "India",
+       "summary": "India's largest urban co-operative bank put its retail and corporate mobile and internet banking channels, and its public website, on hold as a precaution. It says no customer account was affected and services will return once security checks are done.",
+       "what_happened": "Saraswat Bank announced over the weekend that it had suspended its digital channels to protect its infrastructure after a cyber security incident. It did not describe the nature or scale of the incident and gave no timeline for restoration. IANS-quoted experts linked the case to the December wave of attacks on Indian banks and to RBI and CERT-In warnings about AI-enabled threats.",
+       "why": "Not disclosed. Co-operative banks often depend on shared or outsourced technology stacks and have thinner security teams, which makes a full precautionary shutdown the safest option when the extent of compromise is unclear.",
+       "how": "Unknown attack path. The response chain was: detection → full shutdown of all digital channels (retail and corporate) → forensic checks before phased restoration.",
+       "risk": {
+        "category": "Business disruption and system failures (Basel ET6); external fraud – systems security (ET2); third-party/outsourcing risk where technology is vendor-run",
+        "severity": "High",
+        "impact": "Corporate clients lose online payments and collections at month- and quarter-end approach; retail customers are pushed to branches and UPI alternatives. Reputational and liquidity-confidence risk for a co-operative lender if the outage drags on."
+       },
+       "controls": [
+        "Define tiered shutdown options (block new payees, cap limits, pause corporate bulk uploads) so the whole channel need not go dark",
+        "Pre-arrange alternate payment routes (branch RTGS/NEFT, cash management via partner banks) for corporate clients in the BCP",
+        "Hold vendor contracts to RBI outsourcing and cyber-security framework requirements, including forensic access and restoration SLAs",
+        "Publish a customer communication cadence (status page, SMS) to limit panic and impersonation scams during outages",
+        "Test full channel restoration in DR drills with clean-build and integrity verification steps"
+       ],
+       "ai_prevention": [
+        "Behavioural analytics on privileged and vendor accounts to detect lateral movement before a full shutdown is needed",
+        "AI-driven attack-surface monitoring to flag exposed or unpatched internet-facing assets in co-operative bank estates",
+        "Scam-detection models on social media and SMS to catch fake 'Saraswat support' lures that follow public outages"
+       ],
+       "takeaway": "A precautionary blackout is a valid control, but it is also an availability loss; your BCP should give you options between 'all on' and 'all off'.",
+       "sources": [
+        {
+         "name": "Gulf News (IANS)",
+         "url": "https://gulfnews.com/world/asia/india/saraswat-bank-suspends-digital-services-cyber-incident-1.500797385"
+        },
+        {
+         "name": "Business Standard",
+         "url": "https://www.business-standard.com/companies/news/axis-bank-reports-cyber-incident-amid-spate-of-attacks-on-indian-lenders-126122700798_1.html"
+        }
+       ]
+      }
+     ],
+     "briefs": [
+      {
+       "title": "Karur Vysya Bank says its DLite app is working normally again and no further suspicious activity was found",
+       "date": "Update 27 Dec 2026 (story covered on 27 Dec)",
+       "region": "India",
+       "summary": "KVB said the services it paused after blocking suspicious IP addresses are back and the incident had no material impact as of 26 December. It gave no restoration time.",
+       "so_what": "Short, well-communicated suspensions are becoming the norm for Indian banks; track how long each peer stays down as a benchmark for your own RTO.",
+       "sources": [
+        {
+         "name": "Upstox News",
+         "url": "https://upstox.com/news/market-news/stocks/karur-vysya-bank-records-cyber-incident-on-mobile-banking-app-5th-incident-in-december-what-investors-need-to-know/article-205645/"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "india-other",
+     "group": "india",
+     "title": "Other sectors",
+     "deep": [],
+     "briefs": [
+      {
+       "title": "Fog and rain disrupt Delhi airport again; Srinagar loses its morning flights",
+       "date": "27 Dec 2026",
+       "region": "India",
+       "summary": "Morning reports put Delhi airport at 13 cancellations and 83 delays as low visibility also slowed trains at New Delhi station. All Srinagar flights up to 11 am were cancelled, with rain forecast in the north until Monday.",
+       "so_what": "Repeated weather disruption in late December is predictable; treat it as a seasonal scenario for branch cash logistics, staff travel and data-centre access.",
+       "sources": [
+        {
+         "name": "DeshGujarat",
+         "url": "https://deshgujarat.com/2026/12/27/delhi-fog-cancels-flights-rain-forecast-till-monday/"
+        },
+        {
+         "name": "Daily Jagran",
+         "url": "https://www.thedailyjagran.com/india/news/weather-today-december-27-delhi-dense-fog-rain-indira-gandhi-international-airport-flight-delay-cancellation-jammu-kashmir-himachal-rain-snow-srinagar-flight-cancellation-latest-updates-10341455"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "globe-bfsi",
+     "group": "globe",
+     "title": "BFSI",
+     "deep": [
+      {
+       "title": "Attackers using AI tools breach bank-linked settlement accounts at more than 50 Chinese payment firms by hijacking ERP payment links; PBOC issues a warning",
+       "date": "Latest wave night of 24 Dec 2026; PBOC warning 25 Dec; Caixin report 26–27 Dec",
+       "region": "China",
+       "summary": "Caixin reports that hackers broke into corporate ERP and office systems, altered code and sent unauthorised payment instructions straight to banks through 'bank-enterprise direct connection' interfaces tied to over 50 third-party payment institutions. One company lost several million yuan; the People's Bank of China warned institutions and banks told corporate clients to add approval steps.",
+       "what_happened": "According to Caixin, as relayed by The Pioneer and others, the intrusions targeted the automated links that let companies push payment instructions from their ERP systems to their banks. Most affected firms ran ERP software from Kingdee or Yonyou. The latest wave hit on the night of 24 December. Kingdee and Yonyou sent urgent alerts on 25 December, and Kingdee advised customers to suspend direct bank-linked payment and settlement services until stronger verification was in place. Caixin called it the first mainland case in a global wave of AI-assisted attacks on financial systems since late September; one source said another attack was expected over the weekend. Total losses are not known.",
+       "why": "Not confirmed. The reported weakness is trust in the channel: banks executed instructions because they arrived over an authenticated corporate connection, while the ERP systems sending them had exploitable flaws and no independent check on payment content.",
+       "how": "Exploit ERP/OA vulnerabilities → modify code or payment workflows → generate payment files that look legitimate → transmit over the host-to-host bank link → funds leave settlement accounts without human approval. AI tools reportedly sped up vulnerability discovery and exploitation.",
+       "risk": {
+        "category": "External fraud – systems security (Basel ET2); third-party/supply-chain risk (ERP vendors); execution and process management (ET7) for missing payment approvals",
+        "severity": "High",
+        "impact": "Direct losses at corporates and payment firms, plus liability disputes between banks, payment institutions and software vendors. For banks, it is a template for attacks on corporate host-to-host and API banking channels anywhere."
+       },
+       "controls": [
+        "Require out-of-band or dual approval for host-to-host and API payment files above set thresholds, even from trusted corporate connections",
+        "Apply per-client velocity, beneficiary-novelty and value limits on direct-connect channels, with automatic holds on deviations",
+        "Ask corporate clients to attest to ERP patching and payment-module integrity as part of onboarding and annual reviews",
+        "Use payment-file signing tied to hardware keys held by the client's treasury, not by the ERP server",
+        "Keep a rapid 'pause direct connect' switch per client and a joint incident playbook with major ERP vendors"
+       ],
+       "ai_prevention": [
+        "Per-client payment behaviour models that flag new beneficiaries, odd timing (holiday nights) and unusual batch shapes from ERP links",
+        "Graph analytics across clients to spot many corporates suddenly paying the same new beneficiaries",
+        "AI-assisted code-integrity monitoring on ERP payment modules to detect tampering"
+       ],
+       "takeaway": "India's banks offer the same host-to-host and API links to corporates; review whether a compromised client ERP could move money with no second check on your side.",
+       "sources": [
+        {
+         "name": "The Pioneer",
+         "url": "https://dailypioneer.com/business/over-50-chinese-payment-firms-hit-with-ai-powered-cyberattack-caixin-reports"
+        },
+        {
+         "name": "Bangkok Post",
+         "url": "https://bangkokpost.com/world/3379066/aipowered-hack-hits-dozens-of-chinese-payment-firms"
+        }
+       ]
+      },
+      {
+       "title": "Bank of Cyprus suspends web banking, its Joey app and insurance portals after detecting suspicious activity",
+       "date": "27 Dec 2026",
+       "region": "Cyprus",
+       "summary": "Cyprus's largest bank shut its web banking, the Joey youth app and the myGenikes and myEurolife insurance apps and portal as a precaution. It says the incident was contained and it has found no sign of data leakage or unauthorised transactions so far.",
+       "what_happened": "The bank detected suspicious activity on Sunday 27 December and its cyber team moved to contain it. Web banking, Joey and certain insurance services were suspended; the main mobile banking app and cards kept working. Restoration depends on completing security checks, which the bank warned may take time.",
+       "why": "Not disclosed. The selective shutdown suggests the activity touched shared web-facing infrastructure behind web banking and the insurance portals rather than the mobile channel.",
+       "how": "Detection → containment → precautionary shutdown of web-based channels while mobile and card rails stay live → investigation before phased restoration.",
+       "risk": {
+        "category": "Business disruption and system failures (Basel ET6); external fraud – systems security (ET2)",
+        "severity": "Medium",
+        "impact": "Customer inconvenience over the holiday period and possible regulatory reporting to the Central Bank of Cyprus and ECB; no confirmed financial loss or data loss."
+       },
+       "controls": [
+        "Segment channels so one compromised web stack can be isolated without taking mobile and cards down",
+        "Map shared components (CMS, identity, API gateways) across banking and insurance subsidiaries in the BIA",
+        "Pre-draft customer notices that state clearly which channels still work",
+        "Run post-incident integrity checks before restoring each channel, not all at once"
+       ],
+       "ai_prevention": [
+        "Anomaly detection on web-session behaviour to flag scripted or automated account access early",
+        "AI-assisted log analysis to scope blast radius quickly across group entities"
+       ],
+       "takeaway": "Channel segmentation paid off: the bank could keep mobile and cards running while it shut the affected web stack; check whether your channels share a single point of failure.",
+       "sources": [
+        {
+         "name": "Cyprus Business Now",
+         "url": "https://www.cbn.com.cy/article/137776/bank-of-cyprus-temporarily-suspends-services-due-to-possible-cyberattack"
+        },
+        {
+         "name": "Cyprus Mail",
+         "url": "https://cyprus-mail.com/2026/12/27/bank-of-cyprus-suspends-services-after-suspected-cyberattack"
+        }
+       ]
+      }
+     ],
+     "briefs": [
+      {
+       "title": "Coinbase exploit: investigator says Bybit froze about 604,000 USDC traced to the attacker; Coinbase still has not given a loss figure",
+       "date": "26–27 Dec 2026 (new facts on a story covered on 27 Dec)",
+       "region": "US",
+       "summary": "Salus investigator Darcy traced attacker-linked funds to six Bybit deposit addresses, which Bybit froze, and said the attack may have been planned for over two months. Coinbase calls the loss 'a small amount' of corporate cash; on-chain estimates remain about $86 million.",
+       "so_what": "Exchange-to-exchange freezes recovered under 1% here; recovery planning cannot rely on downstream freezes once funds are bridged and split.",
+       "sources": [
+        {
+         "name": "Yahoo Finance",
+         "url": "https://finance.yahoo.com/markets/crypto/articles/coin-stock-face-first-trading-071032995.html"
+        },
+        {
+         "name": "The Hacker News",
+         "url": "https://thehackernews.com/2026/12/hackers-exploit-coinbase-deposit.html"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "globe-other",
+     "group": "globe",
+     "title": "Other sectors",
+     "deep": [
+      {
+       "title": "Vodafone UK says attackers reached customer bank account numbers, sort codes and partial card details for up to 25,000 people",
+       "date": "Detected 22 Dec 2026; disclosed 27 Dec",
+       "region": "UK",
+       "summary": "Vodafone found unauthorised access to its systems on 22 December and took them offline. Fewer than 25,000 UK customers are affected; exposed data varies but can include contact details, bank account numbers and sort codes, partial card numbers and recent device purchases.",
+       "what_happened": "Vodafone notified affected customers, UK authorities and the ICO. It says PINs, online banking logins and passwords were not exposed, communication services were not affected, and no further suspicious activity has been seen. It has not said how attackers got in or whether data was taken.",
+       "why": "Not disclosed.",
+       "how": "Unknown entry point → access to customer account systems that hold billing (direct debit) and payment data → Vodafone isolates systems on detection.",
+       "risk": {
+        "category": "External fraud – systems security (Basel ET2); clients, products and business practices (ET4) for data protection obligations",
+        "severity": "Medium",
+        "impact": "Exposed account numbers and sort codes plus contact details are ideal for authorised push payment and direct-debit scams, so the downstream fraud risk sits with banks."
+       },
+       "controls": [
+        "Banks: watch for spikes in new direct-debit mandates and APP-scam reports involving Vodafone-themed lures",
+        "Telcos and billers: tokenise or encrypt bank details at rest and restrict customer-service tools from viewing full account numbers",
+        "Shorten detection-to-notification time; five days is long when bank details are involved",
+        "Share breach indicators with banks through fraud-intelligence channels so they can warn customers"
+       ],
+       "ai_prevention": [
+        "Bank-side scam-detection models that raise risk scores for payments after calls or messages mimicking a breached brand",
+        "Anomaly detection on bulk data queries inside customer-service platforms"
+       ],
+       "takeaway": "A telco breach becomes a bank fraud problem within days; feed third-party breach news into your fraud rules and customer warnings.",
+       "sources": [
+        {
+         "name": "BleepingComputer",
+         "url": "https://bleepingcomputer.com/news/security/vodafone-data-breach-exposes-banking-details-of-some-uk-customers"
+        },
+        {
+         "name": "Yahoo Finance UK",
+         "url": "https://uk.finance.yahoo.com/news/vodafone-warns-customer-information-accessed-144759206.html"
+        }
+       ]
+      },
+      {
+       "title": "Springer Nature takes Nature, SpringerLink, BioMed Central and its peer-review platform offline after a cyber incident",
+       "date": "From 24 Dec 2026; status 26–27 Dec",
+       "region": "Global (Germany/UK)",
+       "summary": "The publisher suspended its main websites and Snapp, the manuscript system used by more than 1,000 journals, for security reasons. It says there is no evidence customer data was affected; no restoration date had been given as of 26 December.",
+       "what_happened": "Springer Nature said internal teams and outside specialists were working out the scope of the incident and that some systems were suspended as a precaution. Researchers could not submit papers or upload revisions. Forbes reported no sign of a ransom demand so far.",
+       "why": "Not disclosed.",
+       "how": "Detection → broad precautionary shutdown of customer-facing and editorial platforms → forensic scoping with external responders.",
+       "risk": {
+        "category": "Business disruption and system failures (Basel ET6); external fraud – systems security (ET2)",
+        "severity": "Medium",
+        "impact": "Multi-day outage of a global content and workflow platform; revenue, reputation and contractual (SLA) exposure with institutions."
+       },
+       "controls": [
+        "Map critical SaaS and content providers your teams depend on and their outage impact in the BIA",
+        "Maintain offline or cached access to critical reference material and regulatory documents",
+        "Ask key vendors for incident notification timelines and status-page commitments in contracts"
+       ],
+       "ai_prevention": [
+        "AI-assisted detection of abnormal admin or API activity across publishing platforms",
+        "Automated dependency mapping to show which internal processes break when a SaaS provider goes down"
+       ],
+       "takeaway": "Holiday-period shutdowns at big platforms are now routine; your third-party register should say what you do on day three of a vendor outage.",
+       "sources": [
+        {
+         "name": "Forbes via Yahoo News",
+         "url": "https://www.yahoo.com/news/science/articles/large-research-publisher-offline-due-191328566.html"
+        },
+        {
+         "name": "Publishers Lunch",
+         "url": "https://lunch.publishersmarketplace.com/2026/12/springer-nature-suspends-service-due-to-cyber-attack/"
+        }
+       ]
+      },
+      {
+       "title": "Blackboard takes its learning platform offline worldwide over a security incident, cutting universities off before exams",
+       "date": "26–27 Dec 2026",
+       "region": "Global",
+       "summary": "Blackboard's status page said the SaaS platform was taken offline as a precaution while a security incident is investigated. Universities in the US and Belgium lost access to course material during pre-exam study weeks; the outage ran into 27 December.",
+       "what_happened": "The notice went up at 09:47 UTC on 26 December against the global SaaS service. It gave no cause and no return date and did not mention data theft or ransomware. US colleges such as CCRI and Belgian universities including KU Leuven reported disruption.",
+       "why": "Not disclosed.",
+       "how": "Security incident detected → provider-wide precautionary shutdown of a multi-tenant SaaS service → every customer loses access at once.",
+       "risk": {
+        "category": "Business disruption and system failures (Basel ET6); third-party concentration risk",
+        "severity": "Medium",
+        "impact": "A single SaaS provider's precaution became a simultaneous outage for thousands of institutions; banks face the same concentration risk with shared SaaS for HR, learning, CRM and collaboration."
+       },
+       "controls": [
+        "Identify multi-tenant SaaS services where one provider decision takes down all users, and set exit or fallback plans",
+        "Include provider-initiated shutdowns in BCP scenarios, not just attacks on your own systems",
+        "Require vendors to commit to communication timelines and partial-service options",
+        "Track concentration KRIs for critical SaaS under RBI outsourcing guidelines"
+       ],
+       "ai_prevention": [
+        "AI-based third-party risk monitoring that flags vendor incidents from status pages and news in real time",
+        "Scenario modelling to estimate business impact of simultaneous SaaS outages"
+       ],
+       "takeaway": "Concentration risk is not only about cloud hyperscalers; one SaaS vendor pulling the plug can halt a whole function.",
+       "sources": [
+        {
+         "name": "DataBreaches.net",
+         "url": "https://databreaches.net/2026/12/26/blackboard-takes-its-learning-platform-offline-worldwide-over-security-incident-cutting-off-universities/"
+        },
+        {
+         "name": "WJAR TurnTo10",
+         "url": "https://turnto10.com/news/local/ccri-says-blackboard-learn-down-due-to-security-incident"
+        }
+       ]
+      }
+     ],
+     "briefs": [
+      {
+       "title": "Rogers says attackers reached an internal support system for internet and TV customers in three provinces",
+       "date": "Detected 20 Dec 2026; disclosed 27 Dec",
+       "region": "Canada",
+       "summary": "Names, addresses, emails, phone numbers and Rogers account numbers were exposed for some Ontario, New Brunswick and Newfoundland customers. Rogers says card numbers, other financial data, dates of birth and passwords were not involved and has not given a headcount.",
+       "so_what": "Account numbers plus contact data enable convincing impersonation; telco support tools are a recurring weak point worth testing in your own contact centres.",
+       "sources": [
+        {
+         "name": "BleepingComputer",
+         "url": "https://www.bleepingcomputer.com/news/security/rogers-warns-of-data-breach-impacting-internet-and-tv-customers/"
+        }
+       ]
+      },
+      {
+       "title": "Kraków city hall restricts systems after a cyber incident; transit passes in the mKraków app stop working",
+       "date": "From 24 Dec 2026; status 27 Dec",
+       "region": "Poland",
+       "summary": "The city limited systems including the mKraków app and its open-data portal; period tickets and city cards in the app could not be bought or shown to inspectors. Officials notified CSIRT NASK and are checking whether residents' data leaked.",
+       "so_what": "Public-sector digital outages spill into payments and ticketing; banks issuing co-branded city cards should know their partners' fallback plans.",
+       "sources": [
+        {
+         "name": "RMF24",
+         "url": "https://www.rmf24.pl/regiony/krakow/news-cyberatak-na-urzad-miasta-krakowa-czesc-waznych-dla-mieszkan,nIdn,1031674"
+        },
+        {
+         "name": "Rzeczpospolita",
+         "url": "https://www.rp.pl/spoleczenstwo/art45682141-incydent-cyberbezpieczenstwa-w-krakowie-nie-dzialaja-miejskie-uslugi"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "airisk",
+   "title": "AI-Related Emerging Risks",
+   "short": "AI Risks",
+   "intro": "Where AI is creating new risk. India's IT ministry wants platforms to take down deepfakes and label AI content fast, while the Chinese payment-link attack (in Op Risk, Globe) shows AI-assisted intrusion reaching money movement. A slow holiday news day otherwise.",
+   "deep": [
+    {
+     "title": "India's IT ministry proposes rapid takedown of deepfakes and digital-arrest content, closure of scam accounts and mandatory labels on AI-generated content",
+     "date": "Paper released 24 Dec 2026; publicised 27 Dec; comments due 31 Jan 2027",
+     "region": "India",
+     "summary": "MeitY's Consultation Paper on Online Safety of Citizens asks platforms to remove digital-arrest, deepfake and sextortion content immediately, shut accounts used for digital arrest, cooperate with police and label AI-generated content. The ministry cites over 66 lakh complaints and about ₹55,000 crore lost to such frauds in five years.",
+     "what_happened": "Alongside the paper, MeitY issued a public warning that 'digital arrest' has no legal basis and that no agency (CBI, police, customs, ED or courts) arrests anyone over a video call. Citizens are told not to share OTPs, PINs or bank details and to call the 1930 helpline. Comments are open until 31 January 2027 via MyGov or email. This is separate from the draft AI regulation paper MeitY released the same week.",
+     "why": "Deepfake video calls and impersonation of officials have become a main driver of Indian cyber-fraud losses, and platforms have been slow to remove scam content and accounts.",
+     "how": "The proposals act on the scam supply chain: faster removal of fake content, account closure, AI-content labelling to help users spot synthetic media, and a formal channel for platforms to share data with law enforcement.",
+     "risk": {
+      "category": "External fraud (Basel ET2) via AI-enabled social engineering; regulatory/compliance risk for platforms and, indirectly, for banks' fraud obligations",
+      "severity": "Medium",
+      "impact": "If adopted, banks should see faster takedowns of scam content that targets their customers and better data from platforms for mule tracing; banks may also be asked to coordinate on account closures."
+     },
+     "controls": [
+      "Submit comments through IBA or directly, asking for a bank-platform rapid-escalation channel for scam content using bank brands",
+      "Build deepfake and digital-arrest scenarios into customer-awareness campaigns and staff training",
+      "Add in-app friction (cooling-off prompts, call-back checks) for large transfers by customers flagged as on a long call or under pressure",
+      "Use the 1930/I4C rails for fast fund-freeze requests and measure response times as a KRI"
+     ],
+     "ai_prevention": [
+      "Deepfake-detection on video-KYC and customer-service calls to stop synthetic identities and coerced sessions",
+      "Behavioural-biometric models that detect coached or remote-controlled sessions typical of digital-arrest scams",
+      "NLP scanning of social media and messaging for impersonation of the bank and of officials, feeding takedown requests"
+     ],
+     "takeaway": "Regulation is moving to the platforms where scams start; banks should use the consultation to get a seat in the takedown loop, not just pay the losses at the end.",
+     "sources": [
+      {
+       "name": "The Pioneer",
+       "url": "https://dailypioneer.com/india/no-such-thing-as-digital-arrest-no-agency-arrests-anyone-on-video-call-meity-urges-citizens-to-stay-alert"
+      },
+      {
+       "name": "Morung Express",
+       "url": "https://www.morungexpress.com/centre-floats-consultation-paper-to-root-out-digital-arrest-menace"
+      }
+     ]
+    }
+   ],
+   "briefs": [
+    {
+     "title": "Beijing court rules a lay-off blamed on AI adoption was unlawful",
+     "date": "Reported 23 Dec 2026",
+     "region": "China",
+     "summary": "A software tester was dismissed after her employer set up an AI integration unit and said her role was obsolete. The court found the shift to AI was a business choice, not a 'major change in objective circumstances' that justifies termination.",
+     "so_what": "AI transformation plans that rely on cutting roles carry legal and conduct risk; build redeployment and consultation steps into the business case.",
+     "sources": [
+      {
+       "name": "South China Morning Post",
+       "url": "https://scmp.com/economy/china-economy/article/3379121/beijing-court-rules-ai-lay-unlawful-warns-firms-not-shift-tech-risks-staff"
+      }
+     ]
+    },
+    {
+     "title": "New York's RAISE Act for frontier AI developers takes effect on 1 January",
+     "date": "Effective 1 Jan 2027",
+     "region": "US",
+     "summary": "The amended law requires large frontier-model developers to publish safety frameworks and report serious safety incidents, with state oversight. It applies from the new year.",
+     "so_what": "Banks buying frontier models will start to see incident disclosures from vendors; plan to read them into third-party AI risk assessments.",
+     "sources": [
+      {
+       "name": "Wiley Rein",
+       "url": "https://www.wiley.law/alert-New-York-Finalizes-RAISE-Act-for-Frontier-AI-Models-Law-Takes-Effect-January-1-2027"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fraud",
+   "title": "Frauds & Financial Crime",
+   "short": "Frauds",
+   "intro": "Scams, mule networks and enforcement. The Bank of Maharashtra probe has its first named arrests and hit a cross-border data wall, a Rishikesh bust shows how forged addresses and bribed delivery staff feed mule accounts, and SEBI impounds ₹47.59 crore from fake 'algo' advisers.",
+   "deep": [
+    {
+     "title": "Bank of Maharashtra ₹92.54 crore theft: Pune police arrest a couple holding multiple phones, cards and ID documents, and wait on Cloudflare for attacker data",
+     "date": "Arrests 27 Dec 2026; fraud 14–17 Dec (developing story, new facts)",
+     "region": "India",
+     "summary": "Pune police arrested Shruti and Mayur Bafna and sought seven days' custody. Seized items included nine phones, 12 bank cards, five Aadhaar cards and blank cheques; ANI reports about ₹1.3 crore allegedly passed through them.",
+     "what_happened": "Police say about 30 people are being questioned, teams have gone to Bihar to trace an IP address on a state government institution's Wi-Fi, and data has been requested from Cloudflare to unmask proxied addresses. Investigators may need to examine 50,000–60,000 accounts. The bank's filing put the theft at 1,113 unauthorised transactions to accounts at 57 banks between 14 and 17 December.",
+     "why": "Root cause of the bank breach is not confirmed. The arrests point to the mule layer: people who supply or control accounts, SIMs and identity documents for laundering.",
+     "how": "Unauthorised transactions → fan-out to tens of thousands of accounts across 57 banks → cash withdrawals across states → attackers hide behind layered proxies and a CDN, slowing attribution.",
+     "risk": {
+      "category": "External fraud – systems security (Basel ET2); money-laundering risk through mule accounts",
+      "severity": "High",
+      "impact": "Recovery depends on freezes and arrests; cross-border data requests to US providers can take months through MLAT channels, so attribution of the core attackers may lag far behind."
+     },
+     "controls": [
+      "Score accounts for mule risk at onboarding and in life (many devices, many cards, address mismatches)",
+      "Pre-agree emergency data-preservation requests with key CDN and cloud providers through CERT-In",
+      "Run a beneficiary-bank freeze drill with NPCI and I4C for fan-out events",
+      "Review exposure to customers holding multiple Aadhaar/PAN documents or linked to the same device fingerprints"
+     ],
+     "ai_prevention": [
+      "Graph models linking devices, SIMs, IDs and accounts to surface mule rings like this couple's",
+      "Real-time anomaly detection on outbound payment fan-out to cap the number of beneficiaries in minutes",
+      "Network-level analytics shared across banks (e.g. via MuleHunter.AI) to flag accounts receiving from known incidents"
+     ],
+     "takeaway": "The attackers sit behind proxies, but the mules sit in your customer base; mule detection is the control that actually lets money be stopped.",
+     "sources": [
+      {
+       "name": "India TV",
+       "url": "https://www.indiatvnews.com/maharashtra/pune-couple-arrested-in-rs-92-crore-bank-of-maharashtra-cyber-fraud-case-2026-12-27-1062965"
+      },
+      {
+       "name": "Free Press Journal",
+       "url": "https://www.freepressjournal.in/pune/pune-couple-arrested-in-9254-crore-bank-of-maharashtra-cyber-fraud-case"
+      },
+      {
+       "name": "ANI",
+       "url": "https://www.aninews.in/news/national/general-news/pune-police-arrest-couple-in-bank-of-maharashtra-cyber-fraud-case-rs-13-crore-allegedly-misappropriated20261227131714/"
+      }
+     ]
+    },
+    {
+     "title": "Rishikesh mule network: man held with 88 passbooks; gang allegedly used forged electricity bills to change Aadhaar addresses and bribed postal staff ₹500 per delivery",
+     "date": "Reported 26 Dec 2026",
+     "region": "India",
+     "summary": "Uttarakhand police arrested a 20-year-old with 88 passbooks, 22 chequebooks and 12 ATM cards; seven associates are absconding. A Union Bank of India branch manager's report of suspicious transactions and address mismatches started the case.",
+     "what_happened": "Per PTI, the group changed Aadhaar addresses using forged electricity bills, opened accounts at several banks and routed cyber-fraud money through them. Postal workers were allegedly paid ₹500 to divert chequebook and card deliveries. Police are examining four accounts and have asked banks to freeze 86 others.",
+     "why": "Address proof and delivery of account kits were the weak links: once Aadhaar addresses were changed, banks accepted them as valid KYC.",
+     "how": "Forged utility bill → Aadhaar address update → account opening at multiple banks → kits diverted via bribed postal staff → accounts used to receive and split fraud proceeds.",
+     "risk": {
+      "category": "External fraud (Basel ET2); KYC/AML compliance risk (ET4); process failure in account-opening and kit delivery (ET7)",
+      "severity": "Medium",
+      "impact": "Dozens of mule accounts across banks; regulatory exposure for weak KYC if banks failed to spot repeated addresses and linked customers."
+     },
+     "controls": [
+      "Flag multiple new accounts sharing an address, phone or device across a short window",
+      "Re-verify recently changed Aadhaar addresses with an independent check before account activation",
+      "Use secure kit delivery with OTP-at-door or branch pickup for higher-risk profiles",
+      "Reward branch staff for suspicious-activity escalations like the one that started this case"
+     ],
+     "ai_prevention": [
+      "Entity-resolution models that join customers across banks by address, device and behaviour",
+      "Document-forensics AI to detect forged utility bills at onboarding"
+     ],
+     "takeaway": "A branch manager's question about address mismatches broke this ring; make sure your frontline has an easy path to raise exactly that.",
+     "sources": [
+      {
+       "name": "The Week (PTI)",
+       "url": "https://www.theweek.in/wire-updates/national/2026/12/26/cyber-fraud-network-using-mule-accounts-busted-in-rishikesh-one-held-with-88-passbooks.html"
+      }
+     ]
+    }
+   ],
+   "briefs": [
+    {
+     "title": "SEBI impounds ₹47.59 crore and bars 12 linked to fake 'algo software' that was really unregistered tip-selling",
+     "date": "Order reported 24 Dec 2026",
+     "region": "India",
+     "summary": "SEBI's interim order says the 'ISS Group' sold subscriptions marketed as algorithmic trading tools but gave specific trade calls and promised daily profits, collecting ₹47.59 crore over three years via bank transfers, UPI and payment gateways.",
+     "so_what": "Collections ran through ordinary accounts and gateways; merchant and account monitoring should flag subscription flows to unregistered investment advisers.",
+     "sources": [
+      {
+       "name": "Moneylife",
+       "url": "https://www.moneylife.in/article/4759-crore-impounded-sebi-barred-12-over-unregistered-investment-advisory-and-research-services/82552.html"
+      }
+     ]
+    },
+    {
+     "title": "Hong Kong police arrest 12 in a triad-run ring that recruited cash-strapped people to open 78 stooge bank accounts",
+     "date": "22 Dec 2026",
+     "region": "Hong Kong",
+     "summary": "The syndicate is linked to 113 scams with losses over HK$85 million. Recruiters supplied phones and SIMs to account holders, a transfer team layered the funds and a cash team withdrew from ATMs, taking a 10–15% commission.",
+     "so_what": "The same three-team mule model is common in India; recruitment of financially stressed customers is a signal worth modelling.",
+     "sources": [
+      {
+       "name": "The Standard",
+       "url": "https://www.thestandard.com.hk/news/article/352085/Police-arrest-12-linked-to-85m-scam-laundering-ring"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "aiupdates",
+   "title": "Latest in AI",
+   "short": "AI Updates",
+   "intro": "Models, products, money and policy. A light holiday day: SK Hynix pulls next-generation AI memory forward, Chinese labs shift training to Huawei chips, Amazon weighs letting OpenAI and Meta agents shop its store, and small compressed models keep getting more capable.",
+   "deep": [],
+   "briefs": [
+    {
+     "title": "SK Hynix starts mass production of 8-layer HBM4E memory ahead of schedule, aimed at Nvidia's Rubin Ultra",
+     "date": "27 Dec 2026",
+     "region": "South Korea",
+     "summary": "The 32GB stacks run above 16 Gbps per pin and are over 20% more power-efficient than HBM4. Large volumes are going to customers for validation.",
+     "so_what": "AI compute supply and cost depend on a few memory makers; that concentration feeds into the cost and availability of banks' AI programmes.",
+     "sources": [
+      {
+       "name": "Seoul Economic Daily",
+       "url": "https://en.sedaily.com/business/2026/12/27/sk-hynix-starts-worlds-first-hbm4e-output-targeting-big"
+      },
+      {
+       "name": "Aju Press",
+       "url": "https://www.ajupress.com/view/20261227095623258"
+      }
+     ]
+    },
+    {
+     "title": "DeepSeek and Moonshot AI move more model training onto Huawei chips to reduce reliance on Nvidia",
+     "date": "Reported 27–28 Dec 2026",
+     "region": "China",
+     "summary": "Nikkei Asia reports the two labs are adopting Huawei Ascend chips; Caixin earlier reported DeepSeek trained its latest model on a mix of Nvidia and Huawei hardware.",
+     "so_what": "A split AI hardware stack means diverging model ecosystems; vendor due diligence on Chinese-origin open models should consider where and how they were built.",
+     "sources": [
+      {
+       "name": "Nikkei Asia",
+       "url": "https://asia.nikkei.com/business/technology/artificial-intelligence/china-s-deepseek-moonshot-ai-adopt-huawei-chips-to-cut-nvidia-reliance"
+      },
+      {
+       "name": "Caixin Global",
+       "url": "https://www.caixinglobal.com/2026-12-15/deepseek-uses-nvidia-huawei-chips-to-train-latest-ai-model-102515685.html"
+      }
+     ]
+    },
+    {
+     "title": "Amazon is in talks with Meta and OpenAI about letting their AI agents shop on its store, the FT reports",
+     "date": "25 Dec 2026",
+     "region": "US",
+     "summary": "The talks follow Amazon's first outside-agent deal with Instinct on 21 December; data sharing and commissions are sticking points, and Amazon blocked Meta's Muse agent in September.",
+     "so_what": "Agent-initiated purchases are coming to large merchants; banks will need rules for authenticating and disputing payments an agent made.",
+     "sources": [
+      {
+       "name": "Crypto Briefing (citing the FT)",
+       "url": "https://cryptobriefing.com/amazon-discusses-meta-openai-agent-tie-ins/"
+      },
+      {
+       "name": "TechRepublic",
+       "url": "https://www.techrepublic.com/article/news-amazon-meta-muse-shopping-talks/"
+      }
+     ]
+    },
+    {
+     "title": "Alibaba releases HappyShrimp 2.0, a music model that can copy a singer's style and accent and make 10-minute songs",
+     "date": "25–26 Dec 2026",
+     "region": "China",
+     "summary": "It can generate duets, blend elements from up to three reference tracks and edit sections or lyrics without regenerating the whole song.",
+     "so_what": "Easy voice-style cloning lowers the bar for voice deepfakes; voice-based authentication needs liveness checks.",
+     "sources": [
+      {
+       "name": "TechNode",
+       "url": "https://technode.com/2026/12/26/alibabas-new-ai-music-model-can-mimic-singing-styles-and-generate-10-minute-tracks"
+      }
+     ]
+    },
+    {
+     "title": "Fermion Research squeezes a 26-billion-parameter reasoning model into 4.8GB with Neutrino-2",
+     "date": "24 Dec 2026",
+     "region": "US",
+     "summary": "The compressed version of Thinking Machines Lab's Inkling-2-Mini keeps about 98.8% of its benchmark average and runs on a 16GB laptop, though it drops several points on GPQA Diamond. Commercial use above small-company thresholds needs a licence.",
+     "so_what": "Capable models now run on employee laptops, outside central controls; shadow-AI policies and endpoint monitoring need to cover local models.",
+     "sources": [
+      {
+       "name": "The New Stack",
+       "url": "https://thenewstack.io/fermion-neutrino-2-local/"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "note": "Written by Claude from public reporting by the outlets linked. Details of live incidents change quickly, so check the sources before acting. The analysis sections (why, how, controls, AI prevention) are Claude's own risk analysis, not statements from the companies or agencies involved; where a root cause is not confirmed, we say so. Holiday news flow was thin, so several blocks are shorter than usual, India's other-sectors block has one brief and Latest in AI has briefs only. The Chinese payment-firm story rests on Caixin's reporting as relayed by other outlets. We chose fewer items over older, rumoured or weakly sourced ones."
+}
