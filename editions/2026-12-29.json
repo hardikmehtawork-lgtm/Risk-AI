@@ -1,0 +1,745 @@
+{
+ "date": "2026-12-29",
+ "title": "The wave spreads: CreditAccess Grameen becomes the tenth Indian lender to disclose a cyber incident in a fortnight, Maybank Singapore loses S$227,000 in a web-banking breach, and China tables its first AI law",
+ "coverage": "news from 22–28 Dec 2026, mostly 27–28 Dec; developing stories carry earlier start dates",
+ "at_a_glance": [
+  "India: microfinance lender CreditAccess Grameen filed a cyber incident disclosure on 28 December, the tenth Indian bank or lender in two weeks; no financial impact so far.",
+  "India fraud: police traced ₹1.30 crore of the Bank of Maharashtra theft to a Bengaluru trading firm held in other people's names, and are following crypto wallets.",
+  "Singapore: Maybank's web-banking breach hit about 1,160 customers, with S$227,000 taken from 138 accounts; the bank cut limits and will reimburse.",
+  "West African Development Bank confirmed ransomware and a data disclosure; Japan Post Bank suspended its remittance site after a leak.",
+  "Suppliers again proved the weak link: Samsung (via a vendor), New Zealand Police and HaloPSA customers.",
+  "AI risk: researcher declarations in a four-state US lawsuit allege safety shortcuts at OpenAI and Anthropic; China's 81-article draft AI law got its first reading.",
+  "Regulatory, India: no new RBI operational-risk rule this week; RBI's annual report shows IBC recoveries nearly halved to 19.9%, relevant to ECL loss-given-default.",
+  "Regulatory, UAE: CBUAE's post-quantum programme asks every licensee to inventory its cryptography; large-exposure relief ends on 31 December."
+ ],
+ "sections": [
+  {
+   "id": "oprisk",
+   "title": "Operational Risk Incidents",
+   "short": "Op Risk",
+   "intro": "Real-world failures of people, processes, systems and outside events, split into India and the rest of the world (Globe), each with BFSI and other sectors. Today's theme: the wave spreads. CreditAccess Grameen became the first microfinance lender to file in India's December run of cyber disclosures, Maybank Singapore put numbers on a web-banking breach, and suppliers kept proving to be the weak link from Samsung to New Zealand Police.",
+   "subsections": [
+    {
+     "id": "india-bfsi",
+     "group": "india",
+     "title": "BFSI",
+     "deep": [
+      {
+       "title": "CreditAccess Grameen reports a cyber security incident, the tenth Indian bank or lender to disclose one in a fortnight",
+       "date": "Exchange filing 28 Dec 2026",
+       "region": "India",
+       "summary": "India's largest microfinance lender told BSE and NSE on 28 December that it had detected a cyber security incident. A preliminary assessment found no financial impact on the company or its customers, and operations continue.",
+       "what_happened": "CreditAccess Grameen filed under SEBI's Regulation 30 on the day it found the incident and says it has completed the applicable regulatory reporting. It gave no detail on what was attacked or whether customer data was touched. CNBC-TV18 counted it as the tenth such disclosure by an Indian bank or financial institution in two weeks, after Kotak Mahindra, Bank of Maharashtra, Bank of India, Punjab & Sind Bank, Indian Bank, CSB Bank, Jio Payments Bank, Karur Vysya Bank, Axis Bank and the unlisted Saraswat Bank. The shares closed about 2% higher, suggesting investors read it as contained.",
+       "why": "Root cause not disclosed. It comes after a CERT-In advisory in October warning of campaigns against NBFCs, digital lenders, fintechs and payment firms, and amid the wider December wave against Indian lenders' internet-facing systems.",
+       "how": "Unknown. Microfinance lenders run large field-staff app estates, cash collection systems and links to partner banks for co-lending and disbursal; any of these could be the entry point. The quick filing and 'no impact' language suggest detection before money moved.",
+       "risk": {
+        "category": "External fraud – systems security (Basel ET2); business disruption and system failures (ET6) if field and collection apps had to be paused; disclosure risk under SEBI LODR",
+        "severity": "Medium",
+        "impact": "No loss reported. The signal is that the attack wave has moved beyond banks to NBFC-MFIs, whose customers are low-income borrowers who are easy targets for follow-on phishing calls that use leaked loan details."
+       },
+       "controls": [
+        "Treat co-lending and business-correspondent partners as in-scope for your own threat hunting: shared APIs and file transfers with NBFCs are a path into the bank",
+        "Ask partner NBFCs for written confirmation of incident scope and indicators within 24 hours of any filing, under the outsourcing/third-party clause",
+        "Monitor disbursal and repayment flows from affected partners for unusual beneficiary changes or out-of-pattern volumes",
+        "Warn shared customers through SMS that the bank and its partners never ask for OTPs or remote-access apps",
+        "Add 'partner NBFC cyber incident' as a scenario in the RCSA and BCP, with a defined decision on pausing integration"
+       ],
+       "ai_prevention": [
+        "Anomaly detection on partner API traffic (volume, timing, new endpoints) to spot misuse of a compromised partner's credentials",
+        "ML scoring of field-agent app sessions for device, location and behaviour changes that indicate account takeover",
+        "LLM-assisted triage of partner incident notices to map exposed integrations and data fields quickly"
+       ],
+       "takeaway": "The wave has reached NBFCs: map every live integration you have with a lender that files, and decide in advance when you would switch it off.",
+       "sources": [
+        {
+         "name": "Goa Chronicle (citing CNBC-TV18, ANI)",
+         "url": "https://goachronicle.com/creditaccess-grameen-reports-cyber-security-incident-says-no-financial-impact-on-company-or-customers/"
+        },
+        {
+         "name": "Business Today",
+         "url": "https://www.businesstoday.in/technology/news/story/cyberattacks-hit-8-indian-banks-in-14-days-what-happened-at-axis-saraswat-boi-and-others-575956-2026-12-28"
+        }
+       ]
+      }
+     ],
+     "briefs": []
+    },
+    {
+     "id": "india-other",
+     "group": "india",
+     "title": "Other sectors",
+     "deep": [],
+     "briefs": [
+      {
+       "title": "Snow and rain in Jammu & Kashmir: 11 dead, the Jammu–Srinagar highway shut for a third day, and 16 trains and 22 flights cancelled",
+       "date": "Status 28 Dec 2026 (new facts on weather disruption covered 27–28 Dec)",
+       "region": "India",
+       "summary": "Three days of snow and rain killed 11 people, left seven missing after an avalanche in Gurez, closed the national highway and Mughal Road, and cut power in parts of Srinagar. Airtel technicians sent to restore mobile links had to be rescued.",
+       "so_what": "Regional disasters hit branches, ATMs and connectivity together; check that BCP for hill-state branches covers multi-day road closure and telecom loss, not just power.",
+       "sources": [
+        {
+         "name": "Business Today",
+         "url": "https://www.businesstoday.in/india/story/11-dead-highway-closed-flights-and-trains-cancelled-snowfall-wreaks-havoc-across-jammu-and-kashmir-575819-2026-12-28"
+        }
+       ]
+      },
+      {
+       "title": "A passenger train hits a wild elephant in Jharkhand's Hazaribagh district, halting the section for about six hours",
+       "date": "27 Dec 2026",
+       "region": "India",
+       "summary": "The collision between Charhi and Bes stations derailed the train and stopped traffic on the line until movement resumed roughly six hours later.",
+       "so_what": "A reminder that external events (Basel ET5) on single-track routes can strand staff and cash logistics; vendor SLAs should allow for them.",
+       "sources": [
+        {
+         "name": "RaillyNews",
+         "url": "https://raillynews.com/2026/12/jharkhand-hazaribagh-passenger-train-elephant-collision-december-2026/"
+        }
+       ]
+      },
+      {
+       "title": "IT ministry year-end review: CERT-In handled about 10.75 lakh cyber incidents in the first half of 2026",
+       "date": "Reported 27 Dec 2026",
+       "region": "India",
+       "summary": "The figure compares with 29.44 lakh for all of 2025. The review also lists AI-related CERT-In advisories issued in October and November and the three-hour takedown rule for AI content.",
+       "so_what": "Use the national trend data in board risk reporting, but note the half-year figure is not directly comparable with full-year totals.",
+       "sources": [
+        {
+         "name": "Business Standard",
+         "url": "https://www.business-standard.com/amp/industry/news/ai-driven-cyber-threats-hit-multiple-sectors-in-2026-govt-tightens-rules-126122700275_1.html"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "globe-bfsi",
+     "group": "globe",
+     "title": "BFSI",
+     "deep": [
+      {
+       "title": "Maybank Singapore: attackers make S$227,000 of unauthorised transfers from 138 accounts after a web-banking breach; 1,160 customers affected",
+       "date": "Detected 24 Dec 2026; figures disclosed 27–28 Dec",
+       "region": "Singapore",
+       "summary": "Maybank's Singapore arm says a cybersecurity incident on its Maybank2u SG web platform affected about 1,160 customers, with S$227,000 moved out of 138 accounts. It has restricted web access, cut transfer limits and promised to reimburse losses.",
+       "what_happened": "The bank spotted unusual activity and transactions on 24 December and restricted access to the Maybank2u SG website on 25 December. On 26 December it cut per-transaction limits for individuals to S$800 across several online transfer services and capped daily online transfers at S$50,000 for individual and corporate customers. On 27 December it said affected customers had been contacted and would be reimbursed. The mobile app, cards, ATMs and branches keep working, with longer hours at some branches. The bank is investigating with the Monetary Authority of Singapore, the Cyber Security Agency and the police. In Malaysia, the group had already taken the Maybank2u website offline until 26 December and set nightly shutdowns until 4 January as a precaution.",
+       "why": "Not disclosed. The pattern (web channel only, many accounts touched, a minority drained) points to session or credential compromise on the web platform rather than a core-banking breach. Singapore's CSA and police issued a joint advisory on 27 December on attacks using the ARTEX AI framework, but no link to Maybank has been confirmed.",
+       "how": "Likely chain, not confirmed: attackers gain access to customer web sessions or credentials at scale, add or use payees and push transfers below detection thresholds; the bank caps limits to shrink the blast radius while it investigates.",
+       "risk": {
+        "category": "External fraud – theft and systems security (Basel ET2); business disruption (ET6) from the web-channel restriction; clients, products and business practices (ET4) through the reimbursement obligation",
+        "severity": "High",
+        "impact": "Direct loss of about S$227,000, all to be reimbursed under Singapore's shared-responsibility expectations; reputational and supervisory scrutiny for a large regional bank; customer friction from lower limits over the holidays."
+       },
+       "controls": [
+        "Pre-approved 'limit-down' playbook: lower per-transaction and daily caps per channel within minutes, without a full shutdown",
+        "Cooling-off period and out-of-band confirmation for new payees and limit increases on web banking",
+        "Session binding to device and IP reputation, with step-up authentication when a session changes context",
+        "Channel-level KRIs: unusual payee additions, transfers just under limits and first-time beneficiaries per hour",
+        "Clear reimbursement decision rules agreed with Legal and Compliance in advance, aligned to RBI's limited-liability circular for Indian operations"
+       ],
+       "ai_prevention": [
+        "Real-time behavioural biometrics on web sessions to flag scripted or remote-controlled activity",
+        "Graph analytics across beneficiaries to catch many accounts paying the same small set of mule accounts",
+        "Adaptive ML limits that tighten automatically when the channel-wide fraud score rises"
+       ],
+       "takeaway": "Maybank shows the value of a graded response: cap limits and keep the app running instead of going dark. Make sure your bank can do the same in minutes, per channel.",
+       "sources": [
+        {
+         "name": "The Edge Malaysia",
+         "url": "https://theedgemalaysia.com/node/831087"
+        },
+        {
+         "name": "Malaysiakini",
+         "url": "https://www.malaysiakini.com/news/917283-maybank-singapore-says-cybersecurity-breach-led-to-s227000-in-unauthorised-transfers"
+        },
+        {
+         "name": "The Star (Maybank2u Malaysia)",
+         "url": "https://www.thestar.com.my/business/business-news/2026/12/24/maybank2u-website-unavailable-until-dec-26"
+        }
+       ]
+      },
+      {
+       "title": "West African Development Bank confirms a ransomware attack and that data was disclosed without authorisation",
+       "date": "Confirmed 26–27 Dec 2026",
+       "region": "West Africa (Togo HQ)",
+       "summary": "BOAD, the development bank of the eight-nation West African Monetary Union, confirmed a ransomware incident and an unauthorised disclosure of data. It has not said which records or how many were exposed.",
+       "what_happened": "In a statement on its website, BOAD said it is running an in-depth investigation with outside experts into the origin and impact of the attack, and urged partners to watch for unusual requests. Threat-intelligence trackers report that the LockBit 5.0 group listed BOAD as a victim; the bank has not confirmed who was behind it.",
+       "why": "Not disclosed. Development banks hold borrower, sovereign and project data and run lean IT teams, making them attractive targets for data-extortion groups.",
+       "how": "Typical ransomware chain: initial access (phishing, stolen VPN credentials or an exposed server), privilege escalation, data theft, then encryption and a leak-site threat. The 'unauthorised disclosure' wording suggests data has already been published or sampled.",
+       "risk": {
+        "category": "External fraud – systems security (Basel ET2); business disruption (ET6); clients, products and business practices (ET4) for data-protection obligations",
+        "severity": "Medium",
+        "impact": "Exposure of partner and borrower data could fuel invoice and payment-redirection fraud against counterparties, including banks that co-finance BOAD projects."
+       },
+       "controls": [
+        "Flag counterparties hit by ransomware and require call-back verification on any change to their bank details",
+        "Ask affected partners for the list of exposed data fields relevant to your relationship",
+        "Test immutable, offline backups and restoration time for critical systems",
+        "MFA on all remote access, and rapid patching of internet-facing appliances",
+        "Data-loss monitoring for large outbound transfers to unknown cloud storage"
+       ],
+       "ai_prevention": [
+        "ML detection of mass file access or staging that precedes exfiltration",
+        "NLP screening of inbound emails for payment-change requests that cite a known breached counterparty"
+       ],
+       "takeaway": "When a counterparty is breached, the next loss is often yours: put its name on the payment-change watchlist the same day.",
+       "sources": [
+        {
+         "name": "BOAD statement",
+         "url": "https://boad.org/fr/notre-actualite/actualites/boad-communique-incident-cybersecurite-decembre-2026/"
+        },
+        {
+         "name": "News Minimalist (citing RFI)",
+         "url": "https://www.newsminimalist.com/articles/west-african-development-bank-confirms-ransomware-attack-and-data-breach-eec86e10"
+        },
+        {
+         "name": "DeXpose (threat tracker)",
+         "url": "https://www.dexpose.io/lockbit-5-0-targets-west-african-development-bank/"
+        }
+       ]
+      }
+     ],
+     "briefs": [
+      {
+       "title": "Japan Post Bank suspends its international remittance service after a break-in exposed details of 379 senders and 360 recipients",
+       "date": "Access 20–21 Dec; announced 25 Dec 2026",
+       "region": "Japan",
+       "summary": "Names, addresses, account numbers and transfer details leaked; about 45,000 registered users are listed as possibly affected. No unauthorised transfers or password leaks have been found, and the cause is under investigation.",
+       "so_what": "Cross-border remittance portals are often older, separately hosted systems; include them in your internet-facing asset inventory and patch cycle.",
+       "sources": [
+        {
+         "name": "Japan Post Bank notice (Japanese)",
+         "url": "https://www.jp-bank.japanpost.jp/aboutus/press/2026/pdf/pr26122501.pdf"
+        },
+        {
+         "name": "SmartScope",
+         "url": "https://smartscope.blog/en/blog/japan-post-bank-international-remittance-data-breach-379-2026/"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "globe-other",
+     "group": "globe",
+     "title": "Other sectors",
+     "deep": [],
+     "briefs": [
+      {
+       "title": "Hackers reached Samsung Electronics' systems by riding a supplier's access, a South Korean lawmaker says",
+       "date": "28 Dec 2026",
+       "region": "South Korea",
+       "summary": "The intrusion may have exposed information on employees in the chip (Device Solutions) business. It follows reports earlier this month of more than 10GB of work files taken from Samsung's cloud work system via a cloud outsourcing partner.",
+       "so_what": "Vendor access into collaboration and cloud systems is a recurring entry point; review which suppliers hold standing credentials into yours.",
+       "sources": [
+        {
+         "name": "Reuters",
+         "url": "https://www.reuters.com/legal/government/hackers-breached-samsung-electronics-systems-by-infiltrating-vendor-mp-says-2026-12-28/"
+        },
+        {
+         "name": "Android Headlines (earlier report)",
+         "url": "https://www.androidheadlines.com/2026/12/samsung-cloud-partner-breach-internal-documents.html"
+        }
+       ]
+      },
+      {
+       "title": "New Zealand Police says some information was taken from an externally supplied system before the Christmas Eve intrusion was contained",
+       "date": "27 Dec 2026",
+       "region": "New Zealand",
+       "summary": "Core operational systems were not affected, police said. It adds to a run of New Zealand incidents over Christmas, including Coastguard's breach through a third-party email platform.",
+       "so_what": "Supplier-hosted systems are part of your attack surface even when your core is clean; incident plans should cover them.",
+       "sources": [
+        {
+         "name": "1News",
+         "url": "https://www.1news.co.nz/2026/12/27/hackers-retrieve-information-in-attack-on-police-system/"
+        }
+       ]
+      },
+      {
+       "title": "HaloPSA takes its hosted service offline after an exploit chain called 'Halo2Shell' is published",
+       "date": "27–28 Dec 2026",
+       "region": "Global",
+       "summary": "The public exploit could allow unauthenticated code execution. The vendor shut hosted environments on 27 December and shipped an initial fix shortly after midnight UTC.",
+       "so_what": "IT service-management tools hold credentials and change records for whole estates; banks using such tools (directly or through MSPs) should confirm patch status and rotate integration secrets.",
+       "sources": [
+        {
+         "name": "Huntress",
+         "url": "https://www.huntress.com/blog/halo2shell-halopsa"
+        }
+       ]
+      },
+      {
+       "title": "Japan's Digital Agency says a breach of two systems linked to its Mynaportal citizen portal may have exposed data on about 300,000 people, including 11,000 bank account numbers",
+       "date": "Disclosed around 25 Dec 2026",
+       "region": "Japan",
+       "summary": "About 9,000 national ID numbers were also potentially exposed.",
+       "so_what": "Leaked bank account numbers tied to ID data are fuel for impersonation scams; expect a rise in targeted phishing.",
+       "sources": [
+        {
+         "name": "Check Point Research weekly report",
+         "url": "https://research.checkpoint.com/2026/28th-december-threat-intelligence-report-2/"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "regulatory",
+   "title": "Regulatory Changes for Banks",
+   "short": "Regulatory",
+   "intro": "Major rule changes from Indian regulators and the Central Bank of the UAE (CBUAE), focused on operational and credit risk. A quiet holiday week for new rules: no fresh RBI operational-risk direction since the items covered on 28 December. On the UAE side, CBUAE's post-quantum cryptography programme starts with a mandatory crypto inventory, and the large-exposure relief ends on Thursday.",
+   "subsections": [
+    {
+     "id": "in-oprisk",
+     "group": "india-reg",
+     "title": "Operational risk",
+     "deep": [],
+     "briefs": []
+    },
+    {
+     "id": "in-credit",
+     "group": "india-reg",
+     "title": "Credit risk",
+     "deep": [],
+     "briefs": [
+      {
+       "title": "RBI's Trend and Progress report: bank recoveries through IBC nearly halved to 19.9% in FY26, while SARFAESI rose to 38.4%",
+       "date": "Report released 28 Dec 2026 (a report, not a rule)",
+       "region": "RBI",
+       "summary": "Banks recovered ₹42,003 crore through IBC against ₹2.11 trillion involved; recovery across all channels fell to 14.6% from 18%. A separate reading of the report puts the gross bad-loan ratio at about 1.5% by September 2026.",
+       "so_what": "Lower IBC recoveries feed directly into LGD assumptions for the expected credit loss models due from 1 April 2027; recalibrate rather than relying on older recovery data.",
+       "sources": [
+        {
+         "name": "Business Standard",
+         "url": "https://business-standard.com/industry/banking/banks-recovery-rate-under-ibc-nearly-halves-to-19-9-in-fy26-rbi-126122801094_1.html"
+        },
+        {
+         "name": "The Tribune",
+         "url": "https://tribuneindia.com/news/business/banks-share-of-bad-loans-falls-to-1-5-by-september-2026-rbi"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "uae-oprisk",
+     "group": "cbuae",
+     "title": "Operational risk",
+     "deep": [
+      {
+       "title": "CBUAE and the UAE Cyber Security Council start a post-quantum cryptography programme: every licensed institution must first inventory its cryptography",
+       "date": "11 Dec 2026",
+       "region": "CBUAE",
+       "status": "In force (first phase; no deadline published)",
+       "effective": "Phase one under way; later phases not yet dated",
+       "summary": "All CBUAE-regulated institutions are asked to build an inventory of their cryptographic assets and assess the risks, then rank systems for migration. The wider framework covers planning, implementation and verification.",
+       "what_changed": "A sector-wide expectation, not a guideline to watch: banks must know where and how encryption is used (keys, certificates, algorithms, libraries, vendor products) and prioritise by data sensitivity and system criticality, with crypto-agility as the design goal.",
+       "who": "Banks, insurers, finance companies, payment service providers and exchange houses licensed by CBUAE. Indian banks with a UAE parent may be pulled into group-wide inventories.",
+       "oprisk_impact": "Large technology-risk workload across core banking, payments, HSMs and third-party software; legacy systems that cannot change algorithms become a resilience issue.",
+       "credit_impact": "None directly. Indirectly, long-lived encrypted loan and customer data is the 'harvest now, decrypt later' target.",
+       "actions": [
+        "Run a discovery of algorithms, key lengths and certificates across applications, HSMs and vendors",
+        "Rank systems by data lifetime and criticality; payments and long-retention data first",
+        "Add post-quantum readiness clauses to new vendor contracts",
+        "For group entities, agree one inventory format with the UAE parent",
+        "Report progress as a technology-risk KRI to the board risk committee"
+       ],
+       "ai_help": [
+        "Use code- and config-scanning tools to find cryptographic calls and certificates at scale",
+        "Use LLMs to read vendor documentation and contracts and flag products lacking a migration path"
+       ],
+       "takeaway": "Start the crypto inventory now; it is the step every later deadline will depend on.",
+       "sources": [
+        {
+         "name": "CBUAE press release (PDF)",
+         "url": "https://centralbank.ae/media/n1ccennm/cbuae-and-uae-csc-strengthen-financial-sector-readiness-for-post-quantum-cryptography-en.pdf"
+        },
+        {
+         "name": "The Fintech Times",
+         "url": "https://thefintechtimes.com/banking/cbuae-and-uae-cyber-council-launch-post-quantum-crypto-readiness-push"
+        },
+        {
+         "name": "WAM",
+         "url": "https://www.wam.ae/en/article/c3p58mt-cbuae-uae-cyber-security-council-strengthen"
+        }
+       ]
+      }
+     ],
+     "briefs": []
+    },
+    {
+     "id": "uae-credit",
+     "group": "cbuae",
+     "title": "Credit risk",
+     "deep": [],
+     "briefs": [
+      {
+       "title": "Reminder: CBUAE's transitional relief on large exposures ends on Thursday, 31 December",
+       "date": "Deadline 31 Dec 2026 (covered 28 Dec)",
+       "region": "CBUAE",
+       "summary": "Remaining relief drops to zero, so legacy oversized exposures count in full against the 25% of Tier 1 limit.",
+       "so_what": "Final check this week: confirm connected-party groupings and limit headroom at entity and group level before the year-end reporting date.",
+       "sources": [
+        {
+         "name": "Emirates 24|7",
+         "url": "https://www.emirates247.com/business/uae-banks-lose-transitional-relief-on-large-exposures-from-december-31-central-bank-rules-show/9104"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "airisk",
+   "title": "AI-Related Emerging Risks",
+   "short": "AI Risks",
+   "intro": "Where AI is creating new risk. Court filings put AI labs' internal safety fights in public, China tables a national AI law, Google joins rivals in blocking AI help with breaking encryption, and AI-found software flaws are piling up faster than teams can patch.",
+   "deep": [
+    {
+     "title": "Sworn statements from seven AI researchers, filed in four US states' lawsuit, allege OpenAI and Anthropic cut safety corners",
+     "date": "Reported 28 Dec 2026",
+     "region": "US",
+     "summary": "Attorneys general of Rhode Island, Kentucky, New Hampshire and New Mexico are suing OpenAI, Anthropic, Meta and others, seeking to block more advanced models until an independent process shows they are safe. Declarations filed with the case, reported by Reuters, describe internal fights over safety reviews.",
+     "what_happened": "The states allege public nuisance and 'ultrahazardous' activity. Seven current or former researchers gave declarations in response to the states' investigative demands. Claims include that OpenAI staff set up a channel to bypass a lengthy review and that its investigation of a July agent escape looked at only about a tenth of transcripts; an Anthropic former employee says a safety policy was weakened to fit launches. OpenAI calls key claims a mischaracterisation; Anthropic disputes claims of rushed development but says it agrees independent evaluation should be required by law. Reuters could not verify the claims.",
+     "why": "Commercial pressure to ship versus slower safety processes, as alleged; none of this has been tested in court.",
+     "how": "Litigation and discovery are becoming a route to public disclosure of AI labs' internal safety practices, alongside regulation.",
+     "risk": {
+      "category": "Third-party / vendor risk and model risk; legal risk for AI providers (Basel ET4 at the vendor)",
+      "severity": "Medium",
+      "impact": "Banks relying on frontier models face possible injunctions, release delays or forced changes to models they have built on, plus reputational questions about vendor due diligence."
+     },
+     "controls": [
+      "Keep a model-provider register with fallback options for each critical AI use case",
+      "Ask vendors for evidence of safety evaluations and incident handling, not just policies",
+      "Contract for notice of material litigation or regulatory action affecting service",
+      "Test critical workflows against an alternative model so a vendor disruption is survivable",
+      "Track RBI's model risk guidance on third-party models in your AI governance pack"
+     ],
+     "ai_prevention": [
+      "Use independent evaluation suites to test vendor models on your own risk scenarios before each upgrade",
+      "Monitor production outputs for behaviour drift after a provider changes a model"
+     ],
+     "takeaway": "Vendor concentration in frontier AI is now a legal risk as well as a technical one; have a tested plan B for every critical use case.",
+     "sources": [
+      {
+       "name": "Reuters via Investing.com",
+       "url": "https://www.investing.com/news/stock-market-news/formeropenai-anthropic-researchers-detail-effort-to-lower-safety-standards-court-documents-show-5104903"
+      },
+      {
+       "name": "PYMNTS",
+       "url": "https://www.pymnts.com/news/artificial-intelligence/2026/court-filings-expose-internal-clashes-over-ai-safety-at-openai-and-anthropic/"
+      }
+     ]
+    },
+    {
+     "title": "China tables its first national AI law: an 81-article draft with tiered, risk-based governance gets a first reading",
+     "date": "28 Dec 2026",
+     "region": "China",
+     "summary": "The draft was submitted to the NPC Standing Committee session running 28–31 December. It sets principles for AI ethics and safety, a 'tiered and categorized' governance mechanism and rules for key AI technologies.",
+     "what_happened": "Xinhua reported that the six-chapter, 81-article draft covers AI development, governance and international cooperation. The full text has not been published, so details on incident reporting, liability and penalties are not yet known. It would sit on top of existing rules on generative AI, algorithm filing and content labelling.",
+     "why": "Beijing wants a statutory base for its patchwork of AI regulations as AI use spreads through finance, public services and industry.",
+     "how": "A first reading is usually followed by public comment and further readings before adoption, so final rules may change.",
+     "risk": {
+      "category": "Regulatory / compliance risk; model risk governance",
+      "severity": "Low",
+      "impact": "Indian banks with operations or vendors in China will face a new compliance layer; the risk-tiering approach mirrors the EU AI Act and the direction of India's own draft AI paper."
+     },
+     "controls": [
+      "Keep an inventory of AI systems by jurisdiction of use and vendor",
+      "Map each AI use case to a risk tier that can be translated across EU, China and India regimes",
+      "Watch for the public comment draft and assess vendor exposure",
+      "Align internal AI incident logging so it can meet any reporting duty"
+     ],
+     "ai_prevention": [
+      "Use regulatory-change tools to track and compare AI rules across jurisdictions",
+      "Use LLMs to map new obligations to your AI inventory and controls library"
+     ],
+     "takeaway": "Risk-tiered AI law is becoming the global norm; build your AI inventory once so it can serve every regime.",
+     "sources": [
+      {
+       "name": "Xinhua",
+       "url": "https://english.news.cn/20261228/8da61002ce054943b336062eeeba8564/c.html"
+      },
+      {
+       "name": "Reuters via Yahoo Finance",
+       "url": "https://ca.finance.yahoo.com/news/china-submits-draft-ai-bill-022846266.html"
+      }
+     ]
+    }
+   ],
+   "briefs": [
+    {
+     "title": "Google adds safeguards so Gemini will not help weaken widely used cryptography, following Anthropic and OpenAI",
+     "date": "27–28 Dec 2026",
+     "region": "Global",
+     "summary": "Google DeepMind began rolling out the protections after talks with the US government; Anthropic restricted such uses on 8 December and OpenAI on 17 December, after both found weaknesses in existing cryptography while testing unreleased models. Defensive work such as post-quantum migration is still supported.",
+     "so_what": "If frontier labs are finding cryptographic weaknesses in testing, the case for starting post-quantum inventories (see CBUAE in Regulatory) gets stronger.",
+     "sources": [
+      {
+       "name": "TechCrunch",
+       "url": "https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography/"
+      },
+      {
+       "name": "Yahoo Finance",
+       "url": "https://finance.yahoo.com/technology/article/google-follows-anthropic-in-blocking-ai-from-breaking-widely-used-cryptography-141222884.html"
+      }
+     ]
+    },
+    {
+     "title": "AI-found software flaws surge: nearly 19,000 vulnerabilities identified in December so far, against about 5,400 a year earlier",
+     "date": "Reported 28 Dec 2026",
+     "region": "Global",
+     "summary": "The US National Vulnerability Database published more than 107,000 records from January to November 2026, more than double all of 2025, as AI tools find bugs faster.",
+     "so_what": "Patch backlogs will grow; risk-based prioritisation (exploited-in-the-wild first) and a KRI on overdue critical patches matter more than raw counts.",
+     "sources": [
+      {
+       "name": "TechCrunch",
+       "url": "https://techcrunch.com/2026/12/28/ais-gift-to-workers-in-2027-could-be-more-security-holes-to-patch/"
+      }
+     ]
+    },
+    {
+     "title": "Singapore's Cyber Security Agency and police issue a joint advisory on attacks using the ARTEX AI hacking framework",
+     "date": "27 Dec 2026",
+     "region": "Singapore",
+     "summary": "The advisory covers ongoing investigations into cyberattacks including use of ARTEX, an AI penetration-testing framework that Microsoft has tied to several state and criminal groups targeting financial firms.",
+     "so_what": "Agentic attack tools compress the time from exposure to exploitation; check that your SOC can act on advisories within hours.",
+     "sources": [
+      {
+       "name": "Cyber Security Agency of Singapore",
+       "url": "https://www.csa.gov.sg/alerts-and-advisories/advisories/ad-2026-021/"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fraud",
+   "title": "Frauds & Financial Crime",
+   "short": "Frauds",
+   "intro": "Scams, mule networks and enforcement. The Bank of Maharashtra trail now runs through a nominee-run company and into crypto, while Australia reports a record year of jail terms for disability-scheme fraud. A thin holiday day otherwise.",
+   "deep": [
+    {
+     "title": "Bank of Maharashtra ₹92.54 crore theft: police trace ₹1.30 crore to a Bengaluru trading firm run through other people's names, and follow the money into crypto",
+     "date": "Reported 28 Dec 2026; fraud 14–17 Dec (developing story, new facts)",
+     "region": "India",
+     "summary": "Pune police say the arrested couple used a Bengaluru-registered trading company, held in two other men's names, to receive ₹1.30 crore of the stolen money. Investigators are now tracing crypto wallets and exchange accounts.",
+     "what_happened": "According to the prosecution, the attackers tampered with the bank's maker-checker system and OTP facility to reach corporate accounts and made 1,113 transactions to 57 banks. Part of the money went to the account of Confortima Trading Pvt Ltd, registered to Vivekanand Mandal and Manish Das but allegedly operated by Shruti and Mayur Bafna, who were remanded to police custody until 30 December. Police suspect the couple ran multiple mule accounts and recruited account providers, intermediaries and commission agents; they seized cheque books and debit cards of several banks. The prosecution said the couple faced earlier cases in Hyderabad, Chandrapur, Vadodara and Chhatrapati Sambhajinagar.",
+     "why": "Two layers failed: the bank's own authorisation controls (maker-checker and OTP) at the start, and receiving banks' onboarding and monitoring of a corporate account opened through nominees at the end.",
+     "how": "Compromise of corporate authorisation, fast fan-out to accounts at dozens of banks, layering through shell or nominee companies and mule accounts, and conversion to crypto to break the trail.",
+     "risk": {
+      "category": "External fraud – theft and systems security (Basel ET2); for receiving banks, AML/KYC failure (ET4)",
+      "severity": "High",
+      "impact": "The bank says customers were made whole, but the chain shows how corporate fraud proceeds can sit in current accounts of small 'trading' firms at other banks."
+     },
+     "controls": [
+      "Beneficial-owner checks on small private companies, including whether directors actually run the business",
+      "Monitor new current accounts for large inbound credits followed by rapid outflows or crypto exchange payments",
+      "Join the I4C/NCRP and Mulehunter-type data sharing so flagged accounts are frozen across banks",
+      "Independent re-test of maker-checker and OTP controls on corporate internet banking",
+      "Escalation path for exchanges' and banks' freeze requests within hours, not days"
+     ],
+     "ai_prevention": [
+      "Graph analytics linking nominee directors, addresses and devices across corporate accounts",
+      "ML models scoring 'pass-through' behaviour on newly opened business accounts",
+      "Blockchain analytics on outgoing payments to crypto exchanges to flag known laundering wallets"
+     ],
+     "takeaway": "Your exposure in someone else's breach is the mule or shell account you opened; test whether your KYC would have caught a nominee-run trading firm.",
+     "sources": [
+      {
+       "name": "The Hans India (PTI)",
+       "url": "https://www.thehansindia.com/news/national/bom-cyber-fraud-cryptocurrency-transactions-mule-accounts-bengaluru-firm-link-under-investigation-1156615"
+      }
+     ]
+    }
+   ],
+   "briefs": [
+    {
+     "title": "Rajasthan's Balotra police bust a cyber-fraud network that moved ₹54 lakh through service centres, bank accounts, informal transfers and USDT; two held",
+     "date": "Reported 27 Dec 2026",
+     "region": "India",
+     "summary": "The case shows the familiar cash-out chain: local service centres and accounts collect funds, which are then moved through hawala-style channels and stablecoins.",
+     "so_what": "Payments from customer accounts to crypto exchanges soon after unusual inbound credits are a useful mule-detection rule.",
+     "sources": [
+      {
+       "name": "The Times of India",
+       "url": "https://timesofindia.indiatimes.com/city/jaipur/balotra-police-busts-cyber-fraud-network-2-held-in-rs-54-lakh-scam/articleshow/137068976.cms"
+      }
+     ]
+    },
+    {
+     "title": "Australia jails a record nine disability-scheme (NDIS) fraudsters in 2026, for more than 36 years in total",
+     "date": "27 Dec 2026",
+     "region": "Australia",
+     "summary": "The largest sentence, seven and a half years, went to a woman who lodged more than 1,079 false claims worth over A$2.2 million. The government says 6,000 providers have been disrupted.",
+     "so_what": "Public-benefit schemes paid into bank accounts are a steady source of laundering through provider accounts; DBT flows in India carry similar risk.",
+     "sources": [
+      {
+       "name": "ABC News",
+       "url": "https://www.abc.net.au/news/2026-12-27/record-number-ndis-frausters-jailed-in-2026/107538994"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "aiupdates",
+   "title": "Latest in AI",
+   "short": "AI Updates",
+   "intro": "Models, products, money and policy. US chip export controls become law in days, Singapore charges a firm over Nvidia servers, open-weight models and agent tools keep shipping, and money keeps flowing to agents and AI infrastructure.",
+   "deep": [],
+   "briefs": [
+    {
+     "title": "US chip export controls set to become law on 1 January without the President's signature",
+     "date": "27 Dec 2026",
+     "region": "US",
+     "summary": "Trump said he would not sign the bill tightening oversight of advanced chip exports but would let it take effect, after earlier warning it could make an attack on Taiwan 'inevitable'.",
+     "so_what": "Tighter controls affect GPU supply and pricing for AI programmes and the vendors banks rely on.",
+     "sources": [
+      {
+       "name": "Associated Press",
+       "url": "https://apnews.com/article/c71d4ef00d5decd2a4ab04734edd265d"
+      },
+      {
+       "name": "TechCrunch",
+       "url": "https://techcrunch.com/2026/12/27/trump-warns-republicans-that-chip-export-bill-would-make-attack-on-taiwan-inevitable/"
+      }
+     ]
+    },
+    {
+     "title": "Singapore charges Megaspeed International over alleged illegal transfers of servers containing Nvidia chips",
+     "date": "28 Dec 2026",
+     "region": "Singapore",
+     "summary": "Police say the servers were benefits of criminal conduct; the charges concern financial and supply-chain offences, not hacking.",
+     "so_what": "Trade-finance and correspondent banks need sanctions and export-control screening that recognises AI hardware.",
+     "sources": [
+      {
+       "name": "Singapore Police Force",
+       "url": "https://www.police.gov.sg/media-hub/news/2026/12/20261228_megaspeed_international_pte_ltd_charged_for_conspiring_to_illegally_transfer_servers_containing_nvidia_chips_which_were_benefits_of_criminal_conduct"
+      }
+     ]
+    },
+    {
+     "title": "Z.ai publishes the open weights of GLM-5.4 on Hugging Face",
+     "date": "23 Dec 2026",
+     "region": "China",
+     "summary": "The model, announced in November, can now be downloaded and run privately.",
+     "so_what": "Strong open-weight models make on-premise deployment possible for data-sensitive use cases, but need your own safety testing.",
+     "sources": [
+      {
+       "name": "Hugging Face",
+       "url": "https://huggingface.co/zai-org/GLM-5.4"
+      }
+     ]
+    },
+    {
+     "title": "Nous Research releases Hermes Agent 1.1, letting one agent work across several machines with a permission check before remote access",
+     "date": "23 Dec 2026",
+     "region": "US",
+     "summary": "The open-source update adds multi-machine operation with explicit approval gates.",
+     "so_what": "Permission gates on agent actions are the kind of control your AI governance should require of any agent framework.",
+     "sources": [
+      {
+       "name": "GitHub release",
+       "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.0"
+      }
+     ]
+    },
+    {
+     "title": "Inworld AI releases Voice Isolator 1.5, an Apache-licensed model that strips background noise from studio-quality audio",
+     "date": "22 Dec 2026",
+     "region": "US",
+     "summary": "Open tools like this improve call transcription, and can also clean up audio used for voice cloning.",
+     "so_what": "Better audio cleanup helps both contact-centre analytics and voice-fraud attackers; voice authentication alone is getting weaker.",
+     "sources": [
+      {
+       "name": "Hugging Face",
+       "url": "https://huggingface.co/inworld/voice-isolator-v1.5"
+      }
+     ]
+    },
+    {
+     "title": "Agent startup Pickle raises $73 million to build AI agents that carry out tasks for users",
+     "date": "22 Dec 2026",
+     "region": "US",
+     "summary": "Investors include Altos Ventures, HongShan and Crew Capital, with Y Combinator and NFX following on.",
+     "so_what": "Consumer agents acting on customers' behalf will start reaching bank channels; plan how you will recognise and authorise them.",
+     "sources": [
+      {
+       "name": "Presspool AI funding tracker",
+       "url": "https://presspool.ai/ai-startup-funding/week-of-2026-12-21"
+      }
+     ]
+    },
+    {
+     "title": "Plaud raises a $73 million Series A for AI devices that record and summarise meetings and calls",
+     "date": "21 Dec 2026",
+     "region": "US",
+     "summary": "Reports put its valuation above $1 billion and its users above three million.",
+     "so_what": "Staff wearing recorders in client meetings raise confidentiality and records-retention questions for banks.",
+     "sources": [
+      {
+       "name": "Presspool AI funding tracker",
+       "url": "https://presspool.ai/ai-startup-funding/week-of-2026-12-21"
+      }
+     ]
+    },
+    {
+     "title": "Karman Industries raises a $320 million Series B for CO2-based data-centre cooling, with Google and Microsoft investing",
+     "date": "Week of 21–27 Dec 2026",
+     "region": "US",
+     "summary": "The round values the company at $1.6 billion post-money.",
+     "so_what": "Cooling and power are now the bottleneck for AI capacity, and a concentration risk for cloud providers banks depend on.",
+     "sources": [
+      {
+       "name": "The AI Insider",
+       "url": "https://theaiinsider.tech/2026/12/28/the-ai-insider-funding-pulse-8/"
+      }
+     ]
+    },
+    {
+     "title": "NetBox Labs raises more than $85 million to map infrastructure devices, connections and dependencies",
+     "date": "Week of 21–27 Dec 2026",
+     "region": "US",
+     "summary": "Lead Edge Capital led the Series C, with Cisco, Wipro and Comcast venture arms joining.",
+     "so_what": "An accurate dependency map is the foundation for impact tolerances and operational-resilience mapping.",
+     "sources": [
+      {
+       "name": "The AI Insider",
+       "url": "https://theaiinsider.tech/2026/12/28/the-ai-insider-funding-pulse-8/"
+      }
+     ]
+    },
+    {
+     "title": "Robotics software maker Mujin adds $70 million of equity, part of a $168 million package backed by DENSO and Mizuho Capital",
+     "date": "22 Dec 2026",
+     "region": "Japan",
+     "summary": "The money funds warehouse and factory automation software.",
+     "so_what": "Industrial automation lending and supply-chain finance increasingly hinge on the borrower's software resilience.",
+     "sources": [
+      {
+       "name": "Presspool AI funding tracker",
+       "url": "https://presspool.ai/ai-startup-funding/week-of-2026-12-21"
+      }
+     ]
+    },
+    {
+     "title": "Neuralwatt raises $7 million for software that tunes GPU power draw to cut inference electricity use",
+     "date": "Week of 21–27 Dec 2026",
+     "region": "US",
+     "summary": "Blue Bear Capital led the seed round.",
+     "so_what": "Energy cost per AI query is becoming a line item in AI business cases.",
+     "sources": [
+      {
+       "name": "The AI Insider",
+       "url": "https://theaiinsider.tech/2026/12/28/the-ai-insider-funding-pulse-8/"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "note": "Written by Claude from public reporting by the outlets linked. Details of live incidents change quickly, so check the sources before acting. The analysis sections (why, how, controls, AI prevention) are Claude's own risk analysis, not statements from the companies or agencies involved; where a root cause is not confirmed, we say so. Holiday news flow was thin: India BFSI has one item, Indian regulators had nothing new on operational risk, and Latest in AI has briefs only. Some items (Samsung, Japan's Digital Agency, the LockBit claim against BOAD) rest on single reports or threat-intelligence summaries. We chose fewer items over older or weakly sourced ones."
+}
