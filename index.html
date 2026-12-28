@@ -178,6 +178,22 @@ h3.sub{font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:var(--
       (d.takeaway?'<div class="take">'+esc(d.takeaway)+'</div>':'')+
       sources(d.sources)+'</div></details>';
   }
+  // Regulatory items describe a rule, not an incident, so they get their own headings.
+  function regCard(d){
+    const p=(t,x)=>x?'<h5>'+t+'</h5><p>'+esc(x)+'</p>':'';
+    return '<details class="card"><summary>'+
+      '<div class="kicker">'+(d.date?'<span>'+esc(d.date)+'</span>':'')+(d.region?'<span class="pill">'+esc(d.region)+'</span>':'')+
+      (d.status?'<span class="pill">'+esc(d.status)+'</span>':'')+'</div>'+
+      '<h4>'+esc(d.title)+'</h4><p class="sum">'+esc(d.summary)+'</p><div class="more">Read the full breakdown ▾</div></summary>'+
+      '<div class="body">'+
+      (d.effective?'<div class="riskbox"><b>Effective</b> '+esc(d.effective)+'</div>':'')+
+      p('What changed',d.what_changed)+p('Who it applies to',d.who)+
+      p('Operational risk impact',d.oprisk_impact)+p('Credit risk impact',d.credit_impact)+
+      (d.actions&&d.actions.length?'<h5>What banks should do</h5>'+ul(d.actions):'')+
+      (d.ai_help&&d.ai_help.length?'<h5>How AI can help</h5>'+ul(d.ai_help):'')+
+      (d.takeaway?'<div class="take">'+esc(d.takeaway)+'</div>':'')+
+      sources(d.sources)+'</div></details>';
+  }
   function briefCard(b){
     return '<div class="brief"><div class="kicker">'+esc(b.date||"")+(b.region?' · '+esc(b.region):'')+'</div>'+
       '<h4>'+esc(b.title)+'</h4><p>'+esc(b.summary)+'</p>'+(b.so_what?'<p class="sowhat">Why it matters: '+esc(b.so_what)+'</p>':'')+
@@ -185,31 +201,34 @@ h3.sub{font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:var(--
   }
   function block(x){
     let h="";
-    if(x.deep&&x.deep.length){ h+='<div class="label">Big stories</div>'+x.deep.map(deepCard).join(""); }
+    if(x.deep&&x.deep.length){ const reg=x.deep.some(d=>d.what_changed);
+      h+='<div class="label">'+(reg?'Major changes':'Big stories')+'</div>'+x.deep.map(d=>d.what_changed?regCard(d):deepCard(d)).join(""); }
     if(x.briefs&&x.briefs.length){ h+='<div class="label">Quick briefings</div>'+x.briefs.map(briefCard).join(""); }
     if(!h) h='<p class="empty">Nothing fresh enough from reliable sources today.</p>';
     return h;
   }
 
-  // Subsections with a "group" (india / globe) sit behind a switch; older editions have none.
-  const GROUPS={india:"India",globe:"Globe"};
-  let region="india";
-  try{ if(localStorage.getItem("region")==="globe") region="globe"; }catch(e){}
-  function subs(list){
+  // Subsections with a "group" sit behind a switch, one switch per section; older editions have none.
+  const GROUPS={india:"India",globe:"Globe","india-reg":"Indian regulators",cbuae:"CBUAE"};
+  const picked={};
+  const saved=k=>{ try{ return localStorage.getItem(k); }catch(e){ return null; } };
+  const key=sec=>sec==="oprisk"?"region":"region-"+sec;
+  function subs(list,sec){
     const one=ss=>'<h3 class="sub">'+esc(ss.title)+'</h3>'+block(ss);
     const ids=Object.keys(GROUPS).filter(g=>list.some(x=>x.group===g));
     if(!ids.length) return list.map(one).join("");
-    const on=ids.includes(region)?region:ids[0];
+    const want=picked[sec]||saved(key(sec)), on=ids.includes(want)?want:ids[0];
     const count=g=>list.filter(x=>x.group===g).reduce((n,x)=>n+(x.deep||[]).length+(x.briefs||[]).length,0);
-    return '<div class="seg" role="group" aria-label="Region">'+ids.map(g=>'<button data-g="'+g+'" aria-pressed="'+(g===on)+'">'+GROUPS[g]+' ('+count(g)+')</button>').join("")+'</div>'+
+    return '<div class="seg" role="group" aria-label="'+(sec==="regulatory"?"Regulator":"Region")+'">'+ids.map(g=>'<button data-g="'+g+'" aria-pressed="'+(g===on)+'">'+GROUPS[g]+' ('+count(g)+')</button>').join("")+'</div>'+
       ids.map(g=>'<div data-region="'+g+'"'+(g===on?'':' hidden')+'>'+list.filter(x=>x.group===g).map(one).join("")+'</div>').join("")+
       list.filter(x=>!GROUPS[x.group]).map(one).join("");
   }
-  function pickRegion(g){
-    region=g;
-    try{ localStorage.setItem("region",g); }catch(e){}
-    document.querySelectorAll(".seg button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.g===g)));
-    document.querySelectorAll("[data-region]").forEach(d=>{ d.hidden=d.dataset.region!==g; });
+  function pickRegion(btn){
+    const box=btn.closest("section.sec"), g=btn.dataset.g;
+    picked[box.id]=g;
+    try{ localStorage.setItem(key(box.id),g); }catch(e){}
+    box.querySelectorAll(".seg button").forEach(b=>b.setAttribute("aria-pressed",String(b===btn)));
+    box.querySelectorAll("[data-region]").forEach(d=>{ d.hidden=d.dataset.region!==g; });
   }
 
   function render(ed){
@@ -223,13 +242,13 @@ h3.sub{font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:var(--
     (ed.sections||[]).forEach(s=>{
       tabs.push([s.id,s.short||s.title]);
       h+='<section class="sec" id="'+esc(s.id)+'"><h2>'+esc(s.title)+'</h2>'+(s.intro?'<p class="intro">'+esc(s.intro)+'</p>':'');
-      if(s.subsections) h+=subs(s.subsections);
+      if(s.subsections) h+=subs(s.subsections,s.id);
       else h+=block(s);
       h+='</section>';
     });
     if(ed.note) h+='<p class="note">'+esc(ed.note)+'</p>';
     $("#main").innerHTML=h;
-    document.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>pickRegion(b.dataset.g));
+    document.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>pickRegion(b));
     $("#tabs").innerHTML=tabs.map(([id,t],i)=>'<button data-id="'+esc(id)+'"'+(i===0?' class="on"':'')+'>'+esc(t)+'</button>').join("");
     $("#tabs").querySelectorAll("button").forEach(b=>b.onclick=()=>{
       $("#tabs").querySelectorAll("button").forEach(x=>x.classList.remove("on")); b.classList.add("on");

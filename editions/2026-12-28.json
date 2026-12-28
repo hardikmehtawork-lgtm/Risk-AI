@@ -9,7 +9,9 @@
   "China: attackers using AI tools sent unauthorised payment orders from hacked ERP systems over bank direct-connect links at more than 50 payment firms; the PBOC issued a warning.",
   "Bank of Cyprus suspended web banking and insurance portals after suspicious activity; Vodafone UK said bank account numbers of up to 25,000 customers were exposed.",
   "Springer Nature and Blackboard took global platforms offline after security incidents, a reminder of SaaS concentration risk.",
-  "AI risk: MeitY's online-safety paper proposes fast deepfake takedowns and AI-content labels; comments close 31 January 2027."
+  "AI risk: MeitY's online-safety paper proposes fast deepfake takedowns and AI-content labels; comments close 31 January 2027.",
+  "Regulatory, India: RBI bars profit-linked pay for risk, compliance and audit staff and removes risk officers' vote on big loans from 1 April 2027; three payment rulebooks took effect on 24 December.",
+  "Regulatory, UAE: CBUAE's transitional relief on large exposures ends on 31 December."
  ],
  "sections": [
   {
@@ -379,6 +381,311 @@
        ]
       }
      ]
+    }
+   ]
+  },
+  {
+   "id": "regulatory",
+   "title": "Regulatory Changes for Banks",
+   "short": "Regulatory",
+   "intro": "Major rule changes from Indian regulators and the Central Bank of the UAE (CBUAE), focused on operational and credit risk. This first edition also sets the baseline with rules already in force and deadlines ahead; each item shows its date and status.",
+   "subsections": [
+    {
+     "id": "in-oprisk",
+     "group": "india-reg",
+     "title": "Operational risk",
+     "deep": [
+      {
+       "title": "RBI walls off risk, compliance and audit from the business: no profit-linked pay, no vote on big loans",
+       "date": "22 Dec 2026",
+       "region": "RBI",
+       "status": "Final",
+       "effective": "1 April 2027",
+       "summary": "New governance directions make the Chief Risk Officer, Chief Compliance Officer and Head of Internal Audit fully independent of business lines. Risk officers may advise on large credit proposals but cannot vote on them.",
+       "what_changed": "Pay for heads and staff of the three control functions can no longer be tied to the bank's financial results, business targets or revenue. The heads normally serve at least three years, cannot sit more than two levels below the MD & CEO, and need Board approval to be moved early. The functions cannot be outsourced.",
+       "who": "Commercial banks, with parallel directions for NBFCs. The systemically important banks need RBI's prior approval for these appointments; other commercial banks must tell RBI at least five working days ahead.",
+       "oprisk_impact": "Changes the second line itself: reporting lines, scorecards, incentive plans and committee charters all need checking against the new test of independence.",
+       "credit_impact": "Risk officials become advisers, not voters, on high-value credit. If a loan goes ahead against the CRO's advice without adequate mitigation, it moves to the next sanctioning level and is reported to the Board or its risk committee.",
+       "actions": [
+        "Map every risk, compliance and audit role to its KPIs and remove business or profit-linked measures before the 2027-28 cycle",
+        "Amend credit committee charters so risk members are recorded as non-voting advisers",
+        "Define the bank's own high-value credit threshold, since RBI has not set one",
+        "Build an override register: CRO advice, final decision, mitigation, escalation",
+        "Schedule quarterly Board or committee meetings with each control head without management present"
+       ],
+       "ai_help": [
+        "Scan job descriptions, scorecards and committee charters for clauses that conflict with the directions",
+        "Compare credit committee minutes with CRO notes to flag approvals given against risk advice"
+       ],
+       "takeaway": "This one lands on your own function: check how ORM goals and incentives are worded before 1 April 2027.",
+       "sources": [
+        {
+         "name": "ANI",
+         "url": "https://www.aninews.in/news/business/rbi-strengthens-governance-norms-for-banks-nbfcs-reinforces-independence-of-risk-compliance-and-audit-functions20261222170135/"
+        },
+        {
+         "name": "TaxGuru (directions text)",
+         "url": "https://taxguru.in/rbi/rbi-strengthens-commercial-banks-risk-management-compliance-internal-audit-framework.html"
+        },
+        {
+         "name": "Adda247",
+         "url": "https://currentaffairs.adda247.com/rbi-governance-directions-2026/"
+        }
+       ]
+      },
+      {
+       "title": "RBI folds its scattered payment circulars into three rulebooks covering outsourcing, data, failed payments and complaints",
+       "date": "24 Dec 2026",
+       "region": "RBI",
+       "status": "Final",
+       "effective": "24 December 2026 (immediate)",
+       "summary": "Three directions on operational governance, customer protection and miscellaneous payment matters replace a stack of older circulars. Much of the content is carried over, but the references banks rely on have changed.",
+       "what_changed": "The governance directions cover payment data stored in India, outsourcing, settlement and disputes. Customer protection covers failed-payment timelines, with ₹100 a day owed automatically for late reversals (for example T+1 for IMPS and UPI transfers, T+5 for ATM cash not dispensed). The third covers areas such as QR codes, offline payments, Aadhaar-enabled payments and credit lines on UPI.",
+       "who": "Payment system operators and participants, including banks. Several outsourcing duties fall on the operators, so check clause by clause which apply to the bank.",
+       "oprisk_impact": "Touches third-party risk, transaction processing and incident reporting. Operators must tell RBI immediately about a security breach or leak of customer data, and remain liable for their service providers.",
+       "credit_impact": "Limited. Credit lines used through UPI are covered in the miscellaneous directions, so digital lending teams should review that part.",
+       "actions": [
+        "Replace repealed circular numbers in policies, RCSAs, SOPs and vendor contracts",
+        "Test that delayed-reversal compensation is credited without the customer asking",
+        "Refresh the outsourcing register and its half-yearly review",
+        "Rehearse the RBI breach-notification step with payment partners",
+        "Add a KRI for failed transactions past their reversal deadline"
+       ],
+       "ai_help": [
+        "Match old circular clauses to the new directions and list what really changed",
+        "Monitor failed transactions in real time and predict which will miss the reversal deadline"
+       ],
+       "takeaway": "Mostly consolidation, but it took effect the same day: fix your control library references first, then test the compensation control.",
+       "sources": [
+        {
+         "name": "TaxGuru: Operational Governance text",
+         "url": "https://taxguru.in/rbi/reserve-bank-india-payment-systems-operational-governance-directions-2026-2.html"
+        },
+        {
+         "name": "TaxGuru: Customer Protection text",
+         "url": "https://taxguru.in/rbi/rbi-digital-payments-customer-protection-directions-2026.html"
+        },
+        {
+         "name": "ANI via Asianet",
+         "url": "https://newsable.asianetnews.com/business/rbi-issues-consolidated-payment-systems-directions-2026-for-digital-india-articleshow-rcsdnbe"
+        }
+       ]
+      }
+     ],
+     "briefs": [
+      {
+       "title": "RBI's final model risk guidance asks for a model inventory, independent validation and AI kill switches",
+       "date": "3 Dec 2026",
+       "region": "RBI",
+       "summary": "Banks and other regulated entities are expected to run a Board-approved model risk policy, with added safeguards for generative and agentic AI. One legal tracker gives 1 April 2027 as the effective date, while another report says there is no fixed deadline, so confirm in RBI's text.",
+       "so_what": "Covers credit scorecards and AI tools alike, so ORM's own AI agents belong in the inventory.",
+       "sources": [
+        {
+         "name": "Medianama",
+         "url": "https://www.medianama.com/2026/12/223-rbi-final-risk-management-guidelines-agentic-ai/"
+        },
+        {
+         "name": "Corp Law Updates",
+         "url": "https://www.corplawupdates.in/updates/rbi-model-risk-management-guidance-2026-final"
+        },
+        {
+         "name": "AF.net",
+         "url": "https://af.net/realtime/rbi-issues-2026-model-risk-management-guidance-for-banks-and-ai-systems/"
+        }
+       ]
+      },
+      {
+       "title": "RBI follows with guidance on responsible AI adoption in finance",
+       "date": "10 Dec 2026",
+       "region": "RBI",
+       "summary": "The guidance builds on the FREE-AI committee's 2025 report and came a week after the model risk document.",
+       "so_what": "Read the two together when setting approval gates for AI projects.",
+       "sources": [
+        {
+         "name": "Risk Management Association of India",
+         "url": "https://rmaindia.org/rbi-raai-guidance-2026-what-has-changed-since-the-free-ai-committee-report/"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "in-credit",
+     "group": "india-reg",
+     "title": "Credit risk",
+     "deep": [
+      {
+       "title": "RBI's draft wilful defaulter rules double the threshold to ₹50 lakh and simplify the process; comments close today",
+       "date": "2 Dec 2026; comments close 28 Dec",
+       "region": "RBI",
+       "status": "Draft",
+       "effective": "Proposed for defaults on or after 1 April 2027",
+       "summary": "The draft lifts the wilful default threshold from ₹25 lakh and replaces the two-committee process with one independent authority. The large defaulter threshold stays at ₹1 crore.",
+       "what_changed": "A single Competent Authority, separate from loan sanctioning, would decide cases. The borrower must get a show cause notice, at least 21 days to reply and a reasoned order.",
+       "who": "Commercial banks, excluding small finance, local area, payments and regional rural banks. Credit restrictions on defaulters would reach all RBI-regulated lenders.",
+       "oprisk_impact": "Fewer hand-offs, but one authority concentrates decision risk. Weak notices, missed timelines or poor records become legal and process failures.",
+       "credit_impact": "RBI says cases under ₹50 lakh are about 30% by number but only around 0.6% of the money, so recovery effort shifts to larger accounts.",
+       "actions": [
+        "Count current cases between ₹25 lakh and ₹50 lakh and decide how they would be handled",
+        "Identify who could act as Competent Authority without a sanctioning conflict",
+        "Draft notice and order templates with a tracked 21-day response window",
+        "Plan for two regimes, as older defaults largely stay under the existing rules"
+       ],
+       "ai_help": [
+        "Assemble evidence packs on fund diversion from statements and filings, for a human to decide",
+        "Check every case file for notice, reply window and reasoned order before closure"
+       ],
+       "takeaway": "Still a draft: prepare the process design now, but do not change live thresholds yet.",
+       "sources": [
+        {
+         "name": "SCC Online",
+         "url": "https://www.scconline.com/blog/post/2026/12/10/rbi-draft-wilful-defaulters-large-defaulters-directions-2026/"
+        },
+        {
+         "name": "AK & Partners",
+         "url": "https://www.akandpartners.in/post/banking-finance-digest-december-08-2026"
+        }
+       ]
+      },
+      {
+       "title": "Three months to go: expected credit loss provisioning starts on 1 April 2027",
+       "date": "Issued 27 Apr 2026; deadline ahead",
+       "region": "RBI",
+       "status": "Final",
+       "effective": "1 April 2027",
+       "summary": "Indian banks move from providing for losses after they occur to estimating them in advance, in three stages. This is an upcoming deadline rather than a new rule, listed because the start date is close.",
+       "what_changed": "Provisions will depend on how far credit risk has risen since the loan was made, using forward-looking data. The 90-day test for non-performing assets stays, and income recognition moves to an effective interest rate method.",
+       "who": "Scheduled commercial banks, excluding regional rural, small finance and payments banks.",
+       "oprisk_impact": "Heavy dependence on models, data lineage and system changes: a wrong stage or input now flows straight into reported profit.",
+       "credit_impact": "Earlier and usually higher provisions on weakening loans. State Bank of India has put its own transition hit at ₹19,500 crore after tax, according to a report citing Business Standard.",
+       "actions": [
+        "Run the new and old methods in parallel and explain the differences",
+        "Validate default, loss and exposure models independently and enter them in the model inventory",
+        "Add controls over stage changes and manual overrides",
+        "Bring ECL data feeds and vendors into the RCSA before go-live"
+       ],
+       "ai_help": [
+        "Early-warning models that flag rising credit risk before 30 or 90 days past due",
+        "Automated data quality checks on model inputs, with exceptions routed to owners"
+       ],
+       "takeaway": "ECL is a credit rule with an operational risk core: models, data and overrides.",
+       "sources": [
+        {
+         "name": "HDFC Bank Form 20-F",
+         "url": "https://www.sec.gov/Archives/edgar/data/0001144967/000119312526322004/d88195d20f.htm"
+        },
+        {
+         "name": "ICICI Bank Form 20-F",
+         "url": "https://www.sec.gov/Archives/edgar/data/0001103838/000095010326010820/dp249803_20f.htm"
+        },
+        {
+         "name": "Uncia",
+         "url": "https://uncia.ai/rbi-expected-credit-loss-model/"
+        }
+       ]
+      }
+     ],
+     "briefs": []
+    },
+    {
+     "id": "uae-oprisk",
+     "group": "cbuae",
+     "title": "Operational risk",
+     "deep": [
+      {
+       "title": "The UAE's operational risk rulebook: Board accountability, outside penetration tests and fast incident reporting",
+       "date": "In force since 14 Sep 2026",
+       "region": "CBUAE",
+       "status": "In force",
+       "effective": "14 September 2026",
+       "summary": "Regulation C 1/2026 is CBUAE's main operational risk rule and replaces its 2018 predecessor. It is not new this week; it opens this section because it is the baseline for everything that follows.",
+       "what_changed": "Boards carry ultimate responsibility for operational risk and resilience. Firms must identify critical operations, test continuity at least yearly for them, use independent penetration testers for critical functions, and run a Board-approved third-party risk strategy.",
+       "who": "All CBUAE-licensed institutions that are legal entities, not just banks. The coverage we read does not say whether overseas subsidiaries are covered directly.",
+       "oprisk_impact": "Gulf News reports notice to CBUAE within 4 hours for events hitting critical operations, a short report within 24 hours, and 72 hours for other high-severity incidents. A separate legal briefing could not find the 4-hour deadline in the published text, so verify it with CBUAE's rulebook.",
+       "credit_impact": "Indirect: outages in lending, collateral or payment systems count as disruptions to critical operations.",
+       "actions": [
+        "For Indian banks with a UAE parent: ask group risk which standards will be applied to subsidiaries",
+        "Compare incident severity levels and escalation times with CERT-In's and RBI's",
+        "Line up the critical operations list, tolerances and test calendar with the parent's",
+        "Check that third-party risk policy has Board approval and covers outsourced ICT"
+       ],
+       "ai_help": [
+        "Classify incidents as they are logged and start the right regulator clock for each country",
+        "Map one control library to both RBI and CBUAE requirements and show the gaps"
+       ],
+       "takeaway": "A side-by-side of RBI and CBUAE operational risk requirements would be a useful piece of work for any UAE-owned Indian bank.",
+       "sources": [
+        {
+         "name": "Gulf News",
+         "url": "https://gulfnews.com/business/banking/uae-overhauls-bank-risk-rules-4-hour-reporting-cyber-tests-and-tougher-penalties-1.500675080"
+        },
+        {
+         "name": "Gulf Cyber-Safe briefing",
+         "url": "https://cyber-safe.ae/en/cbuae-operational-risk-regulation-2026/"
+        },
+        {
+         "name": "CBUAE Rulebook",
+         "url": "https://rulebook.centralbank.ae/en/rulebook/operational-risk-management-regulation"
+        }
+       ]
+      }
+     ],
+     "briefs": [
+      {
+       "title": "CBUAE's pay rules defer 40% to 60% of bonuses for senior risk takers",
+       "date": "In force since 14 Apr 2026",
+       "region": "CBUAE",
+       "summary": "UAE banks and insurers must identify material risk takers and hold back at least 40% of variable pay for three years, or 60% over five years for the most senior.",
+       "so_what": "Read alongside RBI's new bar on profit-linked pay for control functions: both regulators now treat incentives as a risk control.",
+       "sources": [
+        {
+         "name": "Al Tamimi & Company",
+         "url": "https://www.tamimi.com/news/uae-central-bank-overhauls-pay-rules-what-banks-and-insurers-must-do-now/"
+        },
+        {
+         "name": "Pinsent Masons",
+         "url": "https://www.pinsentmasons.com/out-law/news/banks-insurers-face-renumeration-shake-up-new-cbuae-regulations"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "uae-credit",
+     "group": "cbuae",
+     "title": "Credit risk",
+     "deep": [
+      {
+       "title": "UAE banks lose the last of their transitional relief on large exposures on 31 December",
+       "date": "Reported 23 Dec 2026",
+       "region": "CBUAE",
+       "status": "Deadline",
+       "effective": "31 December 2026",
+       "summary": "Older oversized exposures that were being phased in will count in full from Thursday. The remaining 25% relief drops to zero.",
+       "what_changed": "Exposure to one borrower or connected group is capped at 25% of Tier 1 capital, or 15% between two global systemically important banks. Anything at 10% or more counts as large and must be reported, along with the 20 biggest exposures.",
+       "who": "All banks operating in the UAE, including foreign branches, at both individual and group level.",
+       "oprisk_impact": "Limit monitoring, connected-party mapping and regulatory reporting must be right on day one; a wrong grouping can hide a breach.",
+       "credit_impact": "A breach has to be notified to CBUAE at once, and Tier 1 capital is normally reduced by the excess. Only banks still using the relief are affected.",
+       "actions": [
+        "For Indian banks with a UAE parent: confirm how local exposures feed the group's connected-counterparty totals",
+        "Reconcile borrower group mapping between the subsidiary and the parent",
+        "Set early-warning triggers below the 25% cap, for example at 20%",
+        "Keep RBI's own large exposure limits running separately"
+       ],
+       "ai_help": [
+        "Find hidden links between borrowers through ownership, guarantor and payment data",
+        "Forecast exposure against limits before a new sanction is approved"
+       ],
+       "takeaway": "Group-level limits mean a loan booked in India can matter in Dubai: check that the data joins up.",
+       "sources": [
+        {
+         "name": "Emirates 24|7",
+         "url": "https://www.emirates247.com/business/uae-banks-lose-transitional-relief-on-large-exposures-from-december-31-central-bank-rules-show/9104"
+        }
+       ]
+      }
+     ],
+     "briefs": []
     }
    ]
   },
