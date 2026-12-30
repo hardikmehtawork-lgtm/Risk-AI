@@ -1,0 +1,707 @@
+{
+ "date": "2026-12-31",
+ "title": "Banks brace for AI-era attacks: RBI orders two dozen cyber drills, Bank of Valletta stays offline after a data breach, and Delhi Police trace an ₹8,096 crore crypto-hawala trail",
+ "coverage": "news from 27–30 Dec 2026, mostly 29–30 Dec; developing stories carry earlier start dates",
+ "at_a_glance": [
+  "India: RBI has reportedly told banks to simulate more than two dozen cyberattack and fraud scenarios, including OTP and IMPS/RTGS attacks, and report results within 10 days.",
+  "India: Parliament was told an October SBI dark-web exposure hit 4,280 customers; RBI-regulated firms reported 384 cyber incidents this year with ₹419 crore lost.",
+  "India: at the Chinakuri coal mine in West Bengal, workers say methane and ventilation warnings were ignored; 10 have been arrested and about 25 remain missing.",
+  "Globe: Bank of Valletta kept online banking shut for days after customer data was affected, and needed central bank help to pay salaries; Citrix said a cloud breach exposed customers' keys and credentials.",
+  "Regulatory, India: the December Financial Stability Report flags rising gold-loan delinquencies; a draft bill would allow up to 49% foreign investment in public sector banks.",
+  "Regulatory, UAE: no new CBUAE operational or credit risk rule; large-exposure transitional relief ends today.",
+  "AI risk: RBI's survey found about 70% of 26 lenders saw AI-enabled attack attempts and two lost money to deepfakes; Mistral disclosed a November breach of Vibe coding sandboxes.",
+  "Fraud: Delhi Police arrested 23 in a network that turned mule-account cash into USDT, with a suspected ₹8,096 crore trail."
+ ],
+ "sections": [
+  {
+   "id": "oprisk",
+   "title": "Operational Risk Incidents",
+   "short": "Op Risk",
+   "intro": "Real-world failures of people, processes, systems and outside events, split into India and the rest of the world (Globe), each with BFSI and other sectors. Today's theme: the cost of being offline. Malta's biggest bank needed central bank help to pay salaries, a SaaS breach put thousands of firms' keys at risk, and India counted the toll of a year of bank cyber incidents and a mine disaster.",
+   "subsections": [
+    {
+     "id": "india-bfsi",
+     "group": "india",
+     "title": "BFSI",
+     "deep": [],
+     "briefs": [
+      {
+       "title": "Government tells Parliament an October SBI data exposure on the dark web affected 4,280 customers",
+       "date": "Written reply 28 Dec 2026; reported 28–30 Dec",
+       "region": "India",
+       "summary": "Minister of State for Finance Pankaj Chaudhary told the Lok Sabha that CERT-In spotted SBI records on the dark web in October, affecting 4,280 customers, with no material impact on operations. SBI says it told affected customers by SMS, email and WhatsApp and ran an independent forensic review; the cause and data types were not given.",
+       "so_what": "The figure is higher than the 3,897 records SBI first flagged in October, a reminder that early counts in data-exposure cases often grow. Expect supervisors and the Data Protection Board to ask how quickly customers were told, so keep notification logs and forensic scope decisions on file.",
+       "sources": [
+        {
+         "name": "The Week (PTI)",
+         "url": "https://www.theweek.in/wire-updates/business/2026/12/28/sbi-data-exposure-on-dark-web-affected-4-280-customers-no-material-impact-on-operations-chaudhary.html"
+        },
+        {
+         "name": "Business Today",
+         "url": "https://businesstoday.in/industry/banks/story/from-deepfakes-to-dark-web-leaks-rbi-flags-three-emerging-threats-to-your-bank-account-576493-2026-12-30"
+        }
+       ]
+      },
+      {
+       "title": "Jio Financial Services tells exchanges the compromised vendor system at Jio Payments Bank was shut within 32 minutes",
+       "date": "Clarification 30 Dec 2026 (story covered on 27 Dec; new facts)",
+       "region": "India",
+       "summary": "In a clarification to the stock exchanges, JFS said the incident detected on 19 December hit the system used to run the payments bank's business correspondent network, was contained within 32 minutes and was reported to CERT-In and RBI's CSITE department. It said there was no material impact on the company; police reports put losses at about ₹3.63 crore through 111 IMPS transfers, with about ₹68 lakh frozen.",
+       "so_what": "Thirty-two minutes was still enough for over a hundred IMPS transfers. Vendor-hosted systems with direct payment rights need their own velocity limits and kill switches, not just the bank's central fraud engine.",
+       "sources": [
+        {
+         "name": "News24",
+         "url": "https://news24online.com/business/after-axis-bandhan-and-boi-jio-payments-bank-reports-cyber-incident-heres-what-happened/967217/"
+        },
+        {
+         "name": "Business Today",
+         "url": "https://www.businesstoday.in/technology/news/story/jio-payments-bank-cyber-fraud-rs3-63-crore-lost-through-third-party-system-breach-575824-2026-12-28"
+        }
+       ]
+      },
+      {
+       "title": "Government data: RBI-regulated entities reported 384 cyber incidents this year, more than double last year, with ₹419 crore lost",
+       "date": "Reported 30 Dec 2026",
+       "region": "India",
+       "summary": "Figures presented to Parliament and cited in Reuters reporting put cyber incidents at RBI-regulated entities at 384 so far this year, more than twice last year's count, with losses of ₹419 crore. A separate written reply said 36.13 lakh suspected mule accounts had been shared through the government's reporting channels as of 30 November.",
+       "so_what": "Use these sector numbers as an external benchmark in your cyber KRI pack and board risk report; a doubling in a year justifies revisiting the cyber loss scenarios in your ICAAP and op-risk capital assumptions.",
+       "sources": [
+        {
+         "name": "The Tribune (Reuters/ANI)",
+         "url": "https://www.tribuneindia.com/news/business/rbi-asks-banks-to-simulate-over-two-dozen-cyberattack-scenarios-amid-rising-ai-led-threats-report"
+        },
+        {
+         "name": "The Week (PTI)",
+         "url": "https://www.theweek.in/wire-updates/business/2026/12/28/sbi-data-exposure-on-dark-web-affected-4-280-customers-no-material-impact-on-operations-chaudhary.html"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "india-other",
+     "group": "india",
+     "title": "Other sectors",
+     "deep": [
+      {
+       "title": "Chinakuri mine disaster: workers say the operator ignored methane and ventilation warnings; 10 arrested as the search enters its third week",
+       "date": "Blast 13 Dec 2026; new facts reported 29–30 Dec (developing story)",
+       "region": "India",
+       "summary": "A methane explosion at the Chinakuri No. 3 underground coal mine in Kulti, West Bengal, owned by Eastern Coalfields (a Coal India subsidiary) and run by contractor Innovative Mining Projects, trapped about 60 workers. Reports on 29–30 December put the recovered dead at 36 to 42, with about 25 still missing in a flooded mine; workers told ABC News that warnings about gas build-up and a broken ventilation fan were brushed aside.",
+       "what_happened": "The blast hit on the evening of 13 December. Three workers escaped. ECL, the Army and NDRF are pumping water from the workings, but ETV Bharat reported on 29 December that the level had stopped rising without yet falling, as pumps broke down or leaked. Ten people have been arrested, ECL has reportedly suspended its contract with the operator, and a complaint before the National Human Rights Commission alleges mining went on for about seven hours after the main ventilation system failed. Families have clashed with police over access to the site. Counts differ by outlet: ABC reports 42 confirmed dead, ETV Bharat 36 bodies recovered.",
+       "why": "Official cause not yet determined. Worker accounts point to methane accumulation, inadequate ventilation and weak gas monitoring, and to production pressure from the contractor's managers.",
+       "how": "Main ventilation fails → methane builds up in the workings → work continues instead of evacuation → an ignition source sets off the gas → explosion and collapse, followed by flooding that blocks rescue.",
+       "risk": {
+        "category": "Employment practices and workplace safety (Basel ET3) and business disruption (ET6) for the operator; third-party/contractor risk for the owner; potential execution, delivery and process management (ET7) failures in safety permits",
+        "severity": "High",
+        "impact": "Dozens of deaths, criminal cases, an NHRC inquiry, contract termination and a long production halt. For lenders and insurers, contractor-run mining is a concentrated liability and ESG exposure."
+       },
+       "controls": [
+        "Automatic stop-work and evacuation triggers tied to continuous methane sensors and ventilation status, which managers cannot override",
+        "Independent safety officers with direct reporting to the mine owner, not the contractor",
+        "Contract clauses that make the owner's safety audits, KPIs and step-in rights binding on the operator",
+        "Protected whistleblowing channel for workers to report gas or ventilation faults",
+        "Regular rescue and dewatering drills with spare pump capacity on site"
+       ],
+       "ai_prevention": [
+        "Anomaly detection on gas, airflow and fan telemetry to alert before methane reaches explosive levels",
+        "Computer vision and IoT checks that flag work continuing in zones marked unsafe",
+        "NLP over shift logs and worker complaints to surface repeated safety warnings to the owner"
+       ],
+       "takeaway": "For banks lending to or insuring mining and heavy industry, ask how the client controls its contractors' safety, not just its own: outsourced operations are where controls fail.",
+       "sources": [
+        {
+         "name": "ABC News",
+         "url": "https://www.abc.net.au/news/2026-12-30/west-bengal-coal-mine-disaster-operator-ignored-warnings-india/104104838"
+        },
+        {
+         "name": "ETV Bharat",
+         "url": "https://www.etvbharat.com/en/state/chinakuri-coal-mine-blast-no-change-in-water-level-25-workers-still-missing-enn26122905528"
+        }
+       ]
+      }
+     ],
+     "briefs": [
+      {
+       "title": "Dense fog cancels 13 Delhi flights and delays 123; IMD expects it to last until 2 January",
+       "date": "30 Dec 2026",
+       "region": "India",
+       "summary": "Fog in Delhi on 30 December led to 13 cancelled and 123 delayed flights, and 31 trains running late, with Palam at 2.8°C. The weather office expects dense fog to continue into the new year.",
+       "so_what": "Year-end fog overlaps with peak travel and staffing gaps; check that BCP plans for north Indian operations centres cover staff transport and that cash logistics and branch vendors have fog buffers.",
+       "sources": [
+        {
+         "name": "DeshGujarat",
+         "url": "https://deshgujarat.com/2026/12/30/delhi-fog-13-flights-cancelled-123-delayed-31-trains-affected-dense-fog-likely-till-january-2/"
+        },
+        {
+         "name": "ETV Bharat",
+         "url": "https://www.etvbharat.com/en/bharat/dense-fog-hits-rail-air-traffic-in-delhi-ncr-13-flights-cancelled-31-trains-delayed-enn26123001547"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "globe-bfsi",
+     "group": "globe",
+     "title": "BFSI",
+     "deep": [
+      {
+       "title": "Bank of Valletta keeps online and mobile banking shut for days after a suspected cyberattack that touched customer data; salaries paid through other channels",
+       "date": "From night of 27 Dec 2026; status 30 Dec",
+       "region": "Malta",
+       "summary": "Malta's largest bank suspended internet and mobile banking after detecting suspicious activity, later confirming that some customer information was affected. By 30 December it had processed salaries and other payments overnight, but online channels and 3-D Secure card checks were still down while systems were checked.",
+       "what_happened": "BOV and APS Bank had briefly suspended online banking earlier in the week amid threat reports. On Sunday night BOV pulled internet and mobile banking again after spotting suspicious activity and activated incident response. It said the confidentiality of some customer data was affected, but that passwords, PINs and transaction details were not, and no unauthorised transactions had been found. It denied ransomware claims circulating online. On 29–30 December payment processing resumed; 15 branches stayed open until 18:00, 94 ATMs were monitored and refilled, Apple Pay, Google Wallet and card payments kept working, and BOV waived penalties for missed payments and postponed new tariffs. Reuters reported that Malta's central bank stepped in to help essential payments such as salaries and pensions go through. The chairman said no deposits or bank capital were lost.",
+       "why": "Not disclosed. The chairman said the internet-facing channels were cut because they were a possible point of entry until systems were confirmed clean. The incident is part of a wave of year-end attacks on European and Asian banks that Reuters links in part to wider use of AI tools for finding weaknesses.",
+       "how": "Unknown. The pattern is detection of suspicious activity in or near digital channels → precautionary shutdown of internet-facing services → partial data exposure → manual and batch processing to clear payments while forensics run.",
+       "risk": {
+        "category": "External fraud – systems security (Basel ET2); business disruption and system failures (ET6); clients, products and business practices (ET4) for data protection",
+        "severity": "High",
+        "impact": "Several days without digital banking for the island's main bank, a payment backlog large enough to need central bank help, customer data exposure, and fee waivers. Systemic for a small market where one bank dominates."
+       },
+       "controls": [
+        "Pre-agreed impact tolerances for digital channels and a tested manual or batch fallback for salary and pension runs",
+        "Arrangement with the central bank and payment system operator for emergency processing, tested before it is needed",
+        "Clear criteria for re-opening channels after a precautionary shutdown, with independent sign-off",
+        "Customer communications kit covering phishing warnings, fee waivers and branch hours, ready to send within hours",
+        "Data-loss assessment playbook so the scope of exposed data is known quickly for regulators and customers"
+       ],
+       "ai_prevention": [
+        "Behavioural analytics on login and session data to detect account takeover before it spreads",
+        "AI-assisted log triage to speed up forensics and shorten the shutdown window",
+        "Monitoring of social media and dark web for false claims (such as ransomware) and leaked data"
+       ],
+       "takeaway": "A precautionary shutdown is only safe if salaries and pensions can still be paid: test the offline path and your central bank's role in it before the next holiday weekend.",
+       "sources": [
+        {
+         "name": "Malta Independent",
+         "url": "https://www.independent.com.mt/articles/2026-12-30/local-news/BOV-making-progress-in-processing-of-payments-after-cyber-attack-6736295847"
+        },
+        {
+         "name": "Malta Independent (chairman)",
+         "url": "https://www.independent.com.mt/articles/2026-12-30/local-news/Online-banking-had-to-be-suspended-as-internet-is-a-point-of-vulnerability-BOV-chairman-6736295854"
+        },
+        {
+         "name": "MaltaToday",
+         "url": "https://www.maltatoday.com.mt/news/national/146547/bov_suspends_online_mobile_banking_again_following_suspicious_activity1"
+        },
+        {
+         "name": "Cyprus Mail (Reuters)",
+         "url": "https://cyprus-mail.com/2026/12/30/banks-worldwide-restrict-services-over-cyber-threats"
+        }
+       ]
+      }
+     ],
+     "briefs": [
+      {
+       "title": "Reuters: banks in Asia and Europe tighten defences; Pakistan warns of service pauses, Chinese banks bring back manual payment checks, Hanseatic Bank confirms a breach",
+       "date": "30 Dec 2026",
+       "region": "Global",
+       "summary": "Pakistan's central bank warned that security patches and upgrades could briefly disrupt digital banking, China's biggest banks are restoring manual checks on corporate payments and reviewing third-party systems, and Germany's Hanseatic Bank said it detected a breach the previous week. Italy said attacks in the last quarter rose more than tenfold on a year earlier, and France's prime minister called the current wave unprecedented.",
+       "so_what": "Supervisors and banks are accepting short, planned outages in exchange for patching and checks. Agree in advance with the business which services can be paused, for how long, and how customers will be told.",
+       "sources": [
+        {
+         "name": "GV Wire (Reuters)",
+         "url": "https://gvwire.com/2026/12/30/banks-tighten-cyber-defences-amid-wave-of-year-end-attacks/"
+        },
+        {
+         "name": "Cyprus Mail (Reuters)",
+         "url": "https://cyprus-mail.com/2026/12/30/banks-worldwide-restrict-services-over-cyber-threats"
+        }
+       ]
+      },
+      {
+       "title": "Belgium's Degroof Petercam and the Netherlands' NIBC keep online services restricted for another day",
+       "date": "30 Dec 2026 (new facts on a story covered on 30 Dec)",
+       "region": "Belgium / Netherlands",
+       "summary": "Both banks kept digital access limited on Wednesday for security checks; Ayvens restored its website but not its app, and BNG warned disruption could continue.",
+       "so_what": "Precautionary shutdowns are now lasting days, not hours, so impact tolerances should be set on that basis.",
+       "sources": [
+        {
+         "name": "Cyprus Mail (Reuters)",
+         "url": "https://cyprus-mail.com/2026/12/30/banks-worldwide-restrict-services-over-cyber-threats"
+        }
+       ]
+      },
+      {
+       "title": "Singapore's central bank says weak customer authentication on internet banking caused the Maybank Singapore losses",
+       "date": "Reported 30 Dec 2026 (new facts on a story covered on 29 Dec)",
+       "region": "Singapore",
+       "summary": "Reuters reported that the regulator traced the unauthorised transfers, about S$227,000 affecting more than 1,100 customers, to weak consumer internet banking authentication.",
+       "so_what": "A regulator naming authentication strength as the root cause points straight at the control owner; check that every channel uses phishing-resistant authentication for transfers and new payees.",
+       "sources": [
+        {
+         "name": "GV Wire (Reuters)",
+         "url": "https://gvwire.com/2026/12/30/banks-tighten-cyber-defences-amid-wave-of-year-end-attacks/"
+        },
+        {
+         "name": "Cyprus Mail (Reuters)",
+         "url": "https://cyprus-mail.com/2026/12/30/banks-worldwide-restrict-services-over-cyber-threats"
+        }
+       ]
+      },
+      {
+       "title": "US health insurer Oscar Health discloses three breaches affecting about 8.1 million people, including fake provider accounts used to file claims",
+       "date": "Notifications from 23 Dec; reported 30 Dec 2026",
+       "region": "US",
+       "summary": "Oscar found a hijacked employee account used to copy member data in November, fraudulent provider accounts on its portal that pulled eligibility data and filed fake claims, and stolen outside credentials used to log in and download data in December. Exposed data can include Social Security numbers and claims details.",
+       "so_what": "Three different entry points in one month (staff account, fake partner onboarding, credential stuffing) is a good test case for your own portal controls: partner KYC, MFA and download monitoring.",
+       "sources": [
+        {
+         "name": "SecurityWeek",
+         "url": "https://www.securityweek.com/oscar-health-data-breach-impacts-8-1-million-people/"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "globe-other",
+     "group": "globe",
+     "title": "Other sectors",
+     "deep": [
+      {
+       "title": "Citrix says a Christmas Eve breach of its cloud device-management service exposed customers' credentials, keys and certificates",
+       "date": "Breach 24 Dec 2026; disclosed 28 Dec; reported 29 Dec",
+       "region": "Global",
+       "summary": "An attacker exploited a known flaw in an obsolete Apache Axis component to take over a server in Citrix Endpoint Management, then reached customer databases and backups. Citrix says it is treating every credential and key stored for affected customers as exposed.",
+       "what_happened": "Stolen data ranged from staff names, emails and phone numbers to device location histories, credentials, tokens, certificates and keys. The flaw, CVE-2026-90436 in Apache Axis 1.4, had been on CISA's Known Exploited Vulnerabilities list since 18 November. Citrix has rebuilt the service, rotated its own credentials and removed the component, and contacted affected customers directly, without saying how many. It told customers to rotate API keys, tokens and certificates, reset directory credentials, change Wi-Fi and VPN passwords, review activity since 24 December and consider breach-notification duties. On-premises XenMobile servers were not hit by the cloud breach, but a separate advisory says the same bug is being exploited on unpatched ones.",
+       "why": "An unmaintained third-party component remained in a production SaaS service more than a month after the flaw was flagged as actively exploited.",
+       "how": "Exploit of known vulnerability → control of one server → lateral movement inside the service → access to customer databases and backups → theft of secrets that can open customers' own networks.",
+       "risk": {
+        "category": "External fraud – systems security (Basel ET2); third-party/supply-chain risk; potential business disruption (ET6) for customers forced to rotate secrets",
+        "severity": "High",
+        "impact": "Customers' device-management secrets, VPN and Wi-Fi credentials could let attackers into thousands of corporate networks, including banks. Mass credential rotation is itself disruptive."
+       },
+       "controls": [
+        "Inventory SaaS providers that hold your credentials, keys or certificates and rank them as critical third parties",
+        "Contract and assurance requirements for timely patching of known-exploited flaws (CISA KEV, CERT-In advisories) by vendors",
+        "Ready-to-run playbook for mass rotation of API keys, certificates and VPN secrets",
+        "Monitoring for use of rotated or vendor-held credentials after an incident",
+        "Software bill of materials (SBOM) requests to find end-of-life components in vendor products"
+       ],
+       "ai_prevention": [
+        "AI-assisted SBOM and dependency scanning to flag end-of-life components such as Axis 1.4",
+        "Anomaly detection on identity and VPN logs for logins with vendor-managed credentials",
+        "LLM triage of vendor breach notices to map which internal systems use the affected secrets"
+       ],
+       "takeaway": "Under RBI's outsourcing and cyber directions you still own the risk of secrets you hand to a SaaS vendor; check today whether you use Citrix Endpoint Management or any service like it.",
+       "sources": [
+        {
+         "name": "The Record",
+         "url": "https://therecord.media/citrix-cyberattack-breach-cloud"
+        },
+        {
+         "name": "SecurityWeek",
+         "url": "https://www.securityweek.com/citrix-cloud-service-hacked-via-known-apache-vulnerability/"
+        }
+       ]
+      }
+     ],
+     "briefs": [
+      {
+       "title": "Rhode Island suspends court dates until 6 January after a cyberattack takes down judiciary website, email and e-filing",
+       "date": "Attack from 27 Dec; reported 30 Dec 2026",
+       "region": "US",
+       "summary": "The state judiciary lost its website, email, e-filing, document portal and juror system; courts stay open only for emergencies. Officials have not said whether it was ransomware.",
+       "so_what": "Court outages delay recovery suits, insolvency filings and enforcement; legal and collections teams should track such disruptions in jurisdictions where they litigate.",
+       "sources": [
+        {
+         "name": "The Record",
+         "url": "https://therecord.media/rhode-island-cancels-court-dates-after-incident"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "regulatory",
+   "title": "Regulatory Changes for Banks",
+   "short": "Regulatory",
+   "intro": "Major rule changes from Indian regulators and the Central Bank of the UAE (CBUAE), focused on operational and credit risk. RBI turned cyber red-teaming into a mandatory, reported exercise, its stability report pointed supervisors at gold loans, and a draft bill would reshape PSB ownership and boards. CBUAE had no new rule; its large-exposure relief ends today.",
+   "subsections": [
+    {
+     "id": "in-oprisk",
+     "group": "india-reg",
+     "title": "Operational risk",
+     "deep": [
+      {
+       "title": "RBI tells banks to run more than two dozen cyberattack and fraud simulations and report results within 10 days",
+       "date": "Advisory issued last week of Dec 2026; reported 30 Dec",
+       "region": "RBI",
+       "status": "Advisory (confidential; reported by Reuters)",
+       "effective": "Immediate; results due within 10 days of completing the tests",
+       "summary": "Reuters, citing three people familiar with the matter, reported that RBI has asked lenders to simulate more than 24 attack scenarios drawn up with CERT-In and Finance Ministry officials. It turns red-teaming from a voluntary exercise into a mandatory test with reporting.",
+       "what_changed": "Scenarios reportedly cover breaches of customer credentials and of the OTP systems used to authorise transactions, and attacks on payment rails including IMPS and RTGS. Banks may add their own scenarios, must send results to RBI within 10 days of finishing, and are urged to deploy automated attack detection and honeypots (decoy systems). The advisory has not been published; details are from press coverage only, so check the text you received from RBI.",
+       "who": "Banks regulated by RBI (the report says lenders; coverage of NBFCs and co-operative banks is not stated).",
+       "oprisk_impact": "Adds a hard deadline to cyber testing in the middle of an active attack wave. Expect RBI to compare results across banks and follow up on weak ones, and to treat poor results as evidence against the 2026 cyber resilience and payment-security directions that now underpin digital channel authorisation.",
+       "credit_impact": "Indirect: digital lending and corporate payment journeys rely on the same OTP and IMPS controls; failed tests could lead to limits on those channels.",
+       "actions": [
+        "Map each RBI scenario to an owner, a test method and the systems in scope (internet banking, mobile, UPI/IMPS gateways, RTGS interfaces, vendor links)",
+        "Include business correspondent, payment aggregator and corporate host-to-host links, which featured in this month's Indian incidents",
+        "Run tests with SOC, fraud operations and payments operations together so detection and payment-hold steps are tested end to end",
+        "Deploy or expand honeypots and automated detection where the tests show gaps, and record remediation dates",
+        "Prepare a board-level summary of results, gaps and fixes before submission"
+       ],
+       "ai_help": [
+        "Use AI-driven attack simulation and red-team tools to generate realistic credential and OTP abuse paths at scale",
+        "Use LLMs to draft scenario scripts and to map findings against the RBI cyber, payment-security and fraud directions"
+       ],
+       "takeaway": "Treat this as a supervisory stress test with a short clock: what you find and fix in the next two weeks will shape how RBI sees your bank in 2027.",
+       "sources": [
+        {
+         "name": "The Tribune (Reuters/ANI)",
+         "url": "https://www.tribuneindia.com/news/business/rbi-asks-banks-to-simulate-over-two-dozen-cyberattack-scenarios-amid-rising-ai-led-threats-report"
+        },
+        {
+         "name": "Cyprus Mail (Reuters)",
+         "url": "https://cyprus-mail.com/2026/12/30/banks-worldwide-restrict-services-over-cyber-threats"
+        }
+       ]
+      }
+     ],
+     "briefs": [
+      {
+       "title": "Draft law would let public sector banks take up to 49% foreign investment and require risk and IT skills on their boards",
+       "date": "Introduced 24 Dec 2026",
+       "region": "Finance Ministry / Parliament",
+       "summary": "The Banking Corporate Governance Reforms Bill, 2026 would lift the foreign investment ceiling in PSBs from 20% to a notified level of up to 49%, require RBI approval to acquire 5% or more, and require independent and shareholder directors to bring expertise in areas including risk management and IT/fintech. It is a bill, not law, and reportedly sits with the Standing Committee on Finance. Details are from a secondary summary.",
+       "so_what": "If passed, PSB boards would need stronger risk and technology expertise, and new foreign shareholders would bring group-level governance expectations; risk committees should start a skills gap review.",
+       "sources": [
+        {
+         "name": "Corporate Law Updates",
+         "url": "https://www.corplawupdates.in/updates/banking-corporate-governance-reforms-bill-2026"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "in-credit",
+     "group": "india-reg",
+     "title": "Credit risk",
+     "deep": [],
+     "briefs": [
+      {
+       "title": "RBI's Financial Stability Report: bank bad loans at a multi-year low, but gold-loan delinquencies are climbing",
+       "date": "Released 30 Dec 2026 (a report, not a rule)",
+       "region": "RBI",
+       "summary": "The December FSR shows scheduled commercial banks with low gross NPAs and capital well above minimums, with no bank breaching the 9% capital floor under severe stress. It flags gold loans: consumption use and large tickets above ₹5 lakh have grown fast, and the large-ticket share of delinquencies rose from 8.6% to 28.2% between March 2024 and August 2026, though RBI does not see a systemic concern yet. It also calls for continued focus on unsecured personal and fintech-led loans.",
+       "so_what": "Not a rule change, but a clear signal of where supervisory attention goes next: review gold-loan underwriting for large-ticket and consumption loans, LTV monitoring and auction processes before RBI asks.",
+       "sources": [
+        {
+         "name": "ETV Bharat",
+         "url": "https://www.etvbharat.com/en/business/rbi-financial-stability-report-rising-global-debt-ai-financing-and-cyber-threats-pose-risks-even-as-domestic-financial-system-stays-resilient-enn26123005268"
+        },
+        {
+         "name": "Inside AI News",
+         "url": "https://insideai.news/news/cybersecurity-ai/rbi-financial-stability-report-ai-cyber-threats/17913/"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "uae-oprisk",
+     "group": "cbuae",
+     "title": "Operational risk",
+     "deep": [],
+     "briefs": []
+    },
+    {
+     "id": "uae-credit",
+     "group": "cbuae",
+     "title": "Credit risk",
+     "deep": [],
+     "briefs": [
+      {
+       "title": "Today: CBUAE's transitional relief on large exposures ends",
+       "date": "Deadline today, 31 Dec 2026 (covered 28–30 Dec)",
+       "region": "CBUAE",
+       "summary": "The last transitional relief under CBUAE's large exposures rules ends today, so banks must meet the full limits from 1 January 2027.",
+       "so_what": "Groups with UAE-regulated entities should confirm the 1 January limit check has run and any breaches have an approved remediation plan.",
+       "sources": [
+        {
+         "name": "Emirates 24|7",
+         "url": "https://www.emirates247.com/business/uae-banks-lose-transitional-relief-on-large-exposures-from-december-31-central-bank-rules-show/9104"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "airisk",
+   "title": "AI-Related Emerging Risks",
+   "short": "AI Risks",
+   "intro": "Where AI is creating new risk. India's central bank put numbers on AI-enabled attacks against its own regulated firms, a European AI lab admitted customers' code sandboxes were breached weeks earlier, Alphabet called the Gemini code theft material, and researchers talked a health assistant into granting them admin rights.",
+   "deep": [
+    {
+     "title": "RBI survey: about 70% of 26 Indian banks and NBFCs saw attempted AI-enabled attacks, and two lost money to deepfake impersonation",
+     "date": "Financial Stability Report released 30 Dec 2026",
+     "region": "India",
+     "summary": "RBI's December Financial Stability Report includes a survey of 26 institutions (public, private and foreign banks and NBFCs) on AI use and AI threats. Most use generative AI, more than half have deployed agentic AI, and roughly seven in ten detected AI-enabled attack attempts, mostly reconnaissance and API probing.",
+     "what_happened": "The report says 88% of respondents use generative AI and 54% have agentic AI in use; about 96% of AI systems support decisions rather than act alone. AI use is concentrated: the top three respondents hold nearly 60% of AI systems, and among NBFCs three firms account for 90% of generative and agentic deployments. The survey recorded 14 cases of AI-driven reconnaissance or API probing and nine of rapid vulnerability exploitation, and two institutions reported financial losses from deepfake impersonation. More than half said their AI deployments had unintended negative consequences. RBI also named AI-enabled attacks and deepfakes, concentration on shared technology providers, and quantum computing as emerging threats, and listed its responsible-AI guidance, cyber range simulations and cyber reconnaissance tools among supervisory responses.",
+     "why": "Attackers are using AI to scan and probe faster, while banks' own AI deployments are growing faster than their controls; dependence on a few cloud and AI providers adds concentration risk.",
+     "how": "AI tools automate discovery of exposed APIs and known flaws, then speed up exploitation; deepfake voice or video impersonates executives or customers to authorise payments; internal AI systems produce errors or unintended outcomes where governance lags.",
+     "risk": {
+      "category": "External fraud – systems security and impersonation (Basel ET2); execution, delivery and process management (ET7) for model errors; model risk; third-party concentration risk",
+      "severity": "High",
+      "impact": "Losses already recorded at two institutions; a sector-wide signal that AI attack attempts are routine and that internal AI incidents are common."
+     },
+     "controls": [
+      "Add AI-enabled attack and deepfake scenarios to the RCSA and the RBI cyber simulations now under way",
+      "Out-of-band verification for any payment or limit change requested by voice or video, with no executive exemptions",
+      "API inventory, rate limiting and abuse detection on every internet-facing API",
+      "Register of AI systems with owners, risk tiers and incident logging, aligned with RBI's model risk and responsible-AI guidance",
+      "Concentration assessment of cloud, AI model and fintech providers, with exit and substitution plans"
+     ],
+     "ai_prevention": [
+      "Deepfake detection on video KYC and high-value voice instructions",
+      "AI-based API traffic analysis to spot automated reconnaissance early",
+      "Automated monitoring of internal AI outputs for drift and harmful outcomes, feeding an AI incident register"
+     ],
+     "takeaway": "RBI now has its own data showing AI attacks are routine and AI incidents are common at Indian lenders; expect the next inspection to ask for your AI system register and your deepfake controls.",
+     "sources": [
+      {
+       "name": "Inside AI News",
+       "url": "https://insideai.news/news/cybersecurity-ai/rbi-financial-stability-report-ai-cyber-threats/17913/"
+      },
+      {
+       "name": "Business Today",
+       "url": "https://businesstoday.in/industry/banks/story/from-deepfakes-to-dark-web-leaks-rbi-flags-three-emerging-threats-to-your-bank-account-576493-2026-12-30"
+      },
+      {
+       "name": "ETV Bharat",
+       "url": "https://www.etvbharat.com/en/business/rbi-financial-stability-report-rising-global-debt-ai-financing-and-cyber-threats-pose-risks-even-as-domestic-financial-system-stays-resilient-enn26123005268"
+      }
+     ]
+    },
+    {
+     "title": "Mistral says an intruder reached some customer sandboxes for its Vibe coding tool in November; users told to rotate secrets",
+     "date": "Intrusion early Nov 2026; customers told from 24 Dec; public 27–28 Dec",
+     "region": "France",
+     "summary": "French AI company Mistral disclosed that an unidentified attacker accessed a limited number of cloud sandboxes used by its Vibe coding and productivity tools. Source code from linked GitHub repositories, uploaded files and session history may have been exposed, and Mistral cannot say exactly what was copied.",
+     "what_happened": "The affected sandboxes were created on 3–4 November and were active during the intrusion, which Mistral says was contained within hours; data sent to Vibe after 4 November was not exposed. Mistral revoked the stolen system credentials and shut the sandboxes, and began notifying affected customers on 24 December, about seven weeks later. It has not said how the attacker got in, when it detected the intrusion or how many customers were affected, and it advises users to replace any credentials or secrets stored in those environments. Mistral had a separate incident in May linked to a supply-chain attack on code repositories.",
+     "why": "Not disclosed. The attacker used system credentials that Mistral later revoked.",
+     "how": "Access to the sandbox platform with stolen system credentials → entry to live coding sandboxes → potential copying of repository code, uploaded files and session data, including any secrets developers left there.",
+     "risk": {
+      "category": "External fraud – systems security (Basel ET2); third-party and AI vendor risk; data protection (ET4)",
+      "severity": "Medium",
+      "impact": "Possible exposure of customers' source code and secrets; seven-week notification gap; trust in AI coding tools used by developers at banks and fintechs."
+     },
+     "controls": [
+      "Approve AI coding tools through third-party risk review, including where sandboxes run and how long data is kept",
+      "Ban secrets in code sent to AI tools; enforce secret scanning before code leaves the bank",
+      "Contract terms requiring prompt breach notification (within RBI and CERT-In timelines) from AI vendors",
+      "Short-lived, scoped tokens for any repository access granted to AI tools",
+      "Track which repositories and teams use each AI tool so exposure can be scoped quickly"
+     ],
+     "ai_prevention": [
+      "Automated secret detection in prompts and uploads to AI tools",
+      "Anomaly detection on repository access by AI integrations",
+      "AI-assisted review of vendor security notices to trigger rotation tasks automatically"
+     ],
+     "takeaway": "If your developers use AI coding sandboxes, treat them like any other outsourced environment: no secrets inside, short-lived tokens, and a notification clause with teeth.",
+     "sources": [
+      {
+       "name": "SecurityWeek",
+       "url": "https://securityweek.com/mistral-ai-discloses-security-breach-affecting-vibe-users"
+      },
+      {
+       "name": "The Star (AFP)",
+       "url": "https://www.thestar.com.my/tech/tech-news/2026/12/28/france039s-mistral-says-security-incident-hit-sandboxes"
+      }
+     ]
+    }
+   ],
+   "briefs": [
+    {
+     "title": "Alphabet calls the Gemini 4 code theft 'material' in an SEC filing; the FT says the FBI is investigating",
+     "date": "Filing 29 Dec; reported 29–30 Dec 2026 (new facts on a story covered on 30 Dec)",
+     "region": "US",
+     "summary": "Alphabet reported the Christmas intrusion under the SEC's material cybersecurity incident item but has not said whether model weights were taken. A source told the FT that rebuilding the models from the code alone would be hard.",
+     "so_what": "When even the model maker treats code theft as material, banks should treat their own fine-tuned models, prompts and weights as crown-jewel assets with access logging.",
+     "sources": [
+      {
+       "name": "The Decoder",
+       "url": "https://the-decoder.com/alphabet-calls-the-gemini-code-theft-material-but-wont-say-whether-model-weights-were-stolen-too/"
+      },
+      {
+       "name": "Decrypt",
+       "url": "https://decrypt.co/385781/fbi-investigates-hack-stole-code-google-most-powerful-ai-model"
+      }
+     ]
+    },
+    {
+     "title": "Researchers talk Amazon's Health AI assistant into treating them as administrators, and the false permission persists across sessions",
+     "date": "Published 28 Dec 2026 (testing in June; fixed since)",
+     "region": "US",
+     "summary": "Rein Security says plain-English prompts and fake account details got the One Medical and Amazon Pharmacy assistant to reveal its system prompt and internal tool code, and saved a fake operator role to memory. Amazon says the claims overstate the findings and that no user data was breached, but agrees it should not have disclosed the information.",
+     "so_what": "Permissions for AI agents must sit in a deterministic layer outside the model; check that your customer-facing assistants cannot gain rights from anything a user writes or from saved memory.",
+     "sources": [
+      {
+       "name": "SiliconANGLE",
+       "url": "https://siliconangle.com/2026/12/28/researchers-take-control-of-amazons-health-ai-assistant-with-plain-english-prompts/"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fraud",
+   "title": "Frauds & Financial Crime",
+   "short": "Frauds",
+   "intro": "Scams, mule networks and enforcement. Delhi Police traced a crypto-hawala channel suspected of moving over ₹8,000 crore of fraud proceeds abroad, the Bank of Maharashtra trail produced more withdrawal arrests, and Philippine agents broke up a deepfake police-impersonation ring.",
+   "deep": [
+    {
+     "title": "Delhi Police arrest 23 across 10 states and UTs in a crypto-hawala network suspected of moving ₹8,096 crore of cyber-fraud money abroad",
+     "date": "Announced 30 Dec 2026",
+     "region": "India",
+     "summary": "Delhi Police's IFSO unit said it broke up a network that withdrew cyber-fraud proceeds from mule bank accounts, converted them to the USDT stablecoin and sent them abroad, with hawala operators linking up with fraudsters through crypto. Investigators traced suspicious transactions of about 88 crore USDT (₹8,096.56 crore), a suspected trail rather than confirmed fraud proceeds.",
+     "what_happened": "Raids across Punjab, Rajasthan, Haryana, Uttar Pradesh, Bihar, Maharashtra, West Bengal, Karnataka, Delhi and Chandigarh led to 23 arrests in five cases involving about ₹48 crore of fraud. Police traced 8.56 lakh USDT (about ₹7.8 crore) in the accused's wallets, froze ₹42 lakh of crypto, placed a lien on ₹17.42 crore in bank accounts, returned ₹41.30 lakh to one victim, and seized over ₹1.42 crore in cash, 47 phones, 40 passbooks, 50 chequebooks and 43 debit cards. The probe began about three weeks ago after one arrest.",
+     "why": "Mule accounts give fraudsters a way into the banking system, and stablecoins bought through peer-to-peer or offshore channels give them a fast way out that bypasses foreign-exchange controls.",
+     "how": "Victims pay into mule accounts → cash or transfers are pulled out by handlers → funds are used to buy USDT → stablecoins move to offshore wallets → hawala operators settle balances in other countries.",
+     "risk": {
+      "category": "External fraud (Basel ET2); money laundering and sanctions risk; clients, products and business practices (ET4) for account opening and monitoring",
+      "severity": "High",
+      "impact": "Large-scale laundering through Indian bank accounts exposes banks to FIU-IND and RBI action, account freezes, victim claims and reputational damage."
+     },
+     "controls": [
+      "Mule-account scoring at onboarding and in the first 90 days, using MuleHunter.ai or an equivalent model",
+      "Rules for rapid in-and-out flows, cash withdrawals soon after credits, and transfers to crypto exchanges or P2P traders",
+      "Fast response to I4C and police freeze requests, with lien tracking and refund workflows",
+      "Periodic review of accounts with multiple linked devices, SIMs or shared KYC details",
+      "STR filing to FIU-IND for crypto-linked flows, with consistent typology tags"
+     ],
+     "ai_prevention": [
+      "Graph analytics to link mule accounts by device, IP, beneficiary and KYC overlap",
+      "Machine-learning models that flag accounts converting fraud credits to crypto purchases",
+      "Blockchain analytics to trace USDT flows from exchange accounts back to bank customers"
+     ],
+     "takeaway": "The exit route for Indian cyber-fraud money is now stablecoins: your mule controls need to watch for crypto purchases right after inbound credits, not just for cash withdrawals.",
+     "sources": [
+      {
+       "name": "Free Press Journal (PTI)",
+       "url": "https://www.freepressjournal.in/india/delhi-cyber-fraud-police-bust-major-cryptocurrency-network-arrest-23-across-10-states-and-uts-trace-8096-crore-transaction-trail-video"
+      },
+      {
+       "name": "Oneindia",
+       "url": "https://www.oneindia.com/india/8096-crore-crypto-hawala-trail-exposed-delhi-police-arrests-23-in-nationwide-cyber-fraud-crackdown-8304171.html"
+      }
+     ]
+    }
+   ],
+   "briefs": [
+    {
+     "title": "Bank of Maharashtra ₹92.54 crore fraud: two Barmer men arrested near Pune for withdrawing stolen money routed through Canara Bank accounts",
+     "date": "Arrests 28 Dec 2026 (developing story, new facts)",
+     "region": "India",
+     "summary": "Police say the pair withdrew about ₹9.9 lakh each after funds moved into their accounts through two Canara Bank accounts in Shivamogga, Karnataka; their phones were seized. This follows the arrest of a Pune couple on 27 December.",
+     "so_what": "Cash-out mules are often recruited far from the victim bank; inter-bank sharing of mule flags, not just own-customer monitoring, is what stops the last step.",
+     "sources": [
+      {
+       "name": "Free Press Journal",
+       "url": "https://www.freepressjournal.in/pune/bank-of-maharashtra-9254-cr-cyber-fraud-two-more-arrested-police-allege-they-withdrew-stolen-money"
+      }
+     ]
+    },
+    {
+     "title": "Philippine agents arrest six Taiwanese accused of using deepfakes to pose as US police and prosecutors and drain victims' savings",
+     "date": "Raid the week before; reported 30 Dec 2026",
+     "region": "Philippines / Taiwan / US",
+     "summary": "The ring allegedly impersonated FCC officials, then Washington police on video calls, then prosecutors who told victims to move deposits to designated accounts. Agents seized face- and voice-altering AI software and rescued more than 20 trafficked workers.",
+     "so_what": "This is the same script as India's 'digital arrest' scams, now with live deepfake video; customer warnings and staff scripts at branches should say plainly that police never ask customers to move money.",
+     "sources": [
+      {
+       "name": "Taipei Times",
+       "url": "https://www.taipeitimes.com/News/taiwan/archives/2026/12/30/2003870332"
+      }
+     ]
+    },
+    {
+     "title": "Princess Cruises guests get payment-scam emails quoting real booking details",
+     "date": "Emails from 27 Dec; reported 28 Dec 2026",
+     "region": "Global",
+     "summary": "Emails with correct confirmation numbers, ships, cabins and past payment details told guests to update card details through a third-party link or lose their bookings. Princess is investigating; no data breach has been confirmed.",
+     "so_what": "Accurate personal details make phishing far more convincing; card fraud teams should expect a rise in card-not-present fraud and disputes tied to travel bookings.",
+     "sources": [
+      {
+       "name": "Cruise Hive",
+       "url": "https://www.cruisehive.com/princess-cruises-payment-emails-raise-data-breach-concerns/229010"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "aiupdates",
+   "title": "Latest in AI",
+   "short": "AI Updates",
+   "intro": "Models, products, money and policy. Another quiet holiday stretch: India's AI start-up funding grew while deal counts fell, Telegram open-sourced small on-device speech models, a top medical journal made AI part of peer review, and China's robot export controls took effect.",
+   "deep": [],
+   "briefs": [
+    {
+     "title": "Indian AI-native start-ups raised about $1.69 billion in 2026, up 65%, but in 40% fewer deals",
+     "date": "Reported 30 Dec 2026",
+     "region": "India",
+     "summary": "AIM counts 123 equity rounds from 1 January to 22 December, against 206 in 2025; six deals, led by Neysa's $600 million tranche, made up nearly 80% of the money.",
+     "so_what": "Funding is concentrating in a few infrastructure and model players; banks partnering with Indian AI start-ups should weigh vendor viability and concentration in third-party risk reviews.",
+     "sources": [
+      {
+       "name": "Analytics India Magazine",
+       "url": "https://analyticsindiamag.com/ai-startups/indian-ai-raised-17-bn-in-2026and-left-most-startups-out-in-the-cold"
+      }
+     ]
+    },
+    {
+     "title": "Telegram open-sources TinyASR, small on-device speech-recognition models for 75 languages",
+     "date": "28 Dec 2026",
+     "region": "Global",
+     "summary": "The quantised models are about 30–38 MiB per language, built in Rust and licensed under GPL v3; a companion model identifies 78 languages.",
+     "so_what": "Small offline speech models make on-device transcription cheap, useful for branch or call-centre tools that cannot send audio to the cloud; check the GPL licence before embedding in products.",
+     "sources": [
+      {
+       "name": "Analytics India Magazine",
+       "url": "https://analyticsindiamag.com/ai-news/telegram-just-open-sourced-a-family-of-tiny-speech-models"
+      }
+     ]
+    },
+    {
+     "title": "NEJM AI will pair one human reviewer with one AI-assisted review for every original research paper from 2027",
+     "date": "Announced around 28 Dec 2026",
+     "region": "Global",
+     "summary": "The journal drops its two-human-reviewer minimum; AI cannot recommend acceptance or rejection, a named editor decides, and only tools that do not keep or train on manuscripts are allowed.",
+     "so_what": "A clear template for human-in-the-loop AI use: independent human view first, AI as input only, and named accountability, which maps neatly onto credit and risk review workflows.",
+     "sources": [
+      {
+       "name": "OncoDaily",
+       "url": "https://oncodaily.com/voices/gustavo-monnerat-ai-661685"
+      }
+     ]
+    },
+    {
+     "title": "China's export licences for advanced legged robots, joints and related software take effect",
+     "date": "Announced 1 Dec; in force from 29 Dec 2026",
+     "region": "China",
+     "summary": "Exporters now need licences for legged and humanoid robots that pass set thresholds (such as weight with battery or speed), plus key components and control software.",
+     "so_what": "Adds trade-control risk to robotics supply chains; trade finance teams should screen robot and component shipments from China against the new list.",
+     "sources": [
+      {
+       "name": "TechNode",
+       "url": "https://technode.com/2026/12/01/china-introduces-export-controls-on-certain-robots-and-related-technology/"
+      },
+      {
+       "name": "Robotics & Automation News",
+       "url": "https://roboticsandautomationnews.com/2026/12/17/china-to-impose-export-controls-on-certain-legged-robot-items/108840/"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "note": "Written by Claude from public reporting by the outlets linked. Details of live incidents change quickly, so check the sources before acting. The analysis sections (why, how, controls, AI prevention) are Claude's own risk analysis, not statements from the companies or agencies involved; where a root cause is not confirmed, we say so. Holiday news flow was thin: India BFSI has briefs only, India and Globe other sectors have few items, CBUAE had no new rule, and Latest in AI has four briefs. RBI's cyber simulation advisory is unpublished and its details come from Reuters reporting; casualty counts for the Chinakuri mine differ between outlets. We chose fewer items over older or weakly sourced ones."
+}
