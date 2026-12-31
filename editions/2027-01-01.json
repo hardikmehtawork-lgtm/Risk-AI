@@ -1,0 +1,702 @@
+{
+ "date": "2027-01-01",
+ "title": "Year-end stress test: ICICI's New Year's Eve outage and DCB Bank's incident close a month of Indian bank cyber scares, Italy's CSE shuts online banking for 85 hours, and RBI's recovery-agent and mis-selling rules take effect",
+ "coverage": "news from 24–31 Dec 2026, mostly 30–31 Dec; developing stories and rules taking effect today carry earlier dates",
+ "at_a_glance": [
+  "India: ICICI Bank's iMobile app and net banking failed for hours on 31 December; some screens showed a DDoS warning, but the bank says it was an internal issue, not a breach.",
+  "India: DCB Bank disclosed a cyber security incident on 31 December with no reported customer impact, after at least eight other banks flagged incidents or attempts in December.",
+  "India: Zoho says attackers tricked two US-based staff and copied customer contract, invoice and contact records, a ready-made kit for fake invoice scams.",
+  "Globe: Italy's shared bank IT provider CSE is keeping online banking offline from 31 December to 4 January after a Christmas attack.",
+  "Globe: Red Hat took Ansible Galaxy offline after a zero-day exposed tokens and keys; audit automation content pulled since 7 December.",
+  "India regulation: from today, RBI's loan-recovery conduct rules (certified agents, recorded calls, 8 am–7 pm contact, device-lock limits) and anti-mis-selling rules apply, and the fraud-compensation pilot starts.",
+  "UAE regulation: no new CBUAE rule for banks in the last few days.",
+  "Fraud: Ahmedabad police arrested seven over a ₹5.9 crore digital arrest of a 90-year-old, with money routed through 40-plus mule accounts into USDT."
+ ],
+ "sections": [
+  {
+   "id": "oprisk",
+   "title": "Operational Risk Incidents",
+   "short": "Op Risk",
+   "intro": "Real-world failures of people, processes, systems and outside events, split into India and the rest of the world (Globe), each with BFSI and other sectors. Today's theme: the year ends with digital channels under strain. ICICI's outage showed how an availability failure looks like an attack, DCB joined the list of December disclosures, and Italy's banks went dark because of one shared provider.",
+   "subsections": [
+    {
+     "id": "india-bfsi",
+     "group": "india",
+     "title": "BFSI",
+     "deep": [
+      {
+       "title": "ICICI Bank's app and net banking fail for hours on New Year's Eve; screens show a DDoS warning, but the bank blames an internal technical issue",
+       "date": "31 Dec 2026",
+       "region": "India",
+       "summary": "Customers of India's second-largest private lender could not log in, check balances or transfer money on iMobile and net banking for several hours on 31 December. Some error screens read \"DDoS Attack Detected from Requestor\", but ICICI said on X the problem was internal and not linked to any cyber breach.",
+       "what_happened": "Downdetector complaints climbed from about a dozen at 11:20 am to nearly 1,000 by 12:30 pm IST, mostly about the iMobile app, logins and online banking. Users saw a temporary-issue message with code FS-5001 asking them to switch networks; some were told to use UPI instead, and card bill payments through third-party apps were slow to post. ICICI gave no restoration time in early coverage. It came on a day of year-end salary, EMI and card-payment traffic, and in a month when at least eight Indian banks disclosed cyber incidents or attempts.",
+       "why": "Not confirmed. ICICI calls it an internal technical issue. The DDoS text on some screens may come from a web application firewall or rate-limiting rule tripping on legitimate traffic, or from real hostile traffic; neither ICICI, RBI nor CERT-In has confirmed an attack.",
+       "how": "Most likely chain (unconfirmed): a fault or over-aggressive protective rule in the authentication or API gateway layer causes logins to be rejected or throttled; app clients retry, which adds load; the shared front end for app and net banking degrades together, while UPI, on a separate path, keeps working.",
+       "risk": {
+        "category": "Basel: Business disruption and system failures (if internal), or External fraud / cyber (if an attack is later confirmed). Taxonomy: technology availability, change and capacity risk, customer harm",
+        "severity": "High",
+        "impact": "Several hours of lost digital access for a very large customer base at a peak payment day; complaints, possible late-payment charges for customers and reputational damage in an already nervous month. Reportable to RBI as a significant outage under IT and outage-reporting norms."
+       },
+       "controls": [
+        "Set impact tolerances for digital channels (maximum tolerable outage) and test against them, as RBI's resilience guidance expects",
+        "Tune WAF/DDoS and rate-limit rules with load testing at peak-day volumes; require change approval for any rule change near month-end or holidays",
+        "Separate failure domains so app, net banking and UPI login paths do not share a single gateway bottleneck",
+        "Give clear, accurate error messages; a false 'DDoS detected' message can trigger panic and phishing",
+        "Pre-approved customer communication and status page within 30 minutes; waive late fees automatically for affected payments",
+        "KRIs: login success rate, gateway error rate, retry storms, and time to first public statement"
+       ],
+       "ai_prevention": [
+        "AIOps anomaly detection on login success and latency to catch a degrading gateway before customers notice",
+        "ML-based traffic classification that tells real volumetric attacks from legitimate peak load, reducing false blocks",
+        "LLM assistants that read change logs and alerts together to suggest the probable cause and rollback during an incident"
+       ],
+       "takeaway": "An outage that looks like an attack is still a resilience failure: test your protective controls at peak load and make sure error messages tell customers the truth.",
+       "sources": [
+        {
+         "name": "DNA India",
+         "url": "https://www.dnaindia.com/business/report-cyber-attack-on-icici-bank-app-digital-services-down-is-your-money-safe-check-details-3226229"
+        },
+        {
+         "name": "The Tech Portal",
+         "url": "https://thetechportal.com/2026/12/31/icici-bank-locks-out-customers-as-outage-adds-to-december-cyber-scares-at-major-indian-banks/"
+        }
+       ]
+      },
+      {
+       "title": "DCB Bank detects a cyber security incident and says customer accounts and services are working normally",
+       "date": "31 Dec 2026",
+       "region": "India",
+       "summary": "DCB Bank said on 31 December it had detected a cyber security incident, acted on it and is investigating. It says there is no financial impact on customer accounts and banking services continue as usual, making it the latest of a string of Indian lenders to disclose an incident this month.",
+       "what_happened": "The private sector lender reported that it found a cybersecurity issue on Thursday, took steps to contain it and that accounts and services are running normally. It has not said which systems were involved, whether data was accessed or how the incident was detected. A tally published the same day by The Pioneer counts eight banks that disclosed incidents or attempts in December before DCB, including Bank of Maharashtra, Kotak Mahindra Bank, Bank of India, CSB Bank, Karur Vysya Bank, Saraswat Bank, Punjab & Sind Bank and Axis Bank.",
+       "why": "Not disclosed. The pattern this month has been credential abuse on internet-facing channels, suspicious IP traffic and compromised vendor or business-correspondent systems, but nothing links DCB to any of these yet.",
+       "how": "Not disclosed. In comparable December cases, attackers used stolen customer or staff credentials or automated traffic against internet and mobile banking, and banks responded by blocking IPs and pausing fund transfers or beneficiary additions.",
+       "risk": {
+        "category": "Basel: External fraud (systems security) / Business disruption and system failures. Taxonomy: cyber, information security",
+        "severity": "Medium",
+        "impact": "No financial or customer impact reported so far; disclosure under SEBI LODR and reporting to RBI and CERT-In (within 6 hours) are required. Risk of later revisions if data access is found."
+       },
+       "controls": [
+        "Threat hunting across internet banking, API gateways and vendor connections using the indicators shared by RBI and CERT-In this month",
+        "Step-up authentication and cooling periods for new beneficiaries and high-value transfers while the investigation runs",
+        "Privileged access review and forced credential rotation for admin and vendor accounts",
+        "Pre-agreed disclosure templates so exchange filings, RBI and CERT-In reports stay consistent",
+        "Board risk committee update with scope, containment and residual risk"
+       ],
+       "ai_prevention": [
+        "Behavioural analytics on staff and customer sessions to flag unusual logins and transfers in real time",
+        "Automated correlation of sector threat-intel feeds with own logs to spot the same campaign early"
+       ],
+       "takeaway": "With nine or more Indian lenders now disclosing in one month, assume you are targeted: rehearse the six-hour CERT-In report and the exchange filing together.",
+       "sources": [
+        {
+         "name": "NewsBytes",
+         "url": "https://www.newsbytesapp.com/news/business/dcb-bank-detects-cybersecurity-issue-accounts-and-services-remain-normal/tldr"
+        },
+        {
+         "name": "ANI",
+         "url": "https://www.aninews.in/news/business/dcb-bank-detects-cyber-security-incident-says-no-financial-impact-on-customer-accounts20261231202923/"
+        }
+       ]
+      }
+     ],
+     "briefs": [
+      {
+       "title": "Tally: eight banks disclosed cyber incidents or attempts in December before DCB, and Bank of India filed three times",
+       "date": "31 Dec 2026",
+       "region": "India",
+       "summary": "The Pioneer lists Bank of Maharashtra, Kotak, Bank of India (filings on 19, 21 and 24 Dec), CSB Bank, Karur Vysya, Saraswat, Punjab & Sind and Axis, with Jio Payments Bank's vendor incident counted separately.",
+       "so_what": "Useful for board reporting and peer benchmarking: most cases involved suspended fund transfers or beneficiary additions rather than confirmed large losses, Bank of Maharashtra excepted.",
+       "sources": [
+        {
+         "name": "The Pioneer",
+         "url": "https://dailypioneer.com/business/eight-banks-reported-cyber-incidents-or-attempts-in-december-as-rbi-flags-systemic-risk"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "india-other",
+     "group": "india",
+     "title": "Other sectors",
+     "deep": [
+      {
+       "title": "Zoho confirms attackers tricked two US-based staff and copied customer business records",
+       "date": "Disclosed 30–31 Dec 2026",
+       "region": "India (Indian company; staff in the US)",
+       "summary": "Chennai-headquartered Zoho says social engineering gave an attacker the work credentials of two customer-facing employees in the US, who were used to copy customer records. Zoho says app logins, data stored in its apps and card or bank numbers were not affected.",
+       "what_happened": "Exposed data may include customer names, job titles, emails, phone numbers, company addresses, details of subscriptions, contracts, invoices, payments and renewals, and records of sales and support interactions. Zoho says it cut off the attacker, secured the accounts, is notifying authorities where required and is contacting affected customers. It has not said when the breach happened, how many customers are affected or whether there was an extortion demand.",
+       "why": "People and process: two staff were persuaded to hand over credentials, and their accounts could reach and export bulk customer records without being stopped.",
+       "how": "Social engineering (likely phishing or a pretext call) → valid credentials for CRM-type systems → bulk access and export of customer and billing records → data available for targeted impersonation of Zoho to its customers.",
+       "risk": {
+        "category": "Basel: External fraud (systems security) via Clients, products and business practices data exposure. Taxonomy: third-party/SaaS vendor risk, data leakage",
+        "severity": "Medium",
+        "impact": "Many Indian banks, NBFCs and corporates use Zoho products. The stolen contract, invoice and contact data is ideal for convincing fake renewal or payment-change emails to finance teams."
+       },
+       "controls": [
+        "Treat Zoho as a critical SaaS vendor: request its incident report and confirm whether your entity is affected",
+        "Warn accounts payable and IT procurement about fake Zoho invoices, renewal notices and bank-detail changes; enforce call-back verification",
+        "Phishing-resistant MFA (FIDO keys) for staff with bulk access to customer data, at vendors and in-house",
+        "Data-loss prevention and export limits on CRM systems, with alerts on unusual bulk downloads",
+        "Add social-engineering scenarios to third-party risk assessments and contract clauses on breach notification timelines"
+       ],
+       "ai_prevention": [
+        "User-behaviour analytics that flag a support account suddenly exporting thousands of records",
+        "AI email security that detects vendor-impersonation and invoice fraud using known vendor writing and payment patterns",
+        "Voice and deepfake detection on help-desk calls used to reset credentials"
+       ],
+       "takeaway": "Your vendor's CRM is your phishing kit's source: when a SaaS supplier leaks billing data, harden payment-change verification the same day.",
+       "sources": [
+        {
+         "name": "SecurityWeek",
+         "url": "https://www.securityweek.com/zoho-customer-data-exfiltrated-in-social-engineering-attack/"
+        },
+        {
+         "name": "The Hacker News",
+         "url": "https://thehackernews.com/2026/12/zoho-confirms-hackers-stole-customer.html"
+        }
+       ]
+      }
+     ],
+     "briefs": []
+    },
+    {
+     "id": "globe-bfsi",
+     "group": "globe",
+     "title": "BFSI",
+     "deep": [
+      {
+       "title": "Italy's CSE takes online banking offline for about 85 hours over New Year after a Christmas attack on the shared bank IT provider",
+       "date": "Attack around 25 Dec 2026; shutdown 31 Dec–4 Jan 2027",
+       "region": "Italy",
+       "summary": "Consorzio Servizi Bancari (CSE), an IT provider serving more than 200 Italian financial institutions, confirmed it was attacked over Christmas and is suspending mobile and internet banking for its client banks from 6 pm on 31 December to 7 am on 4 January. CSE calls it security maintenance and its CEO says no data or money was stolen.",
+       "what_happened": "Apps and home banking at several Italian banks, including Banca Generali, stopped working around 25 December with customers told it was scheduled maintenance. On 29 December CSE's chief executive confirmed an attack. Client bank SANFELICE 1893 Banca Popolare says it suspended digital banking on 25 December after an attack on a shared supplier, restored it on 28 December, and will now be offline again for the New Year window, with ATMs and cards expected to keep working. It says checks so far show no harm to accounts or data. The attack type and number of affected users are not yet known.",
+       "why": "Not disclosed. A single shared provider means one compromise or precautionary rebuild affects hundreds of banks at once: classic concentration risk.",
+       "how": "Attack on the outsourced core/digital platform → client banks' digital channels go dark → partial restore → planned second outage over a low-traffic holiday window to finish remediation and hardening.",
+       "risk": {
+        "category": "Basel: Business disruption and system failures; External fraud (systems security). Taxonomy: third-party/outsourcing concentration risk, operational resilience",
+        "severity": "High",
+        "impact": "Millions of customers (Italian press cites about 5 million) without digital banking for two separate periods over the holidays; supervisory scrutiny under DORA of both CSE and its client banks."
+       },
+       "controls": [
+        "Map which critical services depend on a single shared provider and set impact tolerances for each",
+        "Contract for exit, substitutability and incident-notification terms with shared service providers (RBI outsourcing and IT outsourcing directions require this)",
+        "Keep a minimum viable alternate channel (branch, call centre, ATM, UPI-style rail) that does not depend on the same provider",
+        "Joint BCP tests with the provider, including a planned multi-day shutdown scenario",
+        "Clear customer messaging; calling an attack 'maintenance' erodes trust once the truth emerges"
+       ],
+       "ai_prevention": [
+        "AI-based third-party monitoring of provider attack surface and dark-web chatter to flag elevated risk early",
+        "Anomaly detection in the provider's environment shared with client banks through a joint SOC feed"
+       ],
+       "takeaway": "In India, the equivalent is a core-banking or digital-platform vendor serving dozens of co-operative or small banks: know your shared-provider exposure before an attack does it for you.",
+       "sources": [
+        {
+         "name": "Gizmo Times (citing Reuters, Il Sole 24 Ore)",
+         "url": "https://www.gizmotimes.com/news/italy-cse-banking-services-cyberattack-new-year-shutdown/61722"
+        },
+        {
+         "name": "Cybersecurity360",
+         "url": "https://www.cybersecurity360.it/nuove-minacce/attacco-a-cse-che-cosa-si-sa-del-blocco-su-milioni-di-conti-correnti/"
+        },
+        {
+         "name": "Quotidiano.net",
+         "url": "https://quotidiano.net/economia/attacco-hacker-al-consorzio-cse-bloccati-5-milioni-di-clienti-online-nibim10g"
+        }
+       ]
+      }
+     ],
+     "briefs": []
+    },
+    {
+     "id": "globe-other",
+     "group": "globe",
+     "title": "Other sectors",
+     "deep": [
+      {
+       "title": "Red Hat takes Ansible Galaxy offline after attackers exploit a zero-day and expose tokens, keys and admin credentials",
+       "date": "Breach 7 Dec; reported 26 Dec; Red Hat notice 29 Dec 2026",
+       "region": "Global",
+       "summary": "Attackers exploited a zero-day in the import worker of Ansible Galaxy, the public registry of automation content, uploaded six malicious collections and stole credentials. Red Hat has taken the registry offline, rotated credentials and invalidated all sessions.",
+       "what_happened": "Security firm Lava reported that within 16 minutes of the initial breach on 7 December, attackers uploaded collections with names like exfilprobe that targeted cloud and cluster credentials, the database and users' GitHub OAuth tokens. Logs exposed 31 Galaxy API tokens, 62 GitHub user tokens, the production database password, an AWS key pair, the GitHub OAuth client secret and other secrets. The database held about 38,000 user accounts and 20,000 linked GitHub accounts. Lava suspects AI tools given the speed. Scope is still under investigation.",
+       "why": "An unpatched (zero-day) flaw in how the registry processed uploaded content, plus secrets reachable from the import environment.",
+       "how": "Malicious upload → code runs in the import worker → harvests environment secrets and tokens → attackers gain admin and cloud access and can tamper with published content: a software supply-chain compromise.",
+       "risk": {
+        "category": "Basel: External fraud (systems security); Business disruption and system failures. Taxonomy: software supply chain, third-party/open-source risk",
+        "severity": "High",
+        "impact": "Banks that use Ansible for infrastructure automation may have pulled tampered collections into CI/CD pipelines since 7 December; potential path to production servers."
+       },
+       "controls": [
+        "Audit every Ansible collection downloaded since 7 December, including mirrors and internal repositories, and verify against signatures or trusted copies",
+        "Revoke the 'Ansible Galaxy' GitHub OAuth app and rotate any Galaxy publishing tokens",
+        "Use an internal, vetted artefact repository rather than pulling directly from public registries in production pipelines",
+        "Maintain a software bill of materials (SBOM) for automation code",
+        "Include open-source registries in third-party risk and patch-management KRIs"
+       ],
+       "ai_prevention": [
+        "AI code scanners that flag exfiltration behaviour in new or updated packages before they enter pipelines",
+        "Anomaly detection on CI/CD runners for unexpected outbound connections or secret access"
+       ],
+       "takeaway": "Infrastructure-as-code is part of your attack surface: inventory where automation content comes from and pin it to verified versions.",
+       "sources": [
+        {
+         "name": "BleepingComputer",
+         "url": "https://bleepingcomputer.com/news/security/red-hat-takes-ansible-galaxy-offline-following-security-breach"
+        },
+        {
+         "name": "SecurityWeek",
+         "url": "https://securityweek.com/red-hat-investigating-ansible-galaxy-hack"
+        }
+       ]
+      }
+     ],
+     "briefs": [
+      {
+       "title": "TUI Airways says an intruder used a booking supplier to reach passenger contact, passport and partial bank details",
+       "date": "Access 6–11 Dec; disclosed to customers around 30–31 Dec 2026",
+       "region": "UK",
+       "summary": "TUI told passengers that an unauthorised party accessed its flight reservation system through an external booking supplier between 6 and 11 December. It has not said how many people are affected.",
+       "so_what": "Passport numbers plus partial bank data and booking details fuel convincing refund and payment-change scams; another supplier-path breach for third-party risk files.",
+       "sources": [
+        {
+         "name": "Beinsure",
+         "url": "https://beinsure.com/news/tui-airways-data-breach-exposes-passenger-passport-and-banking-details/"
+        }
+       ]
+      },
+      {
+       "title": "Ecuador's Civil Registry halts ID card and passport issuance after a cyberattack; a hacker claims biometric data was taken",
+       "date": "Attack 26 Dec; status 31 Dec 2026",
+       "region": "Ecuador",
+       "summary": "Most services returned on 31 December but ID cards and passports remain suspended at home and in consulates. The registry denies data loss; an unverified claim says facial images and fingerprint records were taken via an old Pentaho server flaw.",
+       "so_what": "If national biometric data is leaked, face- and fingerprint-based KYC everywhere becomes weaker; patch internet-facing data tools with years-old flaws.",
+       "sources": [
+        {
+         "name": "Biometric Update",
+         "url": "https://www.biometricupdate.com/202612/ecuador-cyberattack-halts-national-id-and-passport-issuance-as-registry-denies-data-breach"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "regulatory",
+   "title": "Regulatory Changes for Banks",
+   "short": "Regulatory",
+   "intro": "Major rule changes from Indian regulators and the Central Bank of the UAE (CBUAE), focused on operational and credit risk. 1 January is an effective date: RBI's loan-recovery conduct rules and its anti-mis-selling rules now apply, and the digital fraud compensation pilot begins. Nothing new from CBUAE.",
+   "subsections": [
+    {
+     "id": "in-oprisk",
+     "group": "india-reg",
+     "title": "Operational risk",
+     "deep": [
+      {
+       "title": "RBI's new loan-recovery conduct rules for commercial banks take effect today",
+       "date": "Issued 6 Aug 2026; in force 1 Jan 2027",
+       "region": "RBI",
+       "status": "In force",
+       "effective": "1 January 2027",
+       "summary": "The Responsible Business Conduct Fourth Amendment Directions rewrite how commercial banks and their agents may recover loans. From today, banks need a recovery policy, vetted and certified agents, call recording and strict limits on contact hours and device locking.",
+       "what_changed": "Recovery agencies and agents are defined, and business correspondents doing recovery count as recovery agencies. Banks must adopt a board-approved recovery policy, vet agencies, use only agents certified through IIBF-linked training, publish the list of agencies, and tell borrowers before the first visit or any change of agency. Contact is limited to 8 am–7 pm unless the borrower agrees otherwise, calls must be recorded, and abuse, threats and social-media shaming are banned. Locking a bank-financed phone is allowed only after 30 days past due (fully only after 60 days), must keep incoming calls, SMS and SOS working and may not access personal data; wrongful or late unlocking costs ₹250 per hour, capped at the loan amount. Recovery communications must carry the grievance officer's details. Checked against the RBI notification.",
+       "who": "Commercial banks (not small finance, payments, regional rural or local area banks), their recovery agencies and agents, and bank staff deployed on recovery.",
+       "oprisk_impact": "Large conduct and outsourcing risk: agent misconduct is now a direct breach of directions with an audit trail (recorded calls). Expect complaints, ombudsman cases and supervisory checks on agency onboarding, certification and monitoring. Device-locking controls need tight technical governance.",
+       "credit_impact": "Collections strategies for retail and consumer-durable loans must change: fewer contact hours and slower device restrictions may lengthen cure periods and lift early-bucket roll rates; model and provision assumptions may need review.",
+       "actions": [
+        "Confirm the board-approved recovery policy and published agency list are live today",
+        "Check every active agent's certification and remove uncertified agents from allocation",
+        "Enforce contact-hour and call-recording rules in the dialler and agent apps, and sample recordings weekly",
+        "Review device-lock logic for the 30/60-day rules, data access and the ₹250-per-hour compensation trigger",
+        "Add recovery-conduct KRIs (complaints per 1,000 accounts, out-of-hours contacts, uncertified-agent use) to the RCSA"
+       ],
+       "ai_help": [
+        "Speech analytics on recorded recovery calls to flag threats, abuse or out-of-policy contacts",
+        "Rules engines and ML to prioritise accounts and channels within the new contact limits"
+       ],
+       "takeaway": "Collections is now a recorded, auditable conduct process; treat recovery agents as critical outsourced staff.",
+       "sources": [
+        {
+         "name": "RBI notification RBI/2026-27/223",
+         "url": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13665"
+        }
+       ]
+      },
+      {
+       "title": "RBI's rules against mis-selling, dark patterns and forced bundling apply from today",
+       "date": "Issued 15 Jun 2026; in force 1 Jan 2027",
+       "region": "RBI",
+       "status": "In force",
+       "effective": "1 January 2027",
+       "summary": "Amendments to the directions on advertising, marketing and sale of financial products take effect today for banks, NBFCs and other regulated entities. They demand explicit consent, suitability checks before sale and refunds plus compensation for proven mis-selling.",
+       "what_changed": "Regulated entities need a board policy on advertising, marketing and sale of own and third-party products. Banks must publish their DSA/DMA list and update it within 7 days of changes, and apply a code of conduct to sales staff and sub-agents. Consent must be explicit with 'No' as the default choice; promotional messages need consent and easy opt-out. Suitability and appropriateness checks are needed before sale; compulsory bundling is banned and loan proceeds cannot fund another product without explicit consent. Eleven dark patterns are prohibited. Customers get a 30-day post-sale check and can complain of mis-selling within 30 days of receiving signed terms, with full refund and compensation as remedies. Details are from a secondary summary of the RBI press release; check the RBI text.",
+       "who": "Commercial, small finance, payments, local area and regional rural banks, co-operative banks, all-India financial institutions, NBFCs and housing finance companies, plus their DSAs/DMAs and third-party product providers in branches.",
+       "oprisk_impact": "Conduct risk (Basel: Clients, products and business practices) becomes measurable: refunds and compensation will show up as loss events. Digital journeys must be checked for dark patterns and consent defaults.",
+       "credit_impact": "Insurance and other add-ons can no longer be bundled into loans by default; loan-to-value and affordability figures that included financed add-ons may change.",
+       "actions": [
+        "Review loan and account-opening journeys for the 11 banned dark patterns and pre-ticked consents",
+        "Embed suitability checks in sales tools for insurance, investment and credit add-ons",
+        "Publish and maintain the DSA/DMA list with a 7-day update control",
+        "Set up the 30-day post-sale feedback check and a refund/compensation workflow",
+        "Track mis-selling complaints and refunds as conduct KRIs and loss events"
+       ],
+       "ai_help": [
+        "AI review of app screens and scripts to spot dark patterns and consent defaults",
+        "NLP on complaints and call notes to detect mis-selling patterns by product, branch or agent"
+       ],
+       "takeaway": "Every forced add-on is now a potential refund plus compensation: fix the journeys, not just the policy.",
+       "sources": [
+        {
+         "name": "Corporate Law Updates",
+         "url": "https://www.corplawupdates.in/updates/rbi-tightens-rules-advertising-marketing-sale-financial-products-regulated-entities"
+        }
+       ]
+      }
+     ],
+     "briefs": [
+      {
+       "title": "In force today: RBI's one-year pilot compensating digital fraud victims (85% of net loss, up to ₹25,000)",
+       "date": "Starts 1 Jan 2027 (covered 30 Dec)",
+       "region": "RBI",
+       "summary": "The pilot paying eligible customers 85% of a small digital fraud loss, capped at ₹25,000, begins today.",
+       "so_what": "Claims will start arriving now: make sure branch, contact-centre and fraud teams know the eligibility rules and that payouts are tracked as loss events.",
+       "sources": [
+        {
+         "name": "Times Indian",
+         "url": "https://www.timesindian.com/business/rbi-digital-fraud-compensation-2027-who-gets-up-to-rs-25-000"
+        },
+        {
+         "name": "Adda247",
+         "url": "https://currentaffairs.adda247.com/rbi-new-rules-from-1-january-2027-key-banking-changes/"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "in-credit",
+     "group": "india-reg",
+     "title": "Credit risk",
+     "deep": [],
+     "briefs": []
+    },
+    {
+     "id": "uae-oprisk",
+     "group": "cbuae",
+     "title": "Operational risk",
+     "deep": [],
+     "briefs": []
+    },
+    {
+     "id": "uae-credit",
+     "group": "cbuae",
+     "title": "Credit risk",
+     "deep": [],
+     "briefs": []
+    }
+   ]
+  },
+  {
+   "id": "airisk",
+   "title": "AI-Related Emerging Risks",
+   "short": "AI Risks",
+   "intro": "Where AI is creating new risk. AI labs are now targets themselves, as Anthropic's account of failed attacks shows; AI calling agents are swamping Korean public offices; and an AI-enabled hacking tool is tied to a major hospital outage.",
+   "deep": [
+    {
+     "title": "Anthropic says it fought off attempted cyberattacks around the time Google lost Gemini 4 code, and makes security its top priority for 2027",
+     "date": "Reuters report 30 Dec; Amodei statement 30–31 Dec 2026",
+     "region": "Global",
+     "summary": "Anthropic was targeted in unsuccessful attacks in the same period that an attacker copied code from two Gemini 4 models at Google. Chief executive Dario Amodei said the company avoided compromise but that its security needs to get much stronger, and called for industry-wide investment and compute access tied to security standards.",
+     "what_happened": "Reuters, citing a person familiar with the matter, reported the attempts on 30 December; the source said there was no sign of harm to source code, customer or employee data, models or weights. Amodei confirmed the attacks on X, said some top AI staff would move to security and that efforts would step up in January. He did not say how the attacks worked or whether they were linked to the Google intrusion, which used an employee credential flaw to reach a cloud test environment on 24–25 December.",
+     "why": "Frontier AI labs hold some of the most valuable digital assets in the world (model code and weights) and are now targets for well-resourced attackers; holiday staffing gaps add opportunity.",
+     "how": "Not disclosed for Anthropic. At Google, a credential weakness gave access to a test environment from which code was copied: the same identity-first route used against banks this month.",
+     "risk": {
+      "category": "Basel: External fraud (systems security). Taxonomy: AI vendor/third-party risk, model supply-chain risk, intellectual property",
+      "severity": "Medium",
+      "impact": "For banks building on these models, a successful theft could expose safeguards and enable misuse; it also raises questions on vendor security assurance and data handled by AI providers."
+     },
+     "controls": [
+      "Add AI model providers to critical third-party assessments with specific questions on credential security, test environments and incident notification",
+      "Contract for prompt and data-retention transparency and breach notification timelines",
+      "Keep sensitive customer data out of prompts unless covered by agreed retention and encryption terms",
+      "Have an exit and fallback plan if a model provider is compromised or suspends service"
+     ],
+     "ai_prevention": [
+      "AI-driven identity threat detection on developer and admin accounts",
+      "Continuous red-teaming of AI pipelines and test environments"
+     ],
+     "takeaway": "Your AI vendor is now a prime target: ask for its security posture as you would a core-banking provider's.",
+     "sources": [
+      {
+       "name": "BleepingComputer",
+       "url": "https://www.bleepingcomputer.com/news/security/anthropic-confirms-failed-cyberattacks-amid-google-ai-breach/"
+      },
+      {
+       "name": "Business Standard",
+       "url": "https://www.business-standard.com/amp/technology/tech-news/after-google-gemini-breach-anthropic-reports-attempted-cyberattacks-126123100261_1.html"
+      }
+     ]
+    },
+    {
+     "title": "South Korea's civil service unions ask the government to block AI assistants that phone officials on users' behalf",
+     "date": "Statement 29 Dec 2026; interim guidelines due end of month",
+     "region": "South Korea",
+     "summary": "Three public-sector unions say AI calling agents are tying up officials for 20–30 minutes repeating questions and calling back every few minutes. Ministries plan joint interim guidelines that would likely let staff hang up on repetitive or excessive AI calls rather than ban them.",
+     "what_happened": "The unions want AI providers to switch off calling to government agencies until rules exist, and the right to end AI calls without penalty in performance reviews. One complainant reportedly boasted of using AI to take up five hours of an official's time. A blanket ban is seen as unlikely given the government's 'AI for All' policy. Use of one such calling app reportedly grew about 50-fold to some 1.17 million weekly users.",
+     "why": "Consumer AI agents that make phone calls at no cost to the user shift the burden onto the receiving organisation; there are no rules on disclosure, persistence or limits.",
+     "how": "User instructs agent → agent calls a public office or business, rephrases and repeats until it gets an answer → frequent call-backs → contact-centre capacity consumed; the same pattern can be used for harassment or to probe for information.",
+     "risk": {
+      "category": "Basel: Business disruption and system failures; External fraud (social engineering risk). Taxonomy: AI agent risk, contact-centre capacity, customer authentication",
+      "severity": "Medium",
+      "impact": "Banks' contact centres face the same wave: longer handling times, and AI voices that can be used to social-engineer agents or test authentication at scale."
+     },
+     "controls": [
+      "Policy on how staff handle AI-agent callers: disclosure, what can be shared, when to end the call",
+      "Strong caller authentication that does not rely on knowledge questions an agent can answer from stolen data",
+      "Rate limits and call-back verification for repeated calls on the same account",
+      "Monitor average handling time and repeat-call KRIs for AI-driven spikes",
+      "Track emerging rules on AI agent disclosure in India and abroad"
+     ],
+     "ai_prevention": [
+      "Voice analytics that detect synthetic or agent voices and route them to a dedicated queue",
+      "Conversational AI on the bank side to answer routine AI-agent queries without tying up humans"
+     ],
+     "takeaway": "Agent-to-agent customer service is coming: decide now what an AI caller may do on a customer's behalf.",
+     "sources": [
+      {
+       "name": "Kyunghyang Shinmun",
+       "url": "https://www.khan.co.kr/en/article/202612291722027"
+      },
+      {
+       "name": "Asia Economy",
+       "url": "https://view.asiae.co.kr/en/article/2026122807305388571"
+      }
+     ]
+    }
+   ],
+   "briefs": [
+    {
+     "title": "Orlando Health still restoring hospital IT after an attack using the AI-enabled ARTEX hacking framework",
+     "date": "Systems taken offline 20 Dec; update 31 Dec 2026 (developing)",
+     "region": "US",
+     "summary": "The 28-hospital system in Florida, Alabama and Puerto Rico took some systems offline on 20 December and confirmed the ARTEX tool was involved.",
+     "so_what": "ARTEX was the subject of a Singapore advisory last week; it is now linked to a major operational outage, showing AI attack tooling is in active use.",
+     "sources": [
+      {
+       "name": "DataBreaches.net",
+       "url": "https://databreaches.net/2026/12/31/artex-cyberattack-disrupts-it-systems-at-28-orlando-health-hospitals/"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fraud",
+   "title": "Frauds & Financial Crime",
+   "short": "Frauds",
+   "intro": "Scams, mule networks and enforcement. Digital-arrest money again moved through dozens of rented accounts before turning into USDT, and a betting network in Madhya Pradesh ran on pooled bank kits.",
+   "deep": [
+    {
+     "title": "Ahmedabad police arrest seven over a ₹5.9 crore 'digital arrest' of a 90-year-old; money moved through 40-plus mule accounts and a gold-loan account into USDT",
+     "date": "Arrests reported 31 Dec 2026; fraud 30 Nov–21 Dec",
+     "region": "India",
+     "summary": "Callers posing as anti-terror squad officers and a Dubai police officer kept a 90-year-old under WhatsApp video surveillance for three weeks and made him send ₹5.9 crore by RTGS for supposed RBI verification. Police say the money went through 40–44 first-layer accounts and a gold-loan account, then into crypto wallets linked to foreign nationals.",
+     "what_happened": "Ahmedabad's Cyber Crime Branch arrested six people from Gujarat and one from Telangana. The alleged main accused supplied bank account holders to Chinese and other foreign operators for 5–7% commission. One recipient allegedly used the money to repay a gold loan and withdraw cash. Another linked the group to the foreign network over Telegram and shared Indians' banking and ID details. USDT transfers were traced to wallets linked to a Pakistani and a Malaysian national, among others.",
+     "why": "Social engineering of an elderly customer, plus easy availability of rented mule accounts and weak checks on large RTGS transfers from a long-standing customer with no history of such payments.",
+     "how": "Fake officials and forged ED/police letters → victim isolated on video call → RTGS of ₹5.9 crore to first-layer mule accounts → rapid onward transfers, including to a gold-loan account for repayment and cash → conversion to USDT and transfer abroad.",
+     "risk": {
+      "category": "Basel: External fraud (theft and fraud by third parties); also AML/financial crime risk for receiving banks",
+      "severity": "High",
+      "impact": "Large loss to an individual; receiving banks face scrutiny for opening and running mule accounts and for gold-loan repayments from unexplained funds."
+     },
+     "controls": [
+      "Elder-customer protection: cooling-off and call-back for unusual large RTGS/NEFT transfers, especially to new beneficiaries",
+      "Branch staff scripts to spot 'digital arrest' coaching (customer on a video call, citing RBI or ED verification)",
+      "Mule-account detection at onboarding and in the first 90 days: many inbound credits, rapid outflows, shared devices",
+      "Monitor gold-loan accounts for prepayments funded by third-party credits",
+      "Fast freezing and use of the I4C/NCRP 1930 channel and RBI's MuleHunter-type tools"
+     ],
+     "ai_prevention": [
+      "Behavioural models that flag a sudden large transfer far outside an elderly customer's normal pattern and trigger human outreach",
+      "Graph analytics linking first-layer mule accounts across banks",
+      "LLM-assisted screening of beneficiary names and narration for 'verification' or 'safe account' cues"
+     ],
+     "takeaway": "Digital-arrest money still exits through bank rails: the cheapest control is a human call to a high-risk customer before a large first-time RTGS.",
+     "sources": [
+      {
+       "name": "The Tribune (PTI)",
+       "url": "https://www.tribuneindia.com/news/india/7-held-for-cheating-90-year-old-of-rs-5-9-cr-after-digital-arrest-cops-uncover-chinese-pak-links"
+      },
+      {
+       "name": "The Pioneer",
+       "url": "https://dailypioneer.com/india/ahmedabad-digital-arrest-scam-7-arrested-rs-5-9-crore-fraud"
+      }
+     ]
+    }
+   ],
+   "briefs": [
+    {
+     "title": "Ratlam police bust a ₹50 crore online betting and cyber-fraud network that ran on more than 50 mule accounts",
+     "date": "Raids 30 Dec; reported 31 Dec 2026",
+     "region": "India",
+     "summary": "Police in Ratlam, Madhya Pradesh, raided two centres, arrested eight people and held a juvenile. The network allegedly bought a master betting ID for ₹5 lakh and moved money through over 50 mule bank accounts.",
+     "so_what": "Seizures of 75-plus passbooks and chequebooks and 55 ATM cards show how bank kits are pooled; check your accounts against police lists and look for many accounts sharing devices or SIMs.",
+     "sources": [
+      {
+       "name": "Free Press Journal",
+       "url": "https://www.freepressjournal.in/indore/50-crore-cyber-fraud-racket-busted-in-mps-ratlam-eight-arrested-juvenile-apprehended"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "aiupdates",
+   "title": "Latest in AI",
+   "short": "AI Updates",
+   "intro": "Models, products, money and policy. A quiet holiday close to the year: vendor financing for OpenAI chips, Google's December model round-up, the first home humanoids, and a study warning against trusting AI judges.",
+   "deep": [],
+   "briefs": [
+    {
+     "title": "Oracle lines up a loan of up to $15.7 billion from Broadcom to buy OpenAI's custom 'Jalapeño' chips",
+     "date": "30 Dec 2026",
+     "region": "US",
+     "summary": "The Information reported the arrangement; Oracle's filing shows a supplier loan at a fixed 5.5% with nothing drawn as of 30 November. Oracle could buy the chips and lease them to OpenAI.",
+     "so_what": "Vendor financing is now funding AI compute: watch concentration and circular-financing risk in AI-heavy credit exposures.",
+     "sources": [
+      {
+       "name": "Quartz",
+       "url": "https://qz.com/oracle-broadcom-openai-chips-loan-financing-123026"
+      },
+      {
+       "name": "Benzinga",
+       "url": "https://www.benzinga.com/markets/tech/26/12/64496991/oracle-taps-broadcom-for-up-to-15-7-billion-financing-for-openais-jalapeno-chips-potentially-boosting-chatgpt-makers-ai-computing-power-report"
+      }
+     ]
+    },
+    {
+     "title": "Google's December recap: Gemini Helium matches top scores with 40% fewer output tokens; Gemini Titanium cyber model goes to approved partners",
+     "date": "Published 29 Dec 2026",
+     "region": "Global",
+     "summary": "Google also listed Gemini Decision 2 (probability scores for yes/no questions), new transcription and live-conversation models, MedGemma 2 and CellGemma open models, and a new Gemini agent.",
+     "so_what": "Cheaper reasoning and a gated cyber model matter for bank use cases; check which are available in your cloud region and under what terms.",
+     "sources": [
+      {
+       "name": "Google blog",
+       "url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-december-2026/"
+      }
+     ]
+    },
+    {
+     "title": "1X ships its first NEO home humanoids and drops remote teleoperation in favour of an onboard world model",
+     "date": "29 Dec 2026",
+     "region": "US",
+     "summary": "Early units went to employees' friends and family in the Bay Area; developer deliveries follow in 2027, and no date is set for wider sales.",
+     "so_what": "Autonomous robots in homes raise new liability and privacy questions for insurers and lenders financing them.",
+     "sources": [
+      {
+       "name": "Humanoid Guide",
+       "url": "https://humanoid.guide/1x-ships-first-neo-humanoids-to-friends-and-family-in-bay-area/"
+      }
+     ]
+    },
+    {
+     "title": "Nvidia ends 2026 lower as the Megaspeed export case and a new US export law weigh on the stock",
+     "date": "31 Dec 2026",
+     "region": "US",
+     "summary": "Shares closed down 1.3% on the last trading day; reports of distributor order cancellations and the Export Controls Modernization Act of 2026 added pressure.",
+     "so_what": "Export controls are now a live compliance risk for banks financing AI hardware trade, especially in Southeast Asia.",
+     "sources": [
+      {
+       "name": "The Motley Fool",
+       "url": "https://www.fool.com/coverage/stock-market-today/2026/12/31/stock-market-today-dec-31-nvidia-ends-2026-down-amid-ai-chip-probe-fallout/"
+      }
+     ]
+    },
+    {
+     "title": "Meta's chief AI officer Alexandr Wang faces backlash over leaked private remarks on AI replacing humans; he says they were hypothetical",
+     "date": "29–30 Dec 2026",
+     "region": "US",
+     "summary": "TechCrunch reported that Wang's private comments to staff contrasted with Meta's upbeat public line; he later said the remarks were taken out of context.",
+     "so_what": "Workforce displacement messaging is a reputational and conduct risk for any firm running AI transformation programmes.",
+     "sources": [
+      {
+       "name": "TechCrunch",
+       "url": "https://techcrunch.com/2026/12/29/meta-has-been-selling-a-sunny-story-about-ai-but-in-private-its-chief-ai-officer-painted-a-different-picture/"
+      },
+      {
+       "name": "The National",
+       "url": "https://thenationalnews.com/future/technology/2026/12/29/alexandr-wang-comments-ai-meta-controversy"
+      }
+     ]
+    },
+    {
+     "title": "South Korea approves a plan to invest KRW 4.645 trillion in a privately led frontier AI company in 2027",
+     "date": "Approved 30 Dec 2026",
+     "region": "South Korea",
+     "summary": "The plan backs a single national champion to build a homegrown frontier model.",
+     "so_what": "Sovereign AI programmes are multiplying; expect similar debates in India on IndiaAI Mission model choices.",
+     "sources": [
+      {
+       "name": "Unite.AI",
+       "url": "https://www.unite.ai/south-korea-approves-frontier-ai-plan-for-private-led-company/"
+      }
+     ]
+    },
+    {
+     "title": "Study: AI judges preferred AI-revised essays 69–100% of the time; human readers preferred them only 8% of the time",
+     "date": "Paper published around 30–31 Dec 2026",
+     "region": "Research",
+     "summary": "The 'SlopBench' paper shows a large gap between LLM-as-judge evaluation and human preference.",
+     "so_what": "If your model validation relies on AI judges, add human review: RBI's model risk guidance expects independent validation.",
+     "sources": [
+      {
+       "name": "arXiv",
+       "url": "https://arxiv.org/abs/2612.40127"
+      }
+     ]
+    },
+    {
+     "title": "Translated buys 7.4 billion words of human translation data from TAUS to train its Lara translation AI",
+     "date": "Reported 30 Dec 2026",
+     "region": "Europe",
+     "summary": "The price was not disclosed.",
+     "so_what": "Licensed training data is becoming a traded asset; relevant for vernacular-language banking chatbots in India.",
+     "sources": [
+      {
+       "name": "TNW",
+       "url": "https://thenextweb.com/news/translated-taus-ai-translation-data"
+      }
+     ]
+    },
+    {
+     "title": "Stockholm physical-AI data startup Rerun reportedly raises €33 million at a €151 million valuation",
+     "date": "Reported 30 Dec 2026",
+     "region": "Europe",
+     "summary": "The valuation is up more than 180% from its previous round.",
+     "so_what": "Funding for robotics data infrastructure keeps growing even as late-2026 AI valuations are questioned.",
+     "sources": [
+      {
+       "name": "EU-Startups",
+       "url": "https://www.eu-startups.com/2026/12/physical-ai-startup-rerun-reportedly-raises-e33-million-as-valuation-nearly-triples/"
+      }
+     ]
+    },
+    {
+     "title": "Google will remove the Camera Coach AI feature from Pixel 10 and 11 phones from 31 January",
+     "date": "Reported 31 Dec 2026",
+     "region": "Global",
+     "summary": "Owners were told by email; the feature launched with the Pixel 10.",
+     "so_what": "A reminder that AI features can be withdrawn at short notice: plan for vendor feature changes in any AI-dependent process.",
+     "sources": [
+      {
+       "name": "The Verge",
+       "url": "https://www.theverge.com/tech/1063485/google-pixel-ai-removes-camera-coach-feature"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "note": "Written by Claude from public reporting by the outlets linked. Details of live incidents change quickly, so check the sources before acting. The analysis sections (why, how, controls, AI prevention) are Claude's own risk analysis, not statements from the companies or agencies involved; where a root cause is not confirmed, we say so. Holiday news flow was thin and several items rely on a single outlet: ICICI's outage cause is unconfirmed, CSE details come partly from Italian press, the mis-selling rule summary is from a secondary source, and CBUAE had no new rule. We chose fewer items over older or weakly sourced ones."
+}
