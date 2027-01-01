@@ -1,0 +1,466 @@
+{
+ "date": "2027-01-02",
+ "title": "New Year under attack: TJSB Sahakari Bank switches off RTGS, NEFT and digital banking, Czech J&T Banka loses €1.3 million through its own systems, and US agencies order fast retirement of cryptography that AI labs cracked",
+ "coverage": "news from 28 Dec 2026–1 Jan 2027, mostly 30 Dec–1 Jan; developing stories and deadlines carry their real dates",
+ "at_a_glance": [
+  "India: TJSB Sahakari Bank blocked a cyberattack attempt on 31 December but has suspended RTGS, NEFT, internet and mobile banking until a security audit ends.",
+  "India: ICICI Bank says iMobile and net banking were fully restored by 1 January after its New Year's Eve outage.",
+  "Globe: Czech J&T Banka repaid 51 clients after attackers took about €1.3 million through the bank's own systems; online banking is restricted for 120,000 clients.",
+  "India regulation: banks dealing in forex must publish documents, charges, timelines and escalation routes for every cross-border service by 15 January under RBI's A.P. (DIR) Circular 32.",
+  "UAE regulation: no new CBUAE rule for banks found in the last few days.",
+  "AI risk: US agencies say AI labs found new attacks on cryptography and want DSA, old Diffie-Hellman groups and most prime-field curves retired immediately.",
+  "Fraud: Pune police say the Bank of Maharashtra ₹92.54 crore theft involved OTP manipulation and account details sold to Chinese handlers for USDT; about ₹23 crore is frozen."
+ ],
+ "sections": [
+  {
+   "id": "oprisk",
+   "title": "Operational Risk Incidents",
+   "short": "Op Risk",
+   "intro": "Real-world failures of people, processes, systems and outside events, split into India and the rest of the world (Globe), each with BFSI and other sectors. Today's theme: banks are switching off digital channels to contain attacks, and in Prague the money was taken through the bank's own systems. Holiday news flow was thin and we found no fresh, well-sourced Globe non-BFSI incident.",
+   "subsections": [
+    {
+     "id": "india-bfsi",
+     "group": "india",
+     "title": "BFSI",
+     "deep": [
+      {
+       "title": "TJSB Sahakari Bank halts RTGS, NEFT, internet and mobile banking after a New Year's Eve cyberattack attempt",
+       "date": "Attempt early 31 Dec 2026; disclosed 1 Jan 2027",
+       "region": "India",
+       "summary": "Thane-based TJSB Sahakari Bank, one of Maharashtra's larger co-operative banks, says its staff and security systems stopped an attempted cyberattack in the early hours of 31 December. As a precaution it has suspended four digital channels until a full security audit is done; branches remain open.",
+       "what_happened": "The bank's MD and CEO said the attempt was detected and blocked and that neither the bank nor customers lost money. RTGS, NEFT, internet banking and mobile banking were taken down and will stay off until security checks finish; no restoration date was given. A full screening and audit of its cyber infrastructure is under way, investigators are trying to establish whether the attack came from India or abroad, and a police complaint is being prepared. Customers were told to avoid hasty online transactions and follow only official bank instructions. It follows Saraswat Co-operative Bank's shutdown of digital channels on 26–27 December and a month in which more than ten Indian lenders reported incidents.",
+       "why": "Not disclosed. The bank has not said how attackers got in or what they targeted. The choice to switch off RTGS and NEFT, not just customer apps, suggests concern about the payment-initiation path rather than only the customer front end.",
+       "how": "Unconfirmed. Likely pattern, based on other December incidents: attacker probes or reaches an internet-facing or vendor-managed component (net banking, API or payment gateway), the security team sees anomalous activity, and the bank isolates outward payment channels to prevent fraudulent transfers while it checks for persistence.",
+       "risk": {
+        "category": "Basel: External fraud (attempted systems security breach) and Business disruption and system failures. Taxonomy: cyber, payment-system availability, third-party technology risk",
+        "severity": "Medium",
+        "impact": "No financial loss reported, but loss of RTGS/NEFT and digital channels for an unknown period hits business customers at the start of a month; reportable to RBI and CERT-In within prescribed timelines; reputational strain for co-operative banks with leaner security teams."
+       },
+       "controls": [
+        "Pre-agreed 'safe mode' playbook: which payment channels to suspend, who decides, and how to keep branch and alternate channels running",
+        "Isolation and verification of payment-initiation servers (RTGS/NEFT, SFMS interface) with integrity checks before reconnecting",
+        "Privileged access review and forced rotation of admin, vendor and service-account credentials after any attempted intrusion",
+        "24x7 SOC monitoring with use cases for abnormal bulk or off-hours outward payment messages",
+        "Timely RBI and CERT-In incident reporting and a customer communication plan with a restoration estimate",
+        "BCP tests for the loss of digital channels for several days, including manual high-value payment handling"
+       ],
+       "ai_prevention": [
+        "ML anomaly detection on payment-message volumes, beneficiaries and timings to flag an attack before money moves",
+        "AI-assisted log correlation across firewall, WAF and core banking to speed triage and shorten the outage",
+        "Automated attack-surface scanning of internet-facing and vendor systems to find exposed services before attackers do"
+       ],
+       "takeaway": "Stopping the attack is only half the job; co-operative and smaller banks need a tested way to run payments safely while digital channels stay switched off.",
+       "sources": [
+        {
+         "name": "ETV Bharat",
+         "url": "https://www.etvbharat.com/en/state/cyberattack-attempt-on-tjsb-sahakari-bank-4-digital-services-suspended-bank-claims-vigilant-security-systems-prevented-major-incident-enn27010106846"
+        }
+       ]
+      }
+     ],
+     "briefs": [
+      {
+       "title": "ICICI Bank says iMobile and net banking were fully restored by 1 January after phased recovery from late 31 December",
+       "date": "1 Jan 2027 (new facts on a story covered on 1 Jan)",
+       "region": "India",
+       "summary": "ICICI restored services in phases from late evening on 31 December and says it was fully operational by New Year's Day. It still attributes the outage to an internal technical issue not linked to a cyber breach.",
+       "so_what": "A day-long outage on a peak payment day is a reportable event; expect RBI to ask for root cause, RTO performance and customer compensation for delayed card payments.",
+       "sources": [
+        {
+         "name": "Business Today",
+         "url": "https://www.businesstoday.in/india/story/icici-bank-services-restored-after-technical-glitch-cyberattack-concerns-emerge-576763-2027-01-01"
+        },
+        {
+         "name": "Tech Observer",
+         "url": "https://techobserver.in/news/bfsi/icici-bank-restores-digital-services-new-years-eve-outage-331034/"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "india-other",
+     "group": "india",
+     "title": "Other sectors",
+     "deep": [],
+     "briefs": [
+      {
+       "title": "Meghalaya illegal coal mine blast: death toll rises to 10 and a fifth person is arrested",
+       "date": "Blast 24 Dec 2026; update 30–31 Dec (developing story, new facts)",
+       "region": "India",
+       "summary": "Police confirmed two more deaths among Assam migrant workers at the suspected illegal rat-hole mine in East Jaintia Hills. Four people were arrested on 27 December and a local official on 29 December.",
+       "so_what": "Illegal mining keeps causing fatal events; lenders and insurers with exposure to coal supply chains should check suppliers' licensing and safety evidence, not just paperwork.",
+       "sources": [
+        {
+         "name": "ANI via WebIndia123",
+         "url": "https://news.webindia123.com/news/Articles/India/20261231/4538755.html"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "globe-bfsi",
+     "group": "globe",
+     "title": "BFSI",
+     "deep": [
+      {
+       "title": "Czech J&T Banka: attackers reach client money through the bank's own systems, taking about €1.3 million from 51 accounts; online banking limited for 120,000 clients",
+       "date": "Attacks from 25 Dec 2026; status 29–30 Dec",
+       "region": "Czech Republic / Slovakia",
+       "summary": "Czech media describe it as the first case in the country where hackers got to client money through a bank's own systems rather than through client mistakes. J&T Banka refunded all 51 clients, put its own loss at about €1.28 million, and has kept internet and mobile banking restricted for roughly 120,000 clients.",
+       "what_happened": "Unauthorised transactions began on 25 December. The bank first said no clients had lost money, then confirmed losses and repaid them; some personal data was also obtained. Since 30 December clients can make outgoing payments, trade and open deposits only through their banker or the client line, with full online service expected 'in the coming days'. In the same wave Fio banka's Slovak unit lost about €0.5 million from around 30 clients after misuse of publicly listed transparent-account numbers, Penta Bank switched off digital banking from 22 December, and Česká spořitelna paused some payment-gateway transfers on instructions from parent Erste Group. The Czech National Bank says attacks are rising across Europe and named AI as a factor in their speed and scale.",
+       "why": "Not disclosed. The bank declined to say how the attack worked, where it came from or whether AI was used. An expert quoted by Seznam Zprávy suggests stolen employee or administrator access, or a compromised application supplier, could have given attackers the internal data needed to act as clients; this is unconfirmed.",
+       "how": "Unconfirmed chain: attacker obtains internal or supplier access, harvests client identifiers and authentication data, initiates payments that look client-authorised, and cashes out before detection; the bank then restricts all digital channels to stop further loss.",
+       "risk": {
+        "category": "Basel: External fraud (theft via systems security breach), with possible internal or third-party access failure. Taxonomy: cyber, payment fraud, third-party risk, data breach",
+        "severity": "High",
+        "impact": "About €1.28 million direct loss absorbed by the bank, several days of restricted service for 120,000 clients, data exposure, DORA major-incident reporting and supervisory scrutiny."
+       },
+       "controls": [
+        "Strong customer authentication that binds each payment to a device and amount, so stolen internal data alone cannot authorise transfers",
+        "Privileged access management and session recording for staff and vendor access to customer data and payment systems",
+        "Real-time fraud monitoring with velocity and new-beneficiary rules that hold unusual outbound payments",
+        "Third-party risk reviews of application suppliers with remote access, including their own access controls and logging",
+        "Pre-approved refund and customer-communication playbook for confirmed unauthorised transactions",
+        "KRIs: unauthorised-transaction count, time to detect, share of payments held by fraud rules"
+       ],
+       "ai_prevention": [
+        "Behavioural biometrics and device intelligence to spot sessions that do not match the real client",
+        "Graph ML on beneficiaries to detect many accounts paying into a few new recipients",
+        "User and entity behaviour analytics on admin and vendor accounts to catch abnormal data access early"
+       ],
+       "takeaway": "The money was lost through the bank's systems, not the client's phone: review what an insider or supplier login can see and do in your payment journey. RBI's zero-liability rules would put a similar loss on an Indian bank.",
+       "sources": [
+        {
+         "name": "Seznam Zprávy",
+         "url": "https://seznamzpravy.cz/clanek/ekonomika-firmy-hackeri-se-poprve-dostali-dovnitr-ceske-banky-omezeni-sluzeb-dal-trva-323972"
+        },
+        {
+         "name": "Aktu.news",
+         "url": "https://www.aktu.news/en/z-uctu-v-j-t-bance-a-fio-zmizelo-44-milionu-mapa-ukazuje-kde-vsude-v-evrope-hackeri-uderili"
+        },
+        {
+         "name": "Bug.hr",
+         "url": "https://www.bug.hr/sigurnost/hpb-opet-radi-a-slovenske-i-ceske-banke-gase-aplikacije-zbog-hakera-65546"
+        }
+       ]
+      }
+     ],
+     "briefs": [
+      {
+       "title": "Slovenia's Deželna banka Slovenije and Hranilnica LON confirm cyber incidents and switch off online banking",
+       "date": "28 Dec 2026; reported 29 Dec",
+       "region": "Slovenia",
+       "summary": "DBS suspended internet and mobile banking and branch services, keeping cards and ATMs working; Hranilnica LON disabled its eLON and mLON apps as a precaution. Croatia's HPB restored its digital banking on 28 December after an undisclosed problem.",
+       "so_what": "The wave is reaching small banks in new countries; smaller institutions rarely have spare capacity, so shared-service and vendor concentration risk deserves a fresh look.",
+       "sources": [
+        {
+         "name": "Bug.hr",
+         "url": "https://www.bug.hr/sigurnost/hpb-opet-radi-a-slovenske-i-ceske-banke-gase-aplikacije-zbog-hakera-65546"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "globe-other",
+     "group": "globe",
+     "title": "Other sectors",
+     "deep": [],
+     "briefs": []
+    }
+   ]
+  },
+  {
+   "id": "regulatory",
+   "title": "Regulatory Changes for Banks",
+   "short": "Regulatory",
+   "intro": "Major rule changes from Indian regulators and the Central Bank of the UAE (CBUAE), focused on operational and credit risk. One new RBI item: forex service disclosures due by 15 January. Nothing new on credit risk, and nothing new from CBUAE.",
+   "subsections": [
+    {
+     "id": "in-oprisk",
+     "group": "india-reg",
+     "title": "Operational risk",
+     "deep": [
+      {
+       "title": "RBI tells banks dealing in foreign exchange to publish documents, charges, timelines and escalation routes for every cross-border service by 15 January",
+       "date": "Issued 29 Dec 2026; deadline 15 Jan 2027",
+       "region": "RBI",
+       "status": "Deadline",
+       "effective": "15 January 2027",
+       "summary": "A.P. (DIR Series) Circular No. 32 (RBI/2026-27/350), issued under FEMA, makes Authorised Persons publish service standards for each type of cross-border transaction. It also bars charging customers for delays caused by the bank's own FEMA handling and asks for helpdesks and audit checks.",
+       "what_changed": "Authorised Persons must put on their websites their policy on documents needed, the approval process and approving authority, charges, processing timelines, and an escalation or grievance matrix for each type of cross-border transaction, keep it current and tell customers. No charges may be levied on customers for delays in following FEMA guidelines. Banks must train staff, keep succession plans for dealing officials, set up helpdesks at every branch handling forex and at FX centralised processing centres on all working days, and put internal or concurrent audit checks on compliance. Summary from a secondary legal publication; check the RBI text before acting.",
+       "who": "Authorised Persons under FEMA, mainly AD Category-I banks, and their forex branches and centralised processing centres.",
+       "oprisk_impact": "Process and conduct risk: published timelines become a commitment that can be audited and complained about. Needs clean process maps, SLA tracking, staff cover for key dealing roles and a working grievance route.",
+       "credit_impact": "Limited. Faster, more predictable trade and remittance processing can ease working-capital stress for exporter and importer borrowers.",
+       "actions": [
+        "Map each cross-border product to documents, approver, charges and turnaround, and publish it before 15 January",
+        "Add SLA tracking and breach alerts for forex processing at branches and CPCs",
+        "Remove or refund charges that arise from the bank's own FEMA delays",
+        "Staff helpdesks and name back-up dealing officials for every forex branch",
+        "Bring the new disclosures into concurrent audit and the forex RCSA"
+       ],
+       "ai_help": [
+        "Document-classification AI to check remittance and trade files against the published checklist and cut rework",
+        "Analytics on turnaround data to spot branches or products likely to breach published timelines"
+       ],
+       "takeaway": "Two weeks to turn forex service promises into published, auditable SLAs.",
+       "sources": [
+        {
+         "name": "TaxGuru (summary of RBI circular)",
+         "url": "https://taxguru.in/rbi/rbi-mandates-forex-service-disclosures-january-15-2027.html"
+        }
+       ]
+      }
+     ],
+     "briefs": []
+    },
+    {
+     "id": "in-credit",
+     "group": "india-reg",
+     "title": "Credit risk",
+     "deep": [],
+     "briefs": []
+    },
+    {
+     "id": "uae-oprisk",
+     "group": "cbuae",
+     "title": "Operational risk",
+     "deep": [],
+     "briefs": []
+    },
+    {
+     "id": "uae-credit",
+     "group": "cbuae",
+     "title": "Credit risk",
+     "deep": [],
+     "briefs": []
+    }
+   ]
+  },
+  {
+   "id": "airisk",
+   "title": "AI-Related Emerging Risks",
+   "short": "AI Risks",
+   "intro": "Where AI is creating new risk. AI research is now forcing changes to cryptography timelines, and a batch of US state AI laws reaches lending and other consequential decisions from 1 January.",
+   "deep": [
+    {
+     "title": "US security agencies say AI labs found new attacks on widely used cryptography and tell organisations to retire DSA, old Diffie-Hellman groups and most prime-field elliptic curves immediately",
+     "date": "Statement 30 Dec 2026",
+     "region": "US",
+     "summary": "A joint US government statement says frontier AI labs reported 'a set of novel cryptographic attacks' through responsible disclosure. Agencies want three algorithm families mitigated immediately and pairing-based curves migrated faster, with NIST and CISA to publish an accelerated timeline soon.",
+     "what_happened": "Building on an earlier NSA, ONCD and CISA statement, US agencies named which algorithms to replace first: the Digital Signature Algorithm, deprecated Diffie-Hellman groups, and prime-field elliptic-curve cryptography other than P-384 and P-521 are to be 'mitigated immediately'; pairing-based elliptic-curve schemes should move faster too. No deadlines were set yet. Officials said AI research triggered the action and that quantum computing is background, not the reason. It follows Anthropic, OpenAI and Google adding safeguards so their models will not help weaken cryptography (covered 29 Dec).",
+     "why": "AI systems have become capable enough at mathematical and cryptanalytic research to find weaknesses faster than the usual multi-year deprecation cycle assumed.",
+     "how": "Labs' models surfaced attack techniques, labs disclosed them to government, and agencies judged the risk high enough to shorten migration timelines before details are public. Any system still relying on these algorithms for signatures or key exchange (VPNs, TLS, HSM-backed signing, card and payment protocols, code signing) could become exposed once methods spread.",
+     "risk": {
+      "category": "Basel: External fraud / systems security (emerging), Business disruption (forced migration). Taxonomy: cryptographic risk, AI-enabled cyber, technology obsolescence, third-party risk",
+      "severity": "High",
+      "impact": "Banks may need to inventory and replace cryptography across payments, channels and vendor products on short notice; weak spots could allow signature forgery or decryption of captured traffic."
+     },
+     "controls": [
+      "Build a cryptographic inventory (algorithms, key sizes, where used, owner) covering in-house and vendor systems",
+      "Prioritise replacing DSA, legacy DH groups and non-P-384/P-521 prime curves in internet-facing and payment systems",
+      "Ask critical vendors, HSM providers and payment networks for their migration plans and dates",
+      "Design for crypto-agility so algorithms can be swapped through configuration",
+      "Track NIST/CISA guidance and RBI or CERT-In advisories; add crypto migration to the technology risk register",
+      "Add a KRI for the share of critical systems on approved algorithms"
+     ],
+     "ai_prevention": [
+      "AI-assisted code and configuration scanning to find where deprecated algorithms are used",
+      "The same AI research capability used defensively by vendors to test their own cryptographic implementations",
+      "LLM-assisted review of vendor contracts and SBOMs to locate cryptographic dependencies"
+     ],
+     "takeaway": "AI has just shortened your crypto migration timeline; start the inventory now and ask vendors for dates.",
+     "sources": [
+      {
+       "name": "CyberScoop",
+       "url": "https://cyberscoop.com/federal-agencies-warn-mitigate-encryption-algorithms-post-quantum-immediately/"
+      },
+      {
+       "name": "NIST CSRC",
+       "url": "https://csrc.nist.gov/News/2026/accelerating-cryptographic-algorithm-transition"
+      },
+      {
+       "name": "The Record",
+       "url": "https://therecord.media/nsa-cisa-dni-nist-specify-four-cryptologic-algorithms-for-upgrades"
+      }
+     ]
+    },
+    {
+     "title": "Five US state AI laws take effect on 1 January, from Colorado's rules on consequential decisions such as lending to New York's 72-hour incident reporting for frontier labs",
+     "date": "In force 1 Jan 2027",
+     "region": "US",
+     "summary": "Colorado, California, Illinois, New York and Washington AI laws now apply. Colorado's revised law covers AI that materially influences decisions in lending, insurance and other areas; New York's RAISE Act makes large frontier developers report critical safety incidents to the Department of Financial Services within 72 hours.",
+     "what_happened": "Colorado SB 26-189 requires developers to give deployers technical documentation, and deployers to notify consumers and explain adverse outcomes in plain language within 30 days, with access, correction and human review. California's SB 951 adds AI details to WARN layoff notices, and the state's CCPA automated decision-making rules also reach a 1 January compliance date. Illinois SB 315 requires frontier developers above $500 million revenue to file disclosures, publish safety frameworks and face annual independent audits, with some duties phased in. New York's RAISE Act requires transparency reports, safety frameworks and protection of model weights, and 72-hour incident reports to DFS (24 hours for imminent harm). Washington HB 2225 regulates companion chatbots, including AI disclosure and crisis protocols.",
+     "why": "States are filling the gap left by the absence of a federal AI law, with a focus on consequential decisions, frontier-model safety and consumer protection.",
+     "how": "Obligations attach to both developers and deployers: a bank using a vendor's credit-decision model in Colorado becomes a deployer with notice, explanation and appeal duties, while its model vendors must supply documentation.",
+     "risk": {
+      "category": "Basel: Clients, products and business practices (compliance, fair lending), Execution, delivery and process management (model governance). Taxonomy: AI regulatory risk, model risk, conduct risk",
+      "severity": "Medium",
+      "impact": "Banks and fintechs with US operations face new notice, explanation and audit obligations for AI used in lending and insurance, and potential enforcement or litigation for non-compliance."
+     },
+     "controls": [
+      "Inventory AI systems that influence consequential decisions and map them to each state's obligations",
+      "Adverse-action explanation process within the required time, with human review on request",
+      "Contract clauses requiring model vendors to provide documentation and notify incidents",
+      "Bias and performance testing of credit models, documented in model risk files",
+      "Align with RBI's model risk and responsible AI guidance so one control set serves both markets"
+     ],
+     "ai_prevention": [
+      "Explainability tooling (reason codes, counterfactuals) to generate consumer-ready explanations",
+      "Automated monitoring of model drift and disparate impact with alerts to model risk owners"
+     ],
+     "takeaway": "AI rules now bite on lending decisions, not only on frontier labs; an AI inventory and explanation process is the common control across the US, EU and RBI regimes.",
+     "sources": [
+      {
+       "name": "CIO Dive",
+       "url": "https://www.ciodive.com/news/5-state-ai-laws-to-watch-in-2027/886623/"
+      },
+      {
+       "name": "Morrison Foerster",
+       "url": "https://www.mofo.com/resources/insights/261202-us-ai-laws-2027-regulatory-calendar"
+      }
+     ]
+    }
+   ],
+   "briefs": []
+  },
+  {
+   "id": "fraud",
+   "title": "Frauds & Financial Crime",
+   "short": "Frauds",
+   "intro": "Scams, mule networks and enforcement. The Bank of Maharashtra case now points to OTP manipulation and foreign handlers paying for accounts in crypto, while J&K police count more than 1,000 mule operators.",
+   "deep": [
+    {
+     "title": "Bank of Maharashtra ₹92.54 crore theft: police say an accused sold account details to Chinese nationals on Telegram for USDT and that the OTP mechanism was manipulated",
+     "date": "Police statement 1 Jan 2027; PTI report 31 Dec (developing story, new facts)",
+     "region": "India",
+     "summary": "Pune police say Shruti Bafna shared bank account details with Chinese nationals over Telegram and was paid in USDT, which her husband allegedly converted to cash through hawala. The theft ran through 1,113 transactions across 57 banks and allegedly involved manipulating the bank's OTP authentication.",
+     "what_happened": "Ten people have been arrested and teams are working in 12 states. Investigators found 19 accounts used in the first layer, through which about ₹55 crore moved; a Bengaluru trading firm's account received ₹1.3 crore in 26 internet-banking transfers of ₹5 lakh each. About ₹23 crore, roughly a quarter of the total, has been frozen. Police are chasing suspicious IP addresses through international companies. Reports of a separate attack on salary credits in Mumbai accounts were not confirmed by Pune Cyber Police.",
+     "why": "Alleged: a weakness or compromise in the bank's OTP-based authentication allowed transfers without genuine customer approval, and a ready supply of rented mule accounts, recruited online by foreign handlers, let funds scatter quickly. Full root cause not confirmed by the bank.",
+     "how": "Attackers bypass or manipulate OTP authentication and push many fixed-size transfers out of the bank; money lands in first-layer mule accounts, is split across dozens of banks, converted to USDT and returned as cash through hawala, while account holders are paid in crypto via Telegram.",
+     "risk": {
+      "category": "Basel: External fraud (theft and systems security), with AML and mule-account failures across receiving banks. Taxonomy: authentication risk, payment fraud, money laundering",
+      "severity": "High",
+      "impact": "₹92.54 crore taken with about ₹23 crore frozen so far; large potential net loss, RBI and law-enforcement scrutiny, and wider questions about OTP-only authentication."
+     },
+     "controls": [
+      "Stronger authentication for high-value or bulk internet-banking transfers: device binding, transaction signing, risk-based step-up",
+      "Hard limits and cooling periods on new beneficiaries and repeated fixed-amount transfers",
+      "Integrity monitoring of OTP generation and delivery systems, with alerts for unusual OTP volumes or reuse",
+      "Mule-account detection at onboarding and in transaction monitoring, with fast freeze via the NCRP and I4C channels",
+      "Inter-bank freeze coordination drills using RBI's MuleHunter and similar tools",
+      "KRIs: OTP failure and override rates, first-layer mule hits, recovery ratio"
+     ],
+     "ai_prevention": [
+      "Graph analytics across payments to see money fanning out to many banks within minutes and trigger holds",
+      "ML mule-account scoring (account age, KYC anomalies, inflow-outflow patterns) shared across banks",
+      "Anomaly detection on authentication logs to spot OTP manipulation before transfers complete"
+     ],
+     "takeaway": "OTP alone is not a control for bulk transfers, and every receiving bank's mule controls decide how much comes back.",
+     "sources": [
+      {
+       "name": "Deccan Herald (PTI)",
+       "url": "https://www.deccanherald.com/india/maharashtra/bank-of-maharashtra-fraud-cops-find-chinese-link-woman-accused-converted-crypto-into-cash-4274357"
+      },
+      {
+       "name": "The Pioneer (PTI)",
+       "url": "https://dailypioneer.com/india/foreign-links-emerge-in-rs-92-crore-bank-of-maharashtra-cyber-fraud-case-cops-intensify-probe"
+      }
+     ]
+    }
+   ],
+   "briefs": [
+    {
+     "title": "J&K cyber police say more than 1,000 people operate mule accounts in the union territory and warn of a crackdown",
+     "date": "1 Jan 2027",
+     "region": "India",
+     "summary": "The head of the J&K Cyber Crime Coordination Centre said students and young people are increasingly letting fraudsters use their accounts to launder money, and promised strict legal action.",
+     "so_what": "Mule recruitment of students is a branch-level KYC and monitoring issue; watch new student and youth accounts with sudden high-value pass-through flows.",
+     "sources": [
+      {
+       "name": "UNI",
+       "url": "https://www.uniindia.com/north-india/crime-jk-cyber-fraud-mule-account/296210"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "aiupdates",
+   "title": "Latest in AI",
+   "short": "AI Updates",
+   "intro": "Models, products, money and policy. A quiet New Year: a cheap open frontier-scale model, China's chip push, smuggling claims and the year's unicorn count.",
+   "deep": [],
+   "briefs": [
+    {
+     "title": "River AI releases River-1-Base, an open-weight 2.66-trillion-parameter model it says four people trained in about 60 days",
+     "date": "31 Dec 2026",
+     "region": "US",
+     "summary": "The start-up led by xAI co-founder Igor Babuschkin says the mixture-of-experts model cost about $7.5 million of compute on 2,304 Nvidia GPUs and beat DeepSeek's base model on its own maths and science tests.",
+     "so_what": "Frontier-scale open weights are getting cheap to build; banks evaluating self-hosted models gain options but must run their own validation, not rely on vendor benchmarks.",
+     "sources": [
+      {
+       "name": "Euronews",
+       "url": "https://www.euronews.com/2027/01/01/four-people-60-days-could-this-new-ai-model-challenge-the-tech-giants"
+      }
+     ]
+    },
+    {
+     "title": "Moore Threads unveils the MTT S6000 AI training chip days before new US export controls take effect",
+     "date": "29–30 Dec 2026",
+     "region": "China",
+     "summary": "The Chinese GPU designer says the chip triples its predecessor's AI computing power but gave no production timeline; its shares closed almost flat.",
+     "so_what": "China's push for home-grown AI chips continues; watch supply-chain and sanctions exposure in technology lending and vendor due diligence.",
+     "sources": [
+      {
+       "name": "Fortune",
+       "url": "https://fortune.com/2026/12/30/one-of-chinas-budding-nvidia-challengers-debuts-a-new-ai-training-chip-just-days-before-new-export-controls-take-effect"
+      }
+     ]
+    },
+    {
+     "title": "Report: smugglers say a seller burned a data centre to hide Nvidia servers that were then shipped to China",
+     "date": "31 Dec 2026",
+     "region": "Global",
+     "summary": "Two smugglers told The Information that a seller in South Korea promised to move servers out and set the facility on fire to erase records; the account is unverified and any link to a September Daejeon fire is unproven.",
+     "so_what": "Chip smuggling is now an export-control and sanctions risk for trade-finance and technology clients, especially as the new US law tightens rules from 1 January.",
+     "sources": [
+      {
+       "name": "Tom's Hardware",
+       "url": "https://tomshardware.com/tech-industry/data-centers/smuggling-operation-sets-fire-to-data-center-as-part-of-ploy-to-move-nvidia-ai-chips-into-china-chips-allegedly-sold-at-a-50-percent-markup-fire-erases-paper-trail"
+      }
+     ]
+    },
+    {
+     "title": "Beijing world-model start-up Manifold AI raises about $45 million at a valuation above $1 billion",
+     "date": "31 Dec 2026",
+     "region": "China",
+     "summary": "Founded in 2025 by a former SenseTime executive, it builds software that simulates the physical world so robots can plan; filings show no paying customers yet.",
+     "so_what": "Unicorn valuations without revenue are common in physical AI; relevant for venture-debt and concentration risk.",
+     "sources": [
+      {
+       "name": "Dealroom",
+       "url": "https://dealroom.co/news/185899-manifold-ai-raises-45m-series-a1-at-1b-valuation-for-robot-brains/"
+      }
+     ]
+    },
+    {
+     "title": "TechCrunch counts 183 new US unicorns in 2026, most tied to AI",
+     "date": "31 Dec 2026",
+     "region": "US",
+     "summary": "The list runs from Blue Origin and Jeff Bezos's Prometheus to quantum firm Atom Computing and Jeff Dean's Discovery Loop.",
+     "so_what": "AI is concentrating venture value; credit teams should watch exposure to highly valued, pre-profit AI firms and their lenders.",
+     "sources": [
+      {
+       "name": "TechCrunch",
+       "url": "https://techcrunch.com/2026/12/31/nearly-190-new-unicorns-were-minted-in-2026-here-they-are/"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "note": "Written by Claude from public reporting by the outlets linked. Details of live incidents change quickly, so check the sources before acting. The analysis sections (why, how, controls, AI prevention) are Claude's own risk analysis, not statements from the companies or agencies involved; where a root cause is not confirmed, we say so. Holiday news flow was thin: TJSB's account comes from a single outlet, J&T Banka details are from Czech and Croatian press, the RBI forex circular summary is from a secondary legal source, and CBUAE had no new rule. We chose fewer items over older or weakly sourced ones."
+}
